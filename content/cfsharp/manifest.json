@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "CfSharp",
-  "sourceCommit": "de5cc9ba49ed5b6bd4b33109223da236f67bf330",
-  "generatedAtUtc": "2026-12-16T00:57:47.6030121Z",
+  "sourceCommit": "2865e5023873a581f1002548ff52197a1ec1bd3f",
+  "generatedAtUtc": "2026-12-16T01:42:59.3305226Z",
   "generator": {
     "name": "DocFX",
     "version": "2.81.0"
@@ -22,8 +22,8 @@
     },
     {
       "path": "index.json",
-      "bytes": 797325,
-      "sha256": "9B8072E0BF3E4B3BBE047DC2EA69AA22A2D930FBF3FF19BD94F07241CC1D5E65"
+      "bytes": 797567,
+      "sha256": "C9610ACEF264FA999DA3D971D20852E1EC52D06CF6E12D0ED74641EEF1E75BAC"
     },
     {
       "path": "logo.svg",
@@ -1587,8 +1587,8 @@
     },
     {
       "path": "articles/releasing.html",
-      "bytes": 8650,
-      "sha256": "488EE8DCA8C7B17C279C1B0466CF63629E7BE350EC48B4CFF3BA33095E48BDE5"
+      "bytes": 8918,
+      "sha256": "BAAD6C158EFC5A25D35942B7797C4F9CCAB4A87D1F2310EBBA68FDB50F94B01E"
     },
     {
       "path": "articles/remote-change-application.html",
