@@ -113,6 +113,9 @@ Class CloudDirectory
       <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_InspectAsync_System_Threading_CancellationToken_">CloudItem.InspectAsync(CancellationToken)</a>
     </div>
     <div>
+      <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_ReadUsnAsync_System_Threading_CancellationToken_">CloudItem.ReadUsnAsync(CancellationToken)</a>
+    </div>
+    <div>
       <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_ToString">CloudItem.ToString()</a>
     </div>
     <div>
@@ -138,6 +141,9 @@ Class CloudDirectory
     </div>
     <div>
       <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_RevertToRegularItemAsync_System_Threading_CancellationToken_">CloudItem.RevertToRegularItemAsync(CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_RunProtectedLocalOperationAsync_CfSharp_CloudProtectedLocalOperationRequest_System_Func_CfSharp_CloudProtectedLocalOperationContext_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask__System_Threading_CancellationToken_">CloudItem.RunProtectedLocalOperationAsync(CloudProtectedLocalOperationRequest, Func&lt;CloudProtectedLocalOperationContext, CancellationToken, ValueTask&gt;, CancellationToken)</a>
     </div>
     <div>
       <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_Kind">CloudItem.Kind</a>
@@ -306,6 +312,79 @@ remote identifier.</p>
 
 
 
+  <a id="CfSharp_CloudDirectory_CreateRecoverablePlaceholdersAsync_" data-uid="CfSharp.CloudDirectory.CreateRecoverablePlaceholdersAsync*"></a>
+
+  <h3 id="CfSharp_CloudDirectory_CreateRecoverablePlaceholdersAsync_System_Collections_Generic_IEnumerable_CfSharp_CloudPlaceholderCreationRequest__CfSharp_CloudPlaceholderBatchOptions_System_Threading_CancellationToken_" data-uid="CfSharp.CloudDirectory.CreateRecoverablePlaceholdersAsync(System.Collections.Generic.IEnumerable{CfSharp.CloudPlaceholderCreationRequest},CfSharp.CloudPlaceholderBatchOptions,System.Threading.CancellationToken)">
+  CreateRecoverablePlaceholdersAsync(IEnumerable&lt;CloudPlaceholderCreationRequest&gt;, CloudPlaceholderBatchOptions?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates new children and durably records their original native bindings by operation ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;IReadOnlyList&lt;CloudPlaceholderCreationRecoveryResult&gt;&gt; CreateRecoverablePlaceholdersAsync(IEnumerable&lt;CloudPlaceholderCreationRequest&gt; requests, CloudPlaceholderBatchOptions? options = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>requests</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="CfSharp.CloudPlaceholderCreationRequest.html">CloudPlaceholderCreationRequest</a>&gt;</dt>
+    <dd><p>Immutable original requests. IDs, names, item IDs and remote IDs must be distinct within this batch.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="CfSharp.CloudPlaceholderBatchOptions.html">CloudPlaceholderBatchOptions</a></dt>
+    <dd><p>Whether to stop after the first result other than Created or Recovered.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels before an entry is prepared. After preparation that entry's attempt and commit are allowed to finish.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="CfSharp.CloudPlaceholderCreationRecoveryResult.html">CloudPlaceholderCreationRecoveryResult</a>&gt;&gt;</dt>
+    <dd><p>Owned, immutable results in input order. Each successful entry commits independently.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudDirectory_CreateRecoverablePlaceholdersAsync_System_Collections_Generic_IEnumerable_CfSharp_CloudPlaceholderCreationRequest__CfSharp_CloudPlaceholderBatchOptions_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires a started Windows Cloud Files owner with a transactional store, complete native IDs,
+and same-handle USN support. Supports directories and online-only files with Fail collision
+behavior. Existing occupants cannot supply a first binding. Replaying an existing ID uses
+the same read-only checks as <a class="xref" href="CfSharp.CloudDirectory.html#CfSharp_CloudDirectory_RecoverPlaceholderCreationAsync_CfSharp_CloudPlaceholderCreationRequest_System_Threading_CancellationToken_">RecoverPlaceholderCreationAsync(CloudPlaceholderCreationRequest, CancellationToken)</a>. A committed receipt
+and official projection are atomic. If execution stops after preparation but before that
+commit, the entry remains Pending and replay does not repeat native creation. Cancellation or
+store failure may leave earlier entries committed. Query those entries independently after
+restart. Handles are scoped to each call, and overlapping SDK operations are serialized.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>Requests are empty, contain null or repeat an identity or name.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>Retained evidence is malformed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The store or evidence format cannot support the protocol.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation occurred at an entry boundary.</p>
+</dd>
+  </dl>
+
+
+
   <a id="CfSharp_CloudDirectory_DeleteTreeAsync_" data-uid="CfSharp.CloudDirectory.DeleteTreeAsync*"></a>
 
   <h3 id="CfSharp_CloudDirectory_DeleteTreeAsync_CfSharp_CloudRecursiveOperationOptions_System_Threading_CancellationToken_" data-uid="CfSharp.CloudDirectory.DeleteTreeAsync(CfSharp.CloudRecursiveOperationOptions,System.Threading.CancellationToken)">
@@ -430,7 +509,7 @@ enumeration primitive.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates a directory reference relative to this directory without opening it.</p>
+  <div class="markdown level1 summary"><p>Creates a directory reference relative to this directory without enumerating its content.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -470,7 +549,7 @@ is allowed only while it remains within the owning sync root.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates a file reference relative to this directory without opening it.</p>
+  <div class="markdown level1 summary"><p>Creates a file reference relative to this directory without opening its content.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -500,6 +579,214 @@ the owning sync root. The item need not exist.</p>
 
 
 
+
+
+
+  <a id="CfSharp_CloudDirectory_PrepareMoveAsync_" data-uid="CfSharp.CloudDirectory.PrepareMoveAsync*"></a>
+
+  <h3 id="CfSharp_CloudDirectory_PrepareMoveAsync_CfSharp_CloudDirectory_System_String_System_Threading_CancellationToken_" data-uid="CfSharp.CloudDirectory.PrepareMoveAsync(CfSharp.CloudDirectory,System.String,System.Threading.CancellationToken)">
+  PrepareMoveAsync(CloudDirectory, string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures and durably prepares evidence before this placeholder directory is moved.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudDirectoryMoveProof&gt; PrepareMoveAsync(CloudDirectory destination, string name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>destination</code> <a class="xref" href="CfSharp.CloudDirectory.html">CloudDirectory</a></dt>
+    <dd><p>An existing directory in this file system.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The intended destination child name.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels lease acquisition, state access, or preparation before commit.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudDirectoryMoveProof.html">CloudDirectoryMoveProof</a>&gt;</dt>
+    <dd><p>An owned serializable proof after the library's immutable preparation and known subtree
+membership commit. This method performs no rename. Retain the encoded proof across restart.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudDirectory_PrepareMoveAsync_CfSharp_CloudDirectory_System_String_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires Windows 10 version 1709, a managed live directory placeholder, complete native IDs,
+and the owning durable store. Metadata handles guard capture but are closed before returning;
+the returned value confers no continuing protection. Concurrent operations are coordinated
+within this file system. Cross-process identity and descendant changes still require recovery
+validation. Ordinary directories retain their existing normal move API.
+The destination parent uses its observed native spelling; the requested child name remains
+exact, including case-only renames. Parent reference casing does not change the proof target.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The destination belongs to another file system or the name is invalid.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The root, destination, or durable/native identity is unsuitable.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>Storage cannot supply the complete native binding, an encoded evidence path exceeds 32 KiB,
+known subtree metadata exceeds 64 MiB,
+or durable recovery records use an unsupported protocol version.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Native metadata, path protection, or durable preparation failed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Preparation was canceled; no proof is returned.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudDirectory_ReconcileMoveAsync_" data-uid="CfSharp.CloudDirectory.ReconcileMoveAsync*"></a>
+
+  <h3 id="CfSharp_CloudDirectory_ReconcileMoveAsync_CfSharp_CloudDirectoryMoveProof_System_Threading_CancellationToken_" data-uid="CfSharp.CloudDirectory.ReconcileMoveAsync(CfSharp.CloudDirectoryMoveProof,System.Threading.CancellationToken)">
+  ReconcileMoveAsync(CloudDirectoryMoveProof, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reconciles the known durable subtree after a move using its original prepared proof.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudDirectoryMoveReconciliationResult&gt; ReconcileMoveAsync(CloudDirectoryMoveProof proof, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>proof</code> <a class="xref" href="CfSharp.CloudDirectoryMoveProof.html">CloudDirectoryMoveProof</a></dt>
+    <dd><p>The proof returned before movement, or its exact decoded serialization.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels acquisition, validation, or storage before commit.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudDirectoryMoveReconciliationResult.html">CloudDirectoryMoveReconciliationResult</a>&gt;</dt>
+    <dd><p>A result reporting native observation, actual durable completion, failures, and rescan requirements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudDirectory_ReconcileMoveAsync_CfSharp_CloudDirectoryMoveProof_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Call on the original source reference, including after restart. Requires Windows 10 version
+1709 and complete native IDs. This method never moves a directory, rewrites native identity,
+hydrates content, clears dirty state, or acknowledges journal entries. It authenticates the
+proof in the same durable store, protects parent paths and the target with metadata guards,
+and validates native observations around one atomic path/receipt transaction. The transaction
+also refreshes retained live membership of source and destination ancestors once each;
+their bindings and historical preparations and receipts remain unchanged. Such guards
+do not freeze content, identity, or descendant changes across processes. Retry a pending
+projection with the same proof; conflicts require reconciliation, not a guessed replacement.
+The result owns no protection lifetime. Concurrent calls are coordinated within this owner.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The proof is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>This reference is not the proof's original source path.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudDirectory_RecoverPlaceholderCreationAsync_" data-uid="CfSharp.CloudDirectory.RecoverPlaceholderCreationAsync*"></a>
+
+  <h3 id="CfSharp_CloudDirectory_RecoverPlaceholderCreationAsync_CfSharp_CloudPlaceholderCreationRequest_System_Threading_CancellationToken_" data-uid="CfSharp.CloudDirectory.RecoverPlaceholderCreationAsync(CfSharp.CloudPlaceholderCreationRequest,System.Threading.CancellationToken)">
+  RecoverPlaceholderCreationAsync(CloudPlaceholderCreationRequest, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Authenticates the original child binding of an individually committed creation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudPlaceholderCreationRecoveryResult&gt; RecoverPlaceholderCreationAsync(CloudPlaceholderCreationRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="CfSharp.CloudPlaceholderCreationRequest.html">CloudPlaceholderCreationRequest</a></dt>
+    <dd><p>The immutable original request for this parent and store.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission, store lookups or the read-only verification.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudPlaceholderCreationRecoveryResult.html">CloudPlaceholderCreationRecoveryResult</a>&gt;</dt>
+    <dd><p>A typed outcome and an owned historical receipt when the original is authenticated.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudDirectory_RecoverPlaceholderCreationAsync_CfSharp_CloudPlaceholderCreationRequest_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Checks the original physical root and parent plus the current guarded object's native ID,
+kind and exact identity. It reads metadata only and does not hydrate, mutate the native
+object, repair projections or acknowledge operations. It never infers evidence from older
+item rows or current path state. A missing record in this store returns NotFound even if
+the original request was created in an independent store. The receipt uses the original
+creation USN and binding rather than mutable projection or availability metadata.
+This method closes its guards before returning. Use the owning application's protection
+and compare the binding again when taking later action. Requires a started Windows owner.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The request is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>Retained evidence is malformed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The store or evidence format cannot support the protocol.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>The lookup or metadata check was canceled.</p>
+</dd>
+  </dl>
 
 
 

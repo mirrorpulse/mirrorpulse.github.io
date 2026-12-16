@@ -164,6 +164,47 @@ Class CloudRemoteApplyOptions
 </h2>
 
 
+  <a id="CfSharp_CloudRemoteApplyOptions_AttributeEchoPolicy_" data-uid="CfSharp.CloudRemoteApplyOptions.AttributeEchoPolicy*"></a>
+
+  <h3 id="CfSharp_CloudRemoteApplyOptions_AttributeEchoPolicy" data-uid="CfSharp.CloudRemoteApplyOptions.AttributeEchoPolicy">
+  AttributeEchoPolicy
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the provenance policy for independent attribute notifications after remote metadata.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudRemoteAttributeEchoPolicy AttributeEchoPolicy { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudRemoteAttributeEchoPolicy.html">CloudRemoteAttributeEchoPolicy</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudRemoteApplyOptions_AttributeEchoPolicy_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Defaults to <a class="xref" href="CfSharp.CloudRemoteAttributeEchoPolicy.html#CfSharp_CloudRemoteAttributeEchoPolicy_RequireReconciliation">RequireReconciliation</a>. Select
+<a class="xref" href="CfSharp.CloudRemoteAttributeEchoPolicy.html#CfSharp_CloudRemoteAttributeEchoPolicy_CallerCoordinated">CallerCoordinated</a> only when the caller can uphold its
+writer-coordination guarantee for the complete suppression lifetime. This does not acquire native
+exclusion or suppress security, data or name changes. Metadata updates use this policy whenever
+echo handling is enabled. In-place upserts use it when coordinated attribution is selected or
+relevant attribution evidence already exists. With <a class="xref" href="CfSharp.CloudRemoteApplyOptions.html#CfSharp_CloudRemoteApplyOptions_SuppressLocalEcho">SuppressLocalEcho</a> disabled,
+confirmed writes expose ordinary metadata observations.</p>
+</div>
+
+
+
+
   <a id="CfSharp_CloudRemoteApplyOptions_ConflictResolver_" data-uid="CfSharp.CloudRemoteApplyOptions.ConflictResolver*"></a>
 
   <h3 id="CfSharp_CloudRemoteApplyOptions_ConflictResolver" data-uid="CfSharp.CloudRemoteApplyOptions.ConflictResolver">
@@ -192,6 +233,10 @@ Class CloudRemoteApplyOptions
 
 
 
+  <h4 class="section" id="CfSharp_CloudRemoteApplyOptions_ConflictResolver_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>If local preservation stops a prepared creation or file move before native mutation,
+its conflict is persisted for explicit resolution by conflict ID.</p>
+</div>
 
 
 
@@ -288,6 +333,10 @@ Class CloudRemoteApplyOptions
 
 
 
+  <h4 class="section" id="CfSharp_CloudRemoteApplyOptions_EchoSuppressionObservationCount_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Applies to path/kind suppression for other remote operations. Caller-coordinated attribute
+attribution uses the declared lifetime and exact native object binding, not a notification count.</p>
+</div>
 
 
 
@@ -352,6 +401,17 @@ Class CloudRemoteApplyOptions
 
 
 
+  <h4 class="section" id="CfSharp_CloudRemoteApplyOptions_PreserveUnsynchronizedLocalContent_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Defaults to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>. A Delete under this policy retains even a clean
+file or directory and records a durable Delete conflict: user-mode share exclusion
+cannot prevent concurrent attribute-only writes through native disposition.
+Explicit <a class="xref" href="CfSharp.CloudRemoteConflictDecision.html#CfSharp_CloudRemoteConflictDecision_KeepRemote">KeepRemote</a> resolution, or setting
+this property to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, authorizes destructive deletion. Such
+authorization does not exclude concurrent external metadata writes; object identity,
+original evidence and recovery validation still apply. Other remote changes retain
+their existing preservation checks. A previously prepared protected Delete without
+native acceptance remains unresolved; changing this option cannot reauthorize it.</p>
+</div>
 
 
 
@@ -363,7 +423,7 @@ Class CloudRemoteApplyOptions
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets whether provider-generated local echoes must be suppressed.</p>
+  <div class="markdown level1 summary"><p>Gets whether provider echo handling is enabled.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -384,6 +444,12 @@ Class CloudRemoteApplyOptions
 
 
 
+  <h4 class="section" id="CfSharp_CloudRemoteApplyOptions_SuppressLocalEcho_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Remote metadata uses <a class="xref" href="CfSharp.CloudRemoteApplyOptions.html#CfSharp_CloudRemoteApplyOptions_AttributeEchoPolicy">AttributeEchoPolicy</a>. The default retains uncertain
+observations behind reconciliation. Setting this to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> exposes ordinary
+observations and supersedes earlier attribute suppression before a metadata update or an
+in-place file or directory upsert. Earlier unresolved observations still require reconciliation.</p>
+</div>
 
 
 

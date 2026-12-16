@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/MirrorPulse/CfSharp/blob/main/docs/releasing.md#L1">
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/cfsharp/blob/main/docs/releasing.md#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -118,8 +118,8 @@ and creates a prerelease tag and GitHub release. The first run starts at <code>0
 CfSharp package exists on NuGet.org.</p>
 <p>Before the first run, configure the NuGet trusted-publishing policy with:</p>
 <ul>
-<li>Repository owner: <code>MirrorPulse</code>;</li>
-<li>Repository: <code>CfSharp</code>;</li>
+<li>Repository owner: <code>mirrorpulse</code>;</li>
+<li>Repository: <code>cfsharp</code>;</li>
 <li>Workflow file: <code>preview.yml</code>;</li>
 <li>Environment: <code>preview</code>;</li>
 <li>GitHub Actions secret <code>NUGET_USER</code>: the NuGet profile name, not an email address.</li>
@@ -127,13 +127,25 @@ CfSharp package exists on NuGet.org.</p>
 <p>The workflow requests a short-lived OIDC credential; no long-lived NuGet API key is stored in the
 repository.</p>
 <h2 id="stable-releases">Stable releases</h2>
-<p>When a <code>develop</code> pull request is merged into <code>main</code>, the stable workflow starts automatically. The
-<code>stable</code> environment remains the approval gate for the stable publication policy. After approval, it
-calculates the next stable version from NuGet, runs the full release gates, publishes all three
-packages, creates the matching <code>v&lt;version&gt;</code> tag, and creates the GitHub release.</p>
+<ol>
+<li>Open a pull request from this repository's <code>develop</code> branch to <code>main</code>. Apply exactly one
+release label. For the first stable release, use <code>breaking</code> after confirming that NuGet
+has no stable version of any of the three packages.</li>
+<li>Wait for the x64, ARM64, native ABI, and branch-policy checks and the required pull request
+review. GitHub then permits the promotion to <code>main</code>.</li>
+<li>After the merge, open <strong>Stable release</strong> for the merge commit and find the job awaiting
+approval in the <code>stable</code> environment. An eligible reviewer approves the deployment in
+GitHub Actions. When the environment prevents self-review, the person triggering the
+release must be different from the deployment reviewer.</li>
+<li>After approval, the job verifies the merge commit, calculates the next version from NuGet,
+publishes all three packages, and creates the matching tag and GitHub release.</li>
+</ol>
 <p>Configure a second NuGet trusted-publishing policy with workflow file <code>release.yml</code> and environment
-<code>stable</code>, using the same <code>NUGET_USER</code> secret. The first <code>breaking</code> release from an empty NuGet
-namespace calculates <code>1.0.0</code>.</p>
+<code>stable</code>, using the same <code>NUGET_USER</code> secret. The first <code>breaking</code> release calculates <code>1.0.0</code>
+when only preview versions exist or the package namespace is empty.</p>
+<p>The documentation workflow generates the site from <code>main</code>. Its manifest records the source
+commit. A manually dispatched documentation build can include a package version label such
+as <code>1.0.0</code>. Select source that matches the supplied package version.</p>
 <h2 id="version-and-artifact-rules">Version and artifact rules</h2>
 <ul>
 <li><code>CfSharp.Native</code>, <code>CfSharp</code>, and <code>CfSharp.Storage.Sqlite</code> always share one calculated version.</li>
@@ -148,7 +160,7 @@ part of the current release model.</li>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/MirrorPulse/CfSharp/blob/main/docs/releasing.md#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/mirrorpulse/cfsharp/blob/main/docs/releasing.md#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

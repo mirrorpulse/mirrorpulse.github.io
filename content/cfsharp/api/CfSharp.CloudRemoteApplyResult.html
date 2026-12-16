@@ -144,7 +144,9 @@ Class CloudRemoteApplyResult
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the number of entries durably applied or already applied.</p>
+  <div class="markdown level1 summary"><p>Gets the committed entry prefix, including durable conflict outcomes. An applied batch
+may contain conflicts; inspect entry outcomes and conflict identifiers before treating
+every remote mutation as successful.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

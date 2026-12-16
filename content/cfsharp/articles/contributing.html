@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/MirrorPulse/CfSharp/blob/main/docs/contributing.md#L1">
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/cfsharp/blob/main/docs/contributing.md#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -82,6 +82,9 @@
 <li>preserve the dependency direction and explicit ownership semantics;</li>
 <li>run the smallest relevant local gates, then the full CI checks required by the change.</li>
 </ul>
+<p>Main-bound changes must come from <code>develop</code>, pass all protected checks, and carry exactly one of
+the <code>breaking</code>, <code>feature</code>, or <code>fix</code> labels. Use private GitHub Security Advisories for
+undisclosed vulnerabilities; see the repository <a href="https://github.com/mirrorpulse/cfsharp/blob/develop/SECURITY.md">security policy</a>.</p>
 <h2 id="editing-a-guide">Editing a guide</h2>
 <p>Use sentence-case headings and direct language. Start with prerequisites and scope. Code examples
 should use Windows paths and include cancellation where the public API requires it. Explain what the
@@ -94,11 +97,14 @@ delete, or migration step.</p>
 requirements, failure modes, and relevant native behavior. The generated reference is built from
 Release assemblies and XML files, so missing comments are a documentation defect as well as an API
 quality issue.</p>
+<p>Do not edit generated files under <code>artifacts/</code>. Update source comments or guides, then run the
+DocFX build and verification scripts. Keep credentials, downloaded logs, and local research in
+the ignored <code>draft/</code> area; do not commit them.</p>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/MirrorPulse/CfSharp/blob/main/docs/contributing.md#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/mirrorpulse/cfsharp/blob/main/docs/contributing.md#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/MirrorPulse/CfSharp/blob/main/docs/sync-root-lifecycle.md#L1">
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/cfsharp/blob/main/docs/sync-root-lifecycle.md#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -94,8 +94,15 @@ registration after the call succeeds.</p>
 <p><code>CloudFileSystem.StartAsync</code> opens the configured durable store, verifies or applies the persistent
 registration, and connects the optional content provider. Work admitted after start holds an
 explicit operation lease.</p>
-<p>Disposal rejects new work, waits for admitted operations, stops the provider session, and closes
-durable state. It intentionally leaves the sync-root registration installed.</p>
+<p>Disposal rejects new public work, stops the local notification producer, and drains accepted
+notifications and admitted operations before stopping the provider session and closing durable
+state. Accepted renames retain internal path-scope admission during <code>Stopping</code>; disposal does not
+hold the lifecycle admission lock while awaiting their completion. Concurrent disposal attempts
+remain serialized. It intentionally leaves the sync-root registration installed.</p>
+<p>An admitted <code>MoveToAsync</code> retains the same operation lease, validated destination reference, and
+state store through directory preparation and recovery. If disposal starts after preparation or
+native movement, it waits for the admitted durable projection and native validation to finish.
+Public operations remain closed during <code>Stopping</code>, including calls on existing item references.</p>
 <h2 id="unregister-only-for-removal">Unregister only for removal</h2>
 <p>Call <code>CloudSyncRoot.Unregister()</code> only when removing an account or uninstalling the provider. Windows
 may traverse the tree and remove placeholder content that is not locally complete. For routine
@@ -108,7 +115,7 @@ and transaction boundaries are the recovery source of truth.</p>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/MirrorPulse/CfSharp/blob/main/docs/sync-root-lifecycle.md#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/mirrorpulse/cfsharp/blob/main/docs/sync-root-lifecycle.md#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

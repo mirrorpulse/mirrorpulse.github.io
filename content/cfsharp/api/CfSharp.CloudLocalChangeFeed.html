@@ -145,10 +145,18 @@ the file system stops it before disposing that store. A feed never owns file con
 invokes remote-provider code.
 </p>
 <p>
-Windows directory notifications are advisory. Buffer overflow, watcher errors, and malformed
-rename pairs produce <a class="xref" href="CfSharp.CloudLocalChangeBatch.html#CfSharp_CloudLocalChangeBatch_RequiresFullRescan">RequiresFullRescan</a>. Applications must
-perform a full reconciliation before acknowledging that condition; periodic reconciliation is
+Windows directory notifications are advisory. Buffer overflow, watcher errors, inaccessible paths, and malformed
+rename pairs produce <a class="xref" href="CfSharp.CloudLocalChangeBatch.html#CfSharp_CloudLocalChangeBatch_RequiresFullRescan">RequiresFullRescan</a>. A permanently
+failed metadata subscription stops this feed. Dispose and recreate it before resuming. Applications
+must perform a full reconciliation before acknowledging loss; periodic reconciliation is
 intentionally outside CfSharp.
+</p>
+<p>
+Known file rename paths, retained source/destination ancestor membership, and the new journal
+observation commit in one transaction. Ancestor native bindings, immutable directory recovery
+evidence and existing pending operations remain unchanged. Shared ancestors are refreshed once.
+First discovery of a local file or directory also refreshes captured ancestor membership in
+its item/journal transaction, retaining its native file reference when that can be observed.
 </p>
 </div>
 
@@ -233,7 +241,8 @@ intentionally outside CfSharp.
   </h3>
 
   <div class="markdown level1 summary"><p>Acknowledges local operations and optionally records the remote revision confirmed after
-upload. The journal removal and revision update commit atomically.</p>
+upload. The journal removal, bound content observation boundary, and revision update
+commit atomically.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -264,6 +273,12 @@ upload. The journal removal and revision update commit atomically.</p>
 
 
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>A supplied operation still awaits metadata validation.</p>
+</dd>
+  </dl>
 
 
 
@@ -306,9 +321,77 @@ upload. The journal removal and revision update commit atomically.</p>
 
   <h4 class="section" id="CfSharp_CloudLocalChangeFeed_AcknowledgeAsync_System_Collections_Generic_IEnumerable_System_Guid__System_Threading_CancellationToken__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Acknowledgement is idempotent: an already removed operation is ignored. The overload
-accepting revision-aware acknowledgements can atomically update the durable revision.</p>
+accepting revision-aware acknowledgements can atomically update the durable revision.
+An operation still awaiting post-commit metadata validation cannot be acknowledged.</p>
 </div>
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>A supplied operation still awaits metadata validation.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudLocalChangeFeed_AcknowledgeFullRescanAsync_" data-uid="CfSharp.CloudLocalChangeFeed.AcknowledgeFullRescanAsync*"></a>
+
+  <h3 id="CfSharp_CloudLocalChangeFeed_AcknowledgeFullRescanAsync_CfSharp_CloudLocalChangeRescan_System_Threading_CancellationToken_" data-uid="CfSharp.CloudLocalChangeFeed.AcknowledgeFullRescanAsync(CfSharp.CloudLocalChangeRescan,System.Threading.CancellationToken)">
+  AcknowledgeFullRescanAsync(CloudLocalChangeRescan, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Acknowledges a full rescan completed from the supplied reconciliation boundary.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask AcknowledgeFullRescanAsync(CloudLocalChangeRescan rescan, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rescan</code> <a class="xref" href="CfSharp.CloudLocalChangeRescan.html">CloudLocalChangeRescan</a></dt>
+    <dd><p>The boundary captured by <a class="xref" href="CfSharp.CloudLocalChangeFeed.html#CfSharp_CloudLocalChangeFeed_BeginFullRescan">BeginFullRescan()</a> before reconciliation.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token that cancels before the marker commit.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_AcknowledgeFullRescanAsync_CfSharp_CloudLocalChangeRescan_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Only the feed that created the boundary can accept it. A new loss signal, another
+acknowledgement, or new metadata evidence can invalidate it. Receipts from calls
+in flight and grants still valid when reconciliation started remain protected.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The boundary is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The boundary belongs to another feed lifetime.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The boundary is stale, recovery is pending, or the feed is not running.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The feed has been disposed.</p>
+</dd>
+  </dl>
 
 
 
@@ -347,7 +430,131 @@ reconciliation of the sync root.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_AcknowledgeFullRescanAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>For remote metadata this overload uses the first rescan requirement delivered since the
+last acknowledgement. After a stale acknowledgement, read a fresh rescan requirement
+before rescanning. For a caller-initiated rescan, call <a class="xref" href="CfSharp.CloudLocalChangeFeed.html#CfSharp_CloudLocalChangeFeed_BeginFullRescan">BeginFullRescan()</a>
+before scanning and acknowledge its returned boundary.</p>
+</div>
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The feed has not started or has stopped with a failure, a remote creation, file move or Delete
+remains pending, a loss signal is not yet durable, or new loss or metadata evidence
+invalidated the reconciliation boundary.
+Finish recovery and retry after the worker has persisted its signal.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudLocalChangeFeed_BeginFullRescan_" data-uid="CfSharp.CloudLocalChangeFeed.BeginFullRescan*"></a>
+
+  <h3 id="CfSharp_CloudLocalChangeFeed_BeginFullRescan" data-uid="CfSharp.CloudLocalChangeFeed.BeginFullRescan">
+  BeginFullRescan()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures the boundary immediately before the application starts a full rescan.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudLocalChangeRescan BeginFullRescan()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudLocalChangeRescan.html">CloudLocalChangeRescan</a></dt>
+    <dd><p>A boundary to pass back when acknowledging the completed reconciliation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_BeginFullRescan_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This operation reads in-memory state. It does not scan the filesystem, wait for watcher
+notifications or require the optional paging capability. Use the returned boundary with
+<a class="xref" href="CfSharp.CloudLocalChangeFeed.html#CfSharp_CloudLocalChangeFeed_AcknowledgeFullRescanAsync_CfSharp_CloudLocalChangeRescan_System_Threading_CancellationToken_">AcknowledgeFullRescanAsync(CloudLocalChangeRescan, CancellationToken)</a>.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The feed is not started or its worker failed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The feed has been disposed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudLocalChangeFeed_BeginScanAsync_" data-uid="CfSharp.CloudLocalChangeFeed.BeginScanAsync*"></a>
+
+  <h3 id="CfSharp_CloudLocalChangeFeed_BeginScanAsync_System_Threading_CancellationToken_" data-uid="CfSharp.CloudLocalChangeFeed.BeginScanAsync(System.Threading.CancellationToken)">
+  BeginScanAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Captures a finite boundary for non-waiting, bounded reads of pending local changes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudLocalChangeScan&gt; BeginScanAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token that cancels the read without changing durable state.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudLocalChangeScan.html">CloudLocalChangeScan</a>&gt;</dt>
+    <dd><p>A handle-free scan owned by this running feed, including its reconciliation status.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_BeginScanAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Journal and recovery markers are read in one short transaction. Later enqueues lie outside
+the captured boundary. Call ReadPageAsync with zero initially; restarting requires a new
+scan. This Windows feed can have concurrent consumers; callers own their dispatch and ACK
+coordination. Capturing a scan does not wait for native notifications still being processed.
+Loss pending before or received during capture requires reconciliation even if its marker
+finishes persisting before the scan is returned.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The custom journal does not implement optional paging.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The feed is not started or its worker failed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The feed has been disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>The read was canceled.</p>
+</dd>
+  </dl>
 
 
 
@@ -418,6 +625,12 @@ background.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_DisposeAsync_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Accepted notifications drain before worker cancellation. A failed or timed-out drain persists
+a full-rescan fence before cancellation; this store transaction may outlast the worker timeout.
+If fence persistence fails, the worker remains uncanceled and disposal must be retried while
+the state store remains open. Concurrent disposal callers wait for worker cleanup.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -465,14 +678,101 @@ full-rescan signal is available.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_ReadBatchAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Loss pending before or received during the journal read withholds changes and requires
+full reconciliation, even if the worker persists its marker before the read finishes.
+Reading does not clear that marker or acknowledge any pending operation.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
-    <dd><p>The feed has not been started.</p>
+    <dd><p>The feed has not been started or has stopped with a failure.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
     <dd><p>The feed has been disposed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudLocalChangeFeed_ReadPageAsync_" data-uid="CfSharp.CloudLocalChangeFeed.ReadPageAsync*"></a>
+
+  <h3 id="CfSharp_CloudLocalChangeFeed_ReadPageAsync_CfSharp_CloudLocalChangeScan_System_Int64_System_Int32_System_Threading_CancellationToken_" data-uid="CfSharp.CloudLocalChangeFeed.ReadPageAsync(CfSharp.CloudLocalChangeScan,System.Int64,System.Int32,System.Threading.CancellationToken)">
+  ReadPageAsync(CloudLocalChangeScan, long, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads one typed page inside a previously captured scan, without waiting or acknowledging.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudLocalChangePage&gt; ReadPageAsync(CloudLocalChangeScan scan, long afterSequence, int limit, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scan</code> <a class="xref" href="CfSharp.CloudLocalChangeScan.html">CloudLocalChangeScan</a></dt>
+    <dd><p>The scan created by this feed during its current lifetime.</p>
+</dd>
+    <dt><code>afterSequence</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>Exclusive lower bound, initially zero, then the preceding page's cursor.</p>
+</dd>
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Maximum delivered changes, from one through 4096, independent of BatchSize.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token that cancels the query without advancing durable progress.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudLocalChangePage.html">CloudLocalChangePage</a>&gt;</dt>
+    <dd><p>An owned page. Empty terminal pages return the scan boundary with HasMore false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_ReadPageAsync_CfSharp_CloudLocalChangeScan_System_Int64_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Reads preserve original journal identifiers, nullable item associations, sequences, paths,
+and observation times. An ACK between pages may remove rows; new writes never extend this
+scan. Stop on RequiresFullRescan even if HasMore is true. No remote-provider code is invoked.
+A committed metadata row awaiting post-commit validation can produce an empty page with
+HasMore true. Its cursor does not advance until validation completes; retry the page later.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The scan is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The scan belongs to a different feed or runtime.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>The cursor is outside the scan or the limit is invalid.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The journal lacks the optional paging capability.</p>
+</dd>
+    <dt><a class="xref" href="CfSharp.CloudLocalChangeJournalException.html">CloudLocalChangeJournalException</a></dt>
+    <dd><p>An official local change cannot be decoded; its row remains pending.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The feed is not started or its worker failed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The feed has been disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>The read was canceled.</p>
 </dd>
   </dl>
 
@@ -512,6 +812,19 @@ full-rescan signal is available.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_StartAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Background notification consumption does not require pumping the starting synchronization context.
+Startup completes only after every native subscription has opened successfully. A startup
+failure disposes this feed and its acquired resources before propagating the original error;
+create a new feed before retrying.
+A cleanup failure is retained in the original exception's <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception.data">Data</a>
+under <code>CfSharp.LocalChangeFeed.StartupCleanupFailure</code> and reported through
+<a class="xref" href="CfSharp.CloudDiagnostics.html">CloudDiagnostics</a>. Keep the store open and retry disposal if its loss marker
+could not be persisted. Cleanup and diagnostic failures do not replace the startup error.
+Security notifications use the NTFS extended directory API on Windows 10 version 1709 / Windows
+Server 2019 or later. The feed owns its security read issuer until native cancellation completes;
+callers do not need to retain the startup thread. Unprovable security associations require reconciliation.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -520,6 +833,24 @@ full-rescan signal is available.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
     <dd><p>The feed has been disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The watched directory no longer exists.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>The native watcher cannot access the directory.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Access to the watched directory is denied.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.win32exception">Win32Exception</a></dt>
+    <dd><p>Windows cannot open or start the native directory subscription; the native error is retained.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.entrypointnotfoundexception">EntryPointNotFoundException</a></dt>
+    <dd><p>Windows does not provide the required extended directory API.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The journal does not declare or honor <a class="xref" href="CfSharp.ICloudOperationJournalItemAssociationUpdates.html">ICloudOperationJournalItemAssociationUpdates</a>. No notification source is opened; recovery evidence remains pending.</p>
 </dd>
   </dl>
 
@@ -578,7 +909,22 @@ multi-observation matching data.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_SuppressProviderEchoAsync_CfSharp_CloudStateOperationKind_System_String_System_DateTimeOffset_System_Nullable_System_Guid__System_String_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Independent Windows security and attribute notifications do not consume path/kind tickets.
+A placeholder file is eligible for content suppression only while in sync with no
+modified data. A Size notice filtered as clean does not spend the ticket.
+An ordinary file with a tracked owner must match the owner's native file ID.
+A content notification for a missing path does not spend the ticket.
+For remote metadata, use <a class="xref" href="CfSharp.CloudRemoteApplyOptions.html#CfSharp_CloudRemoteApplyOptions_AttributeEchoPolicy">AttributeEchoPolicy</a> and its
+explicit caller-coordination contract. Existing metadata tickets never authorize suppression.</p>
+</div>
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p><code class="paramref">kind</code> is metadata.</p>
+</dd>
+  </dl>
 
 
 
@@ -628,7 +974,19 @@ multi-observation matching data.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeed_SuppressProviderEchoAsync_CfSharp_CloudStateOperationKind_System_String_System_DateTimeOffset_System_Nullable_System_Guid__System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A placeholder file is eligible for content suppression only while in sync with no
+modified data. A Size notice filtered as clean does not spend the ticket.
+An ordinary file with a tracked owner must match the owner's native file ID.
+A content notification for a missing path does not spend the ticket.</p>
+</div>
 
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>Metadata suppression requires an explicit remote attribute provenance policy.</p>
+</dd>
+  </dl>
 
 
 

@@ -202,6 +202,11 @@ immutable.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudPlaceholderMutationResult_OperationUsn_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The native value is preserved, including zero after a successful mutation. Zero cannot be
+used as a conditional token. Use <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_ReadUsnAsync_System_Threading_CancellationToken_">ReadUsnAsync(CancellationToken)</a> before independently
+verifying content when a fresh positive USN is required.</p>
+</div>
 
 
 

@@ -565,6 +565,45 @@ metadata means that the corresponding fact was not available at inspection time.
 
 
 
+  <a id="CfSharp_CloudItemSnapshot_LocalBinding_" data-uid="CfSharp.CloudItemSnapshot.LocalBinding*"></a>
+
+  <h3 id="CfSharp_CloudItemSnapshot_LocalBinding" data-uid="CfSharp.CloudItemSnapshot.LocalBinding">
+  LocalBinding
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the complete native volume, root, and file binding when available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudLocalFileBinding? LocalBinding { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudLocalFileBinding.html">CloudLocalFileBinding</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudItemSnapshot_LocalBinding_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Available for ordinary files and directories as well as Cloud Files placeholders. No content is read or
+hydrated. This observation holds no lock and is not a USN or content proof. Null denotes
+absence, storage without complete IDs, or unsupported reparse targets. Retain the upload-time
+value when confirming accepted content, or capture a directory move proof before renaming;
+a later observation alone cannot prove historical ownership.</p>
+</div>
+
+
+
+
   <a id="CfSharp_CloudItemSnapshot_LocalFileId_" data-uid="CfSharp.CloudItemSnapshot.LocalFileId*"></a>
 
   <h3 id="CfSharp_CloudItemSnapshot_LocalFileId" data-uid="CfSharp.CloudItemSnapshot.LocalFileId">

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CloudProtectedLocalOperationResult | CfSharp documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CloudProtectedLocalOperationResult | CfSharp documentation ">
+      
+      <meta name="description" content="Records immutable facts after a protected operation and its admitted work have drained.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="CfSharp">
+            CfSharp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CfSharp.CloudProtectedLocalOperationResult">
+
+
+
+  <h1 id="CfSharp_CloudProtectedLocalOperationResult" data-uid="CfSharp.CloudProtectedLocalOperationResult" class="text-break">
+Class CloudProtectedLocalOperationResult  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CfSharp.html">CfSharp</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CfSharp.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Records immutable facts after a protected operation and its admitted work have drained.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CloudProtectedLocalOperationResult</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CloudProtectedLocalOperationResult</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="CfSharp_CloudProtectedLocalOperationResult_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Safe for concurrent reads; owns no native or database resource. Callback completion never means
+independent MP permission verification, whole-tree readiness, upload acceptance or journal ACK.
+The stage identifies the last work phase, even though resources have been released on return.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_AccessDescriptorApplied_" data-uid="CfSharp.CloudProtectedLocalOperationResult.AccessDescriptorApplied*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_AccessDescriptorApplied" data-uid="CfSharp.CloudProtectedLocalOperationResult.AccessDescriptorApplied">
+  AccessDescriptorApplied
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether a DACL application succeeded on the original native object, independently of later failures.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AccessDescriptorApplied { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_AccessDescriptorReadBack_" data-uid="CfSharp.CloudProtectedLocalOperationResult.AccessDescriptorReadBack*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_AccessDescriptorReadBack" data-uid="CfSharp.CloudProtectedLocalOperationResult.AccessDescriptorReadBack">
+  AccessDescriptorReadBack
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether native readback completed after a DACL application.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AccessDescriptorReadBack { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationResult_AccessDescriptorReadBack_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This is a library readback fact, not independent policy verification or product readiness.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_BudgetExpired_" data-uid="CfSharp.CloudProtectedLocalOperationResult.BudgetExpired*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_BudgetExpired" data-uid="CfSharp.CloudProtectedLocalOperationResult.BudgetExpired">
+  BudgetExpired
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the cooperative budget elapsed, independently of the work outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool BudgetExpired { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_CallbackCompleted_" data-uid="CfSharp.CloudProtectedLocalOperationResult.CallbackCompleted*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_CallbackCompleted" data-uid="CfSharp.CloudProtectedLocalOperationResult.CallbackCompleted">
+  CallbackCompleted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the application callback returned normally.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CallbackCompleted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_CallbackStarted_" data-uid="CfSharp.CloudProtectedLocalOperationResult.CallbackStarted*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_CallbackStarted" data-uid="CfSharp.CloudProtectedLocalOperationResult.CallbackStarted">
+  CallbackStarted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the application callback was invoked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CallbackStarted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_CancellationCallbackError_" data-uid="CfSharp.CloudProtectedLocalOperationResult.CancellationCallbackError*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_CancellationCallbackError" data-uid="CfSharp.CloudProtectedLocalOperationResult.CancellationCallbackError">
+  CancellationCallbackError
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a failure from application cancellation registrations, separately from work errors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Exception? CancellationCallbackError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationResult_CancellationCallbackError_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Such handlers are drained without throwing through owner shutdown or erasing native receipts.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_CancellationRequested_" data-uid="CfSharp.CloudProtectedLocalOperationResult.CancellationRequested*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_CancellationRequested" data-uid="CfSharp.CloudProtectedLocalOperationResult.CancellationRequested">
+  CancellationRequested
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the caller, owner or budget signaled cancellation of this operation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CancellationRequested { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_Drained_" data-uid="CfSharp.CloudProtectedLocalOperationResult.Drained*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_Drained" data-uid="CfSharp.CloudProtectedLocalOperationResult.Drained">
+  Drained
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether all admitted work drained before native and facade resources were released.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Drained { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_DurableProjectionCommitted_" data-uid="CfSharp.CloudProtectedLocalOperationResult.DurableProjectionCommitted*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_DurableProjectionCommitted" data-uid="CfSharp.CloudProtectedLocalOperationResult.DurableProjectionCommitted">
+  DurableProjectionCommitted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether required official identity projection actually committed, independently of later errors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DurableProjectionCommitted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_Elapsed_" data-uid="CfSharp.CloudProtectedLocalOperationResult.Elapsed*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_Elapsed" data-uid="CfSharp.CloudProtectedLocalOperationResult.Elapsed">
+  Elapsed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets elapsed time including admission, callback completion and draining.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan Elapsed { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_Error_" data-uid="CfSharp.CloudProtectedLocalOperationResult.Error*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_Error" data-uid="CfSharp.CloudProtectedLocalOperationResult.Error">
+  Error
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the original callback error or a translated native error preserving its HRESULT.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Exception? Error { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_ExpectedBinding_" data-uid="CfSharp.CloudProtectedLocalOperationResult.ExpectedBinding*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_ExpectedBinding" data-uid="CfSharp.CloudProtectedLocalOperationResult.ExpectedBinding">
+  ExpectedBinding
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the caller's original object binding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudLocalFileBinding ExpectedBinding { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudLocalFileBinding.html">CloudLocalFileBinding</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_NativeConverted_" data-uid="CfSharp.CloudProtectedLocalOperationResult.NativeConverted*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_NativeConverted" data-uid="CfSharp.CloudProtectedLocalOperationResult.NativeConverted">
+  NativeConverted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this operation performed native conversion; false on an already prepared retry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NativeConverted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_NativeIdentityPrepared_" data-uid="CfSharp.CloudProtectedLocalOperationResult.NativeIdentityPrepared*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_NativeIdentityPrepared" data-uid="CfSharp.CloudProtectedLocalOperationResult.NativeIdentityPrepared">
+  NativeIdentityPrepared
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the exact native identity was observed under protection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NativeIdentityPrepared { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationResult_NativeIdentityPrepared_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This includes retry of an already prepared native object, and implies no content acceptance.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_Outcome_" data-uid="CfSharp.CloudProtectedLocalOperationResult.Outcome*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_Outcome" data-uid="CfSharp.CloudProtectedLocalOperationResult.Outcome">
+  Outcome
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the outcome without any synchronization or product-readiness claim.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudProtectedLocalOperationOutcome Outcome { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationOutcome.html">CloudProtectedLocalOperationOutcome</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_PreparationHResult_" data-uid="CfSharp.CloudProtectedLocalOperationResult.PreparationHResult*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_PreparationHResult" data-uid="CfSharp.CloudProtectedLocalOperationResult.PreparationHResult">
+  PreparationHResult
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the conversion HRESULT, or null when no conversion call completed successfully.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? PreparationHResult { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_PreparationUsn_" data-uid="CfSharp.CloudProtectedLocalOperationResult.PreparationUsn*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_PreparationUsn" data-uid="CfSharp.CloudProtectedLocalOperationResult.PreparationUsn">
+  PreparationUsn
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the USN returned by this operation's native conversion, or null when it did not convert.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? PreparationUsn { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_Snapshot_" data-uid="CfSharp.CloudProtectedLocalOperationResult.Snapshot*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_Snapshot" data-uid="CfSharp.CloudProtectedLocalOperationResult.Snapshot">
+  Snapshot
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the last successful same-object snapshot, or null before inspection succeeded.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudItemSnapshot? Snapshot { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudItemSnapshot.html">CloudItemSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationResult_Snapshot_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A receipt snapshot is historical; inspect again in another protected operation before future changes.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationResult_Stage_" data-uid="CfSharp.CloudProtectedLocalOperationResult.Stage*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationResult_Stage" data-uid="CfSharp.CloudProtectedLocalOperationResult.Stage">
+  Stage
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the last work phase, retaining the failure location.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudProtectedLocalOperationStage Stage { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationStage.html">CloudProtectedLocalOperationStage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

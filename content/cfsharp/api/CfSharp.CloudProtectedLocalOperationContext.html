@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CloudProtectedLocalOperationContext | CfSharp documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CloudProtectedLocalOperationContext | CfSharp documentation ">
+      
+      <meta name="description" content="Provides coordinated same-object operations during one protected callback.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="CfSharp">
+            CfSharp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CfSharp.CloudProtectedLocalOperationContext">
+
+
+
+  <h1 id="CfSharp_CloudProtectedLocalOperationContext" data-uid="CfSharp.CloudProtectedLocalOperationContext" class="text-break">
+Class CloudProtectedLocalOperationContext  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CfSharp.html">CfSharp</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CfSharp.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides coordinated same-object operations during one protected callback.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CloudProtectedLocalOperationContext</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CloudProtectedLocalOperationContext</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="CfSharp_CloudProtectedLocalOperationContext_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Owned by the library. It exposes no native handle and must not be disposed by the caller.
+Scope methods may run concurrently; native and store phases are serialized on this object.
+Admitted calls are drained on callback exit, including calls the application did not await.
+New calls after exit throw ObjectDisposedException. Retained snapshots and descriptors are
+independent copies, but do not retain protection. Use no network or unbounded work in the scope.
+Windows 10 version 1709 or later is required. No method reads source content or hydrates data.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationContext_CurrentStage_" data-uid="CfSharp.CloudProtectedLocalOperationContext.CurrentStage*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationContext_CurrentStage" data-uid="CfSharp.CloudProtectedLocalOperationContext.CurrentStage">
+  CurrentStage
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the current phase, including observable draining and final native release.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudProtectedLocalOperationStage CurrentStage { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationStage.html">CloudProtectedLocalOperationStage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationContext_CurrentStage_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Safe for concurrent reads, including from an observer outside the callback.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationContext_IsDraining_" data-uid="CfSharp.CloudProtectedLocalOperationContext.IsDraining*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationContext_IsDraining" data-uid="CfSharp.CloudProtectedLocalOperationContext.IsDraining">
+  IsDraining
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether cancellation or scope exit is rejecting new work while resources remain retained.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsDraining { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationContext_IsDraining_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Cancellation never releases a handle still in use by the callback or an admitted scope step.</p>
+</div>
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationContext_ApplyAccessDescriptorAsync_" data-uid="CfSharp.CloudProtectedLocalOperationContext.ApplyAccessDescriptorAsync*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationContext_ApplyAccessDescriptorAsync_System_Security_AccessControl_FileSystemSecurity_System_Threading_CancellationToken_" data-uid="CfSharp.CloudProtectedLocalOperationContext.ApplyAccessDescriptorAsync(System.Security.AccessControl.FileSystemSecurity,System.Threading.CancellationToken)">
+  ApplyAccessDescriptorAsync(FileSystemSecurity, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies only the supplied DACL to the original object and returns a fresh native readback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;FileSystemSecurity&gt; ApplyAccessDescriptorAsync(FileSystemSecurity descriptor, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>descriptor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.filesystemsecurity">FileSystemSecurity</a></dt>
+    <dd><p>FileSecurity or DirectorySecurity matching the object; only Access is applied.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Checked before applying the DACL; readback after application is not interrupted.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.filesystemsecurity">FileSystemSecurity</a>&gt;</dt>
+    <dd><p>An independent Access-only managed descriptor read from the same native object after application.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationContext_ApplyAccessDescriptorAsync_System_Security_AccessControl_FileSystemSecurity_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Copies the input at admission so later caller changes do not affect the queued application.
+The caller must synchronize concurrent input edits while this copy is taken. Files must be
+placeholders under the actual disallowed-hardlink root policy, with no existing aliases.
+Use a preparation request to convert an ordinary file before callback entry. A failed
+required identity projection must recover before any later file DACL application.
+Directory mode provides metadata access only: Windows inheritance may affect descendants; membership and
+their data are not frozen. No owner, group or SACL is written. The receipt records application
+separately from readback; a readback is not independent permission verification or product
+readiness. The application owns original DACL evidence, policy, verification and recovery.
+The Windows local-change feed records security-only notifications as MetadataUpdate, not
+ContentUpdate. This classification does not suppress any separate content/name notification
+and does not depend on this scope's success or readback receipt.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The descriptor is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The descriptor kind does not match the protected object.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The scope has exited.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation occurred before application.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Windows denies DACL application or readback.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>The object lacks required protection or native verification fails.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationContext_ConvertToPlaceholderAsync_" data-uid="CfSharp.CloudProtectedLocalOperationContext.ConvertToPlaceholderAsync*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationContext_ConvertToPlaceholderAsync_CfSharp_CloudPlaceholderIdentity_System_Threading_CancellationToken_" data-uid="CfSharp.CloudProtectedLocalOperationContext.ConvertToPlaceholderAsync(CfSharp.CloudPlaceholderIdentity,System.Threading.CancellationToken)">
+  ConvertToPlaceholderAsync(CloudPlaceholderIdentity, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Prepares a local placeholder identity using the original protected file object and official store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudPlaceholderMutationResult&gt; ConvertToPlaceholderAsync(CloudPlaceholderIdentity identity, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>identity</code> <a class="xref" href="CfSharp.CloudPlaceholderIdentity.html">CloudPlaceholderIdentity</a></dt>
+    <dd><p>Local identity without a remotely accepted revision.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Checked before native mutation; required post-native projection completes without cancellation.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudPlaceholderMutationResult.html">CloudPlaceholderMutationResult</a>&gt;</dt>
+    <dd><p>A native USN and fresh same-object snapshot after successful projection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationContext_ConvertToPlaceholderAsync_CfSharp_CloudPlaceholderIdentity_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Uses content-preserving conversion defaults and the actual disallowed-hardlink root policy.
+An existing placeholder must already carry the exact identity; this does not replace it.
+Known official identity, pending journal rows, acknowledged revisions and provenance are
+preserved. No callback-wide SQLite transaction is retained. Native success with failed
+projection remains visible in the enclosing receipt; recover by starting a new request
+with the original binding and identical preparation. Native success never proves upload
+acceptance. Scope methods serialize, reject scope exit, and drain before native release.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The identity is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>An accepted revision was supplied.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The scope has exited.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation occurred before native preparation.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Native facts or durable projection cannot be verified.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationContext_InspectAsync_" data-uid="CfSharp.CloudProtectedLocalOperationContext.InspectAsync*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationContext_InspectAsync_System_Threading_CancellationToken_" data-uid="CfSharp.CloudProtectedLocalOperationContext.InspectAsync(System.Threading.CancellationToken)">
+  InspectAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inspects fresh metadata and official item state through the original protected file object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudItemSnapshot&gt; InspectAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token observed before admitting and performing this scope step.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudItemSnapshot.html">CloudItemSnapshot</a>&gt;</dt>
+    <dd><p>A handle-free snapshot owning its identity bytes; content is not read.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The callback has exited and scope admission is closed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Scope or step cancellation was requested.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>The protected object cannot be verified or queried.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudProtectedLocalOperationContext_ReadAccessDescriptorAsync_" data-uid="CfSharp.CloudProtectedLocalOperationContext.ReadAccessDescriptorAsync*"></a>
+
+  <h3 id="CfSharp_CloudProtectedLocalOperationContext_ReadAccessDescriptorAsync_System_Threading_CancellationToken_" data-uid="CfSharp.CloudProtectedLocalOperationContext.ReadAccessDescriptorAsync(System.Threading.CancellationToken)">
+  ReadAccessDescriptorAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the original protected object's DACL into an independent .NET descriptor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;FileSystemSecurity&gt; ReadAccessDescriptorAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token observed before this serialized scope step.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.filesystemsecurity">FileSystemSecurity</a>&gt;</dt>
+    <dd><p>A FileSecurity or DirectorySecurity matching the object, containing only Access sections.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudProtectedLocalOperationContext_ReadAccessDescriptorAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Reads metadata through the library-owned native file object without hydration, path reopening
+or source access. No owner, group or SACL is requested. The returned managed copy may outlive
+the scope but does not retain its protection. Ordinary files can be read without conversion;
+writing their DACL requires local placeholder preparation to exclude new aliases.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The scope has exited.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Scope or step cancellation was requested.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Windows denies descriptor access.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>The protected object or its native metadata cannot be verified.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

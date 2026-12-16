@@ -139,6 +139,50 @@ Class CloudMoveOptions
 
   <a id="CfSharp_CloudMoveOptions__ctor_" data-uid="CfSharp.CloudMoveOptions.#ctor*"></a>
 
+  <h3 id="CfSharp_CloudMoveOptions__ctor_CfSharp_CloudDirectoryMoveProof_" data-uid="CfSharp.CloudMoveOptions.#ctor(CfSharp.CloudDirectoryMoveProof)">
+  CloudMoveOptions(CloudDirectoryMoveProof)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a directory move or recovery with its original durable pre-move proof.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudMoveOptions(CloudDirectoryMoveProof directoryMoveProof)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>directoryMoveProof</code> <a class="xref" href="CfSharp.CloudDirectoryMoveProof.html">CloudDirectoryMoveProof</a></dt>
+    <dd><p>Owned evidence for this exact source and intended destination.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudMoveOptions__ctor_CfSharp_CloudDirectoryMoveProof__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Does not permit replacement. The immutable value owns no native protection; the move
+authenticates its original store record and verifies the actual object. Use only for
+directories; files retain the boolean constructor and existing replacement behavior.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The proof is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudMoveOptions__ctor_" data-uid="CfSharp.CloudMoveOptions.#ctor*"></a>
+
   <h3 id="CfSharp_CloudMoveOptions__ctor_System_Boolean_" data-uid="CfSharp.CloudMoveOptions.#ctor(System.Boolean)">
   CloudMoveOptions(bool)
   
@@ -195,6 +239,38 @@ Class CloudMoveOptions
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="CfSharp.CloudMoveOptions.html">CloudMoveOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudMoveOptions_DirectoryMoveProof_" data-uid="CfSharp.CloudMoveOptions.DirectoryMoveProof*"></a>
+
+  <h3 id="CfSharp_CloudMoveOptions_DirectoryMoveProof" data-uid="CfSharp.CloudMoveOptions.DirectoryMoveProof">
+  DirectoryMoveProof
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets optional durable directory move evidence, or null for normal automatic preparation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudDirectoryMoveProof? DirectoryMoveProof { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudDirectoryMoveProof.html">CloudDirectoryMoveProof</a></dt>
     <dd></dd>
   </dl>
 

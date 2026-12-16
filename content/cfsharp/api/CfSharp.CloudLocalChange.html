@@ -137,6 +137,44 @@ Class CloudLocalChange
 </h2>
 
 
+  <a id="CfSharp_CloudLocalChange_Association_" data-uid="CfSharp.CloudLocalChange.Association*"></a>
+
+  <h3 id="CfSharp_CloudLocalChange_Association" data-uid="CfSharp.CloudLocalChange.Association">
+  Association
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the association of this original observation, including after a full rescan.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudLocalChangeAssociation Association { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudLocalChangeAssociation.html">CloudLocalChangeAssociation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudLocalChange_Association_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Available on both legacy batches and paged reads, including existing journal rows.
+A bound observation identifies the item, not a specific version of its bytes. An unresolved
+observation cannot be attributed using the current path alone. Acknowledging a full rescan
+neither assigns an item ID nor acknowledges this operation.</p>
+</div>
+
+
+
+
   <a id="CfSharp_CloudLocalChange_IsDirectory_" data-uid="CfSharp.CloudLocalChange.IsDirectory*"></a>
 
   <h3 id="CfSharp_CloudLocalChange_IsDirectory" data-uid="CfSharp.CloudLocalChange.IsDirectory">

@@ -267,7 +267,7 @@ Class CloudLocalChangeFeedOptions
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Gets the maximum time allowed for cooperative watcher shutdown.</p>
+  <div class="markdown level1 summary"><p>Gets the maximum time allowed for the notification worker to drain during shutdown.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -288,6 +288,10 @@ Class CloudLocalChangeFeedOptions
 
 
 
+  <h4 class="section" id="CfSharp_CloudLocalChangeFeedOptions_ShutdownTimeout_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A timed-out drain persists a full-rescan fence before canceling the worker. Waiting for that
+durable store transaction and deferred cleanup can extend disposal beyond this timeout.</p>
+</div>
 
 
 

@@ -150,10 +150,28 @@ be owned by only one open store and is permanently bound to one sync-root path. 
 returned store to release process ownership.
 </p>
 <p>
+Main, WAL, shared-memory and ownership-lock files must each have exactly one hard link.
+Unsafe layouts fail with <a class="xref" href="CfSharp.Storage.Sqlite.SqliteCloudStateStoreError.html#CfSharp_Storage_Sqlite_SqliteCloudStateStoreError_InvalidPath">InvalidPath</a> before SQLite
+initialization. Retained main/sidecar handles also hold non-waiting physical ownership locks,
+so an alias added during an open lifetime cannot admit a second provider owner. Contention
+fails with <a class="xref" href="CfSharp.Storage.Sqlite.SqliteCloudStateStoreError.html#CfSharp_Storage_Sqlite_SqliteCloudStateStoreError_AlreadyInUse">AlreadyInUse</a> independently of root context.
+This cooperative provider protocol does not exclude arbitrary direct SQLite clients.
+</p>
+<p>
+The store checkpoints WAL and closes its SQLite connection before releasing its ownership.
+The verified WAL and shared-memory files may remain for SQLite to reuse on the next open.
+</p>
+<p>
 The factory is immutable and safe for concurrent calls, although concurrent opens for the same
 database deterministically allow only one owner. The returned store serializes SQLite writes;
 each transaction and its repositories remain single-consumer objects as required by the core
 state-store contract. This provider supports Windows only.
+</p>
+<p>
+Construction initializes Microsoft.Data.Sqlite and the bundled provider,
+without opening a database or acquiring file ownership. Construct the factory in an application
+identity that can read the deployed binaries before using it in an impersonated execution context.
+Opening and all file access still run under the caller's identity; the factory never changes tokens.
 </p>
 </div>
 
@@ -202,6 +220,10 @@ state-store contract. This provider supports Windows only.
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
     <dd><p>The timeout is not positive or exceeds the SQLite integer millisecond range.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.typeinitializationexception">TypeInitializationException</a></dt>
+    <dd><p>SQLite or its runtime dependencies could not initialize. The original
+loader or native initialization exception is retained as the inner exception.</p>
 </dd>
   </dl>
 

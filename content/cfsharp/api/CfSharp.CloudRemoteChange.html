@@ -185,7 +185,10 @@ check before a namespace mutation.
     <dd><p>Canonical destination path relative to the sync root.</p>
 </dd>
     <dt><code>itemId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a>?</dt>
-    <dd><p>Known CfSharp item identifier, when the provider has one.</p>
+    <dd><p>Known or explicitly requested CfSharp item identifier. A distinct upsert at a retired path
+creates this identity while retaining the predecessor tombstone. A conflicting live identity
+is not replaced or silently substituted. Without an ID, a matching remote identity is reused;
+otherwise a new identity is allocated and retained before native creation.</p>
 </dd>
     <dt><code>previousRemoteRevision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>Revision expected before this change, when known.</p>

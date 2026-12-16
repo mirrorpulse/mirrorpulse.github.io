@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class CloudItemCoordinationException | CfSharp documentation ">
       
-      <meta name="description" content="Reports that a file-system mutation completed but its corresponding durable-state change did not commit.">
+      <meta name="description" content="Reports that a file-system mutation completed but durable coordination or native completion validation failed.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -84,8 +84,8 @@ Class CloudItemCoordinationException
   <dl><dt>Assembly</dt><dd>CfSharp.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Reports that a file-system mutation completed but its corresponding durable-state change did
-not commit.</p>
+  <div class="markdown summary"><p>Reports that a file-system mutation completed but durable coordination or native completion
+validation failed.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -199,6 +199,39 @@ outcome. Retrying identity operations is safe when the native identity already m
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudItemCoordinationException_DirectoryReconciliation_" data-uid="CfSharp.CloudItemCoordinationException.DirectoryReconciliation*"></a>
+
+  <h3 id="CfSharp_CloudItemCoordinationException_DirectoryReconciliation" data-uid="CfSharp.CloudItemCoordinationException.DirectoryReconciliation">
+  DirectoryReconciliation
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets directory recovery facts, including a real commit followed by failed native validation,
+or null for other coordination failures. The original underlying failure remains the inner exception.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudDirectoryMoveReconciliationResult? DirectoryReconciliation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudDirectoryMoveReconciliationResult.html">CloudDirectoryMoveReconciliationResult</a></dt>
     <dd></dd>
   </dl>
 

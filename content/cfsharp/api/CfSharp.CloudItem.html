@@ -565,10 +565,11 @@ placeholder state cannot survive an earlier external child deletion.</p>
     <dd><p>One valid destination child name.</p>
 </dd>
     <dt><code>options</code> <a class="xref" href="CfSharp.CloudMoveOptions.html">CloudMoveOptions</a></dt>
-    <dd><p>Collision behavior, or null for no replacement.</p>
+    <dd><p>Collision behavior or an original directory proof, or null for no replacement.</p>
 </dd>
     <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
-    <dd><p>Token observed before the synchronous file-system move and during durable-state work.</p>
+    <dd><p>Token observed during preparation and immediately before the synchronous file-system move,
+including after capability fallback. Durable recovery after native success ignores cancellation.</p>
 </dd>
   </dl>
 
@@ -576,7 +577,11 @@ placeholder state cannot survive an earlier external child deletion.</p>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudItemMoveResult.html">CloudItemMoveResult</a>&gt;</dt>
     <dd><p>A new immutable reference and snapshot at the destination. This reference remains bound to
-the old path and is not mutated.</p>
+the old path and is not mutated.
+Managed directory results also expose <a class="xref" href="CfSharp.CloudItemMoveResult.html#CfSharp_CloudItemMoveResult_DirectoryReconciliation">DirectoryReconciliation</a>
+and its rescan requirement. Supported managed directories prepare durable evidence before
+moving; a retry uses that retained evidence or the explicitly supplied proof and never moves
+an absent source again. An absent directory without historical evidence fails closed.</p>
 </dd>
   </dl>
 
@@ -586,6 +591,22 @@ the old path and is not mutated.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudItem_MoveToAsync_CfSharp_CloudDirectory_System_String_CfSharp_CloudMoveOptions_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>An admitted move retains its operation lease through preparation, native movement, and
+durable recovery. Concurrent owner disposal waits for that work; new public operations
+are rejected after stopping begins. Cancellation cannot interrupt durable recovery after
+the synchronous native move succeeds.
+Cancellation after preparation may leave its metadata committed while the native source
+and official item paths remain unchanged.
+Known file paths and retained live membership of source and destination ancestors commit
+together, with each ancestor refreshed once. Their native bindings, immutable directory
+preparations and receipts, and existing pending journal operations remain unchanged.
+A failed file projection can be retried on the original source reference and destination,
+including after restart, without issuing another move when the source is already absent.
+An ordinary directory move also relocates existing managed descendants' live provenance
+and rebuilds their membership in that path transaction, retaining their native identities
+and immutable recovery history. It does not create evidence for an ordinary directory.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -601,10 +622,98 @@ state already identifies an unrelated destination item.</p>
     <dd><p>Windows rejects the namespace move.</p>
 </dd>
     <dt><a class="xref" href="CfSharp.CloudItemCoordinationException.html">CloudItemCoordinationException</a></dt>
-    <dd><p>Windows moved the item but durable subtree paths could not be committed.</p>
+    <dd><p>Windows moved the item but durable subtree paths or native completion validation failed.
+Directory recovery facts preserve whether projection actually committed.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
     <dd><p>Cancellation was observed before the synchronous move or during pre-move state access.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner began stopping before this move was admitted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudItem_ReadUsnAsync_" data-uid="CfSharp.CloudItem.ReadUsnAsync*"></a>
+
+  <h3 id="CfSharp_CloudItem_ReadUsnAsync_System_Threading_CancellationToken_" data-uid="CfSharp.CloudItem.ReadUsnAsync(System.Threading.CancellationToken)">
+  ReadUsnAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads this file or directory's current file-system update sequence number (USN).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;long&gt; ReadUsnAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token observed while acquiring the operation lease and before the synchronous Windows query.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>&gt;</dt>
+    <dd><p>The last USN recorded by Windows for the item. A zero value is unavailable for conditional
+synchronization; only a positive value may be used with <a class="xref" href="CfSharp.CloudInSyncChangeOptions.html">CloudInSyncChangeOptions</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudItem_ReadUsnAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+On Windows 10 version 1709 or later, this uses <code>FSCTL_READ_FILE_USN_DATA</code> on an
+attribute-only handle. It supports ordinary items and Cloud Files placeholders, does not
+hydrate content, and closes the handle before returning. The file system must support USN
+queries (NTFS or ReFS); unavailable journals and native failures are not silently replaced
+with unconditional synchronization. No journal is created or modified by this query.
+</p>
+<p>
+The owning file system must remain started. Calls participate in its operation coordination
+and may be made concurrently, but the returned observation does not lock out external writers
+or identify a content hash. Read a positive USN before verifying uploaded content, close any
+verification streams, and pass that same USN to <a class="xref" href="CfSharp.CloudItem.html#CfSharp_CloudItem_SetInSyncAsync_System_Boolean_CfSharp_CloudInSyncChangeOptions_System_Threading_CancellationToken_">SetInSyncAsync(bool, CloudInSyncChangeOptions?, CancellationToken)</a>. If verification
+or the USN condition fails, reconcile and retry; never fall back to an unconditional mark.
+Tokens are scoped to the same existing item and current volume journal, not durable versions
+across deletion, replacement, or journal recreation. This reference remains path-bound.
+A positive file-system USN does not guarantee that the installed Cloud Files platform will
+accept a conditional mark; some Windows builds reject even a freshly verified token with
+<code>ERROR_CLOUD_FILE_NOT_IN_SYNC</code>. That native failure remains visible to the caller.
+</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owning file system has not started, the item has another kind, or it is a non-Cloud Files
+reparse point.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owning file system is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation was requested before the query.</p>
+</dd>
+    <dt><a class="xref" href="CfSharp.CloudFilesException.html">CloudFilesException</a></dt>
+    <dd><p>Windows cannot open or query the item, including missing items, access denial, or an
+unsupported or unavailable journal. The original Win32 error is preserved as an HRESULT.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>Windows returned a malformed or truncated USN record.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>Windows returned an unsupported USN record version.</p>
 </dd>
   </dl>
 
@@ -654,6 +763,75 @@ an incomplete file may synchronously request content from the connected provider
 </dd>
     <dt><a class="xref" href="CfSharp.CloudItemCoordinationException.html">CloudItemCoordinationException</a></dt>
     <dd><p>Windows reverted the item but durable identity state could not be removed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudItem_RunProtectedLocalOperationAsync_" data-uid="CfSharp.CloudItem.RunProtectedLocalOperationAsync*"></a>
+
+  <h3 id="CfSharp_CloudItem_RunProtectedLocalOperationAsync_CfSharp_CloudProtectedLocalOperationRequest_System_Func_CfSharp_CloudProtectedLocalOperationContext_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask__System_Threading_CancellationToken_" data-uid="CfSharp.CloudItem.RunProtectedLocalOperationAsync(CfSharp.CloudProtectedLocalOperationRequest,System.Func{CfSharp.CloudProtectedLocalOperationContext,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask},System.Threading.CancellationToken)">
+  RunProtectedLocalOperationAsync(CloudProtectedLocalOperationRequest, Func&lt;CloudProtectedLocalOperationContext, CancellationToken, ValueTask&gt;, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Awaits a short protected local operation on the caller's original native object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudProtectedLocalOperationResult&gt; RunProtectedLocalOperationAsync(CloudProtectedLocalOperationRequest request, Func&lt;CloudProtectedLocalOperationContext, CancellationToken, ValueTask&gt; callback, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="CfSharp.CloudProtectedLocalOperationRequest.html">CloudProtectedLocalOperationRequest</a></dt>
+    <dd><p>Previously captured binding and requested protection.</p>
+</dd>
+    <dt><code>callback</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="CfSharp.CloudProtectedLocalOperationContext.html">CloudProtectedLocalOperationContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a>&gt;</dt>
+    <dd><p>Application work awaited to its actual completion; keep it local and short.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Requests cancellation and stops new scope work without aborting callback draining.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudProtectedLocalOperationResult.html">CloudProtectedLocalOperationResult</a>&gt;</dt>
+    <dd><p>A receipt after the callback, admitted scope operations and resources have drained.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudItem_RunProtectedLocalOperationAsync_CfSharp_CloudProtectedLocalOperationRequest_System_Func_CfSharp_CloudProtectedLocalOperationContext_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask__System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The library retains one owned Windows file object, path admission and the state-store lifetime
+across callback awaits. File share-none rejects conflicting data and namespace opens; it does
+not depend on an automatically invalidatable CFAPI opaque handle. Directory mode provides
+metadata and DACL access only. Neither mode freezes tree membership or ordinary-file aliases.
+Use the context for same-object inspection. Unsupported nested facade operations and owner
+disposal from this callback fail immediately to avoid self-waiting. Escaped contexts reject
+work after callback exit. An uncooperative callback or native driver may delay cancellation;
+no native resource is released while admitted work can still use it. No SQLite transaction
+remains open around application code. No source content, remote credentials or network work
+is supplied, and this API does not mark in sync or ACK journal entries.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>A required argument is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner has not started, or the call reenters another protected callback.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed before admission.</p>
 </dd>
   </dl>
 

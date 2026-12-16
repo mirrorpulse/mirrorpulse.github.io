@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
   "project": "CfSharp",
-  "sourceCommit": "f640b353eb2f18f0abba80c53feef123d1d80e49",
-  "generatedAtUtc": "2026-09-27T02:57:32.0400964Z",
+  "sourceCommit": "de5cc9ba49ed5b6bd4b33109223da236f67bf330",
+  "generatedAtUtc": "2026-12-16T00:57:47.6030121Z",
   "generator": {
     "name": "DocFX",
     "version": "2.81.0"
   },
   "configuration": "Release",
-  "sourceVersion": "0.1.0-preview.1",
   "contentRoot": "cfsharp",
   "files": [
     {
@@ -18,13 +17,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 10599,
-      "sha256": "C5C58D9ADC3AD3AB475E1A628AA8AA38864C4550459B89EC06A7B24797F5A9F9"
+      "bytes": 12701,
+      "sha256": "2FD1F5407829B32136FC8113AA02FD33E2B26DA4639BAF8E540E6F62F612E830"
     },
     {
       "path": "index.json",
-      "bytes": 489800,
-      "sha256": "30BCFA5281646399AFCC55AF1B5C704C81B68C51B58CC1C499ECC3DABBE93D01"
+      "bytes": 797325,
+      "sha256": "9B8072E0BF3E4B3BBE047DC2EA69AA22A2D930FBF3FF19BD94F07241CC1D5E65"
     },
     {
       "path": "logo.svg",
@@ -33,18 +32,18 @@
     },
     {
       "path": "toc.html",
-      "bytes": 68326,
-      "sha256": "23AC823515F1C6D6012B321202DD08C0F56D171C4F33B9F15D7A106DC98FC9B0"
+      "bytes": 77833,
+      "sha256": "ADE3D04E8882531DEF03F324026B43547EE3CA48EC35774B2D2D053121F4A11B"
     },
     {
       "path": "toc.json",
-      "bytes": 56663,
-      "sha256": "E647B891CDB1CA8B57AA71C641F7AB72549F4DC50CE6785C851ED686C393CF9F"
+      "bytes": 64897,
+      "sha256": "926EC26C87E87CBE2D5FCAB915D233DE6275D04C174F89EAE53D66074FD01D6D"
     },
     {
       "path": "xrefmap.yml",
-      "bytes": 987532,
-      "sha256": "4F69AD2BE06590E391A3815F6C041E48744C4A1024AE8ADA0F4EF9F2EB786297"
+      "bytes": 1186803,
+      "sha256": "EC8FA710311573E94263984A16B3E383E3A872D6DD08149DC8189A17C41C24E4"
     },
     {
       "path": "api/CfSharp.CloudAvailabilityChangeResult.html",
@@ -72,6 +71,31 @@
       "sha256": "12D0D3268899A9BB7EFD25C6091C429E32D1C86E04B315C076BC639D11D0DB80"
     },
     {
+      "path": "api/CfSharp.CloudContentConfirmationOutcome.html",
+      "bytes": 7559,
+      "sha256": "6DE7378AC532BBAB98A144491AE798CA7E209B8AC2F07782EDCB5E445A65BEEF"
+    },
+    {
+      "path": "api/CfSharp.CloudContentConfirmationRequest.html",
+      "bytes": 19402,
+      "sha256": "3718D9F8B324D713C027C2A7B32FD396849EE7609A5F06F233D7E40E4B0C1EE4"
+    },
+    {
+      "path": "api/CfSharp.CloudContentConfirmationResult.html",
+      "bytes": 24348,
+      "sha256": "BD2BFB7AF62309526425A6468F843D7C91E34B99B44821487E16445CFFBFF6A5"
+    },
+    {
+      "path": "api/CfSharp.CloudContentConfirmationStage.html",
+      "bytes": 5783,
+      "sha256": "583B660E1F5C3E273DA2B97F40568720F7293F724FF58BBD7DFF1EB2888BE944"
+    },
+    {
+      "path": "api/CfSharp.CloudContentPreparation.html",
+      "bytes": 5173,
+      "sha256": "E8724EF3A0D8D594B10C97E89E3F109111ADA4D0729BA2EAC1D169745971767C"
+    },
+    {
       "path": "api/CfSharp.CloudCorrelationVector.html",
       "bytes": 17060,
       "sha256": "A64F377D5E3366D496E8E1EFABCC569A39EE40A7A834924D649B0B62E6FDC09A"
@@ -88,8 +112,8 @@
     },
     {
       "path": "api/CfSharp.CloudDirectory.html",
-      "bytes": 32614,
-      "sha256": "8F5A08992522C66B434963C4F93C6BFB2AF8D7EA4E17410164BD76D405C5AFD0"
+      "bytes": 49980,
+      "sha256": "F312ACD65689ADA585357C6D911027AD5C2A8F878F220436A00D80F2C6026901"
     },
     {
       "path": "api/CfSharp.CloudDirectoryEntryKinds.html",
@@ -110,6 +134,26 @@
       "path": "api/CfSharp.CloudDirectoryEnumerationOrder.html",
       "bytes": 5043,
       "sha256": "8EDEA42A1943EC504D28E499598B5150492EBFD041EA809F52E829D4D1B049A2"
+    },
+    {
+      "path": "api/CfSharp.CloudDirectoryMoveProof.html",
+      "bytes": 15448,
+      "sha256": "383ABCF3F92A285800E4AB46E35582762843CDCA889858898E757458E0BCFEB4"
+    },
+    {
+      "path": "api/CfSharp.CloudDirectoryMoveReconciliationOutcome.html",
+      "bytes": 6390,
+      "sha256": "483015D2635FDF707E1FFBEA48AF9E581A1BD1598C65FACA0C5F7A52DF592185"
+    },
+    {
+      "path": "api/CfSharp.CloudDirectoryMoveReconciliationResult.html",
+      "bytes": 13271,
+      "sha256": "9457982826EB5E7B0D196D4DAE681DAE40E472A534365D516CB1C77ADFFA5FD4"
+    },
+    {
+      "path": "api/CfSharp.CloudDirectoryMoveReconciliationStage.html",
+      "bytes": 5690,
+      "sha256": "E0CCC686BC85103DE3E178739927B73AD3CC4C719CA49EE279F1A60663B96A0C"
     },
     {
       "path": "api/CfSharp.CloudDirectoryPlaceholderSpec.Builder.html",
@@ -133,8 +177,8 @@
     },
     {
       "path": "api/CfSharp.CloudFile.html",
-      "bytes": 16744,
-      "sha256": "B29EDB7C631E2F561D062B806E3C7E52C451AA0D412B1E7D1B20246DA7687FC2"
+      "bytes": 23767,
+      "sha256": "B5D489D2EE885B60519FF6CEB52157DED2CA00A17826BB7C4A88C8872499011F"
     },
     {
       "path": "api/CfSharp.CloudFileContentMode.html",
@@ -183,13 +227,13 @@
     },
     {
       "path": "api/CfSharp.CloudFileSystem.Builder.html",
-      "bytes": 11790,
-      "sha256": "F214691462C00402114476EE9E7FA183FE7F949209BCDF251479E525942AD1F7"
+      "bytes": 12086,
+      "sha256": "16DA0388766B4550E2692A862027724498DB94C59BC8A56B2CEC641C05BE6E30"
     },
     {
       "path": "api/CfSharp.CloudFileSystem.html",
-      "bytes": 37000,
-      "sha256": "4E9188F59A1D2C28C2180587CF3CF7498D8628426CACAE06B6158BF4AF7B32AA"
+      "bytes": 91419,
+      "sha256": "862687459651ECDB6FF9BF6DBCD78F3552DE6720680D2ABC49E4B082EAC7FEA3"
     },
     {
       "path": "api/CfSharp.CloudFileSystemLifecycleState.html",
@@ -223,13 +267,13 @@
     },
     {
       "path": "api/CfSharp.CloudItem.html",
-      "bytes": 32372,
-      "sha256": "3E65CD435C8B516092D7EA71CA9F1BF5CF2A8C0C7C92658937FCDA379AC65C87"
+      "bytes": 44267,
+      "sha256": "FDF532EF1191D0A8A2FA6E9EFC9AE3FAF82A846BAB05E8C2C0EC53D22646B59C"
     },
     {
       "path": "api/CfSharp.CloudItemCoordinationException.html",
-      "bytes": 11889,
-      "sha256": "21AE1E61F0942CE616F28F0874E23113D50880D67A82FB1AFDCB44C5B58FE8DC"
+      "bytes": 12945,
+      "sha256": "8CC9E832528909935312BFCA6C48755150C8BFEC74B4D5ADCE6CD182FCAC1747"
     },
     {
       "path": "api/CfSharp.CloudItemDeleteResult.html",
@@ -258,8 +302,8 @@
     },
     {
       "path": "api/CfSharp.CloudItemMoveResult.html",
-      "bytes": 9582,
-      "sha256": "486CE3AFA95A7AF0C15CB7FC893FC3E35D196C9B9292AEBA1A4174D31BBF8F15"
+      "bytes": 10649,
+      "sha256": "5DFCDC79A3B0E8BDF21AE411177FDE8B2F78EFA9DD05C5A9C10753580A71286E"
     },
     {
       "path": "api/CfSharp.CloudItemOperationStatus.html",
@@ -268,8 +312,8 @@
     },
     {
       "path": "api/CfSharp.CloudItemSnapshot.html",
-      "bytes": 25472,
-      "sha256": "E3E003A3A0CCF8645260F29BDAAD9850A252D26584D5FA7FB5A75B5DCED1373C"
+      "bytes": 26803,
+      "sha256": "40D533E1B203A670A6E1FCD0E229200D556EDCF6D546A79C65A0AD68B6310F2A"
     },
     {
       "path": "api/CfSharp.CloudItemState.html",
@@ -278,13 +322,18 @@
     },
     {
       "path": "api/CfSharp.CloudLocalChange.html",
-      "bytes": 11444,
-      "sha256": "A24DB809044F347E35221508DEA763E59DA8E7E443E2A8E56E27E4FDE3509368"
+      "bytes": 12677,
+      "sha256": "833CF69405F37A67352239AEBE6EED3F60AD3FD1E4D6B5D698073C0064CC5C04"
     },
     {
       "path": "api/CfSharp.CloudLocalChangeAcknowledgement.html",
       "bytes": 8820,
       "sha256": "6A1E4316C43DCCE87F5B16DC146D249BB78ABFABFF85A01DB1CE3F02867F37C9"
+    },
+    {
+      "path": "api/CfSharp.CloudLocalChangeAssociation.html",
+      "bytes": 5082,
+      "sha256": "30E20392B7FCBE885F5639033E974B7113F17D32748A30FF03E09A29B13CE65E"
     },
     {
       "path": "api/CfSharp.CloudLocalChangeBatch.html",
@@ -293,18 +342,43 @@
     },
     {
       "path": "api/CfSharp.CloudLocalChangeFeed.html",
-      "bytes": 25253,
-      "sha256": "241C9C986BA17CDB50DCDCE2B7AFD286BAEA10F702015D805DE83A8ED419592F"
+      "bytes": 45942,
+      "sha256": "94CE25AADD004F603E843D2476F62380189D4AEF669EDF980828E1A355C2C2FD"
     },
     {
       "path": "api/CfSharp.CloudLocalChangeFeedOptions.html",
-      "bytes": 15330,
-      "sha256": "B6252E7D9B321B2F6CB742EA01CD9CFD691A9E05688CCFA4138E129C3D1481BA"
+      "bytes": 15684,
+      "sha256": "F83A0A4DAD8985247A5ABEC3587A680FE259943EF132ADAACA505D5F7646519E"
+    },
+    {
+      "path": "api/CfSharp.CloudLocalChangeJournalException.html",
+      "bytes": 9675,
+      "sha256": "1EA67577F92CE891BC3129633020C92C197FB9725F19AC9B15313C8845F63F0F"
     },
     {
       "path": "api/CfSharp.CloudLocalChangeKind.html",
-      "bytes": 5132,
-      "sha256": "F1AD78F3ED3309047FB4A9D052E330C0F53967984144F06703F8A8590E86FDCA"
+      "bytes": 5738,
+      "sha256": "554FB8ABE416161E1815B4333C000C246F620BC83BD5D522FB1DB431766F1DBC"
+    },
+    {
+      "path": "api/CfSharp.CloudLocalChangePage.html",
+      "bytes": 9541,
+      "sha256": "057593CDB4FF0D59649D82776D96E152E5A7B1519DB4770F2182F32A33C1D331"
+    },
+    {
+      "path": "api/CfSharp.CloudLocalChangeRescan.html",
+      "bytes": 6004,
+      "sha256": "FF2E29043609C32BD89DBEFB2553CFCDB13041788C72A0D1BCBEF25531BF3834"
+    },
+    {
+      "path": "api/CfSharp.CloudLocalChangeScan.html",
+      "bytes": 8890,
+      "sha256": "9E51DD549BA63166315ACCCBBC2BBD048AC43A81FE46F4A403AED903A1E48B79"
+    },
+    {
+      "path": "api/CfSharp.CloudLocalFileBinding.html",
+      "bytes": 15828,
+      "sha256": "26C5B36D4FA55C3580B08E639A747F5F1AEF55AC5116118BA9AFBEC872368DE0"
     },
     {
       "path": "api/CfSharp.CloudMetadataWriteMode.html",
@@ -313,13 +387,18 @@
     },
     {
       "path": "api/CfSharp.CloudMoveOptions.html",
-      "bytes": 7807,
-      "sha256": "0EDA21621EDDA9441E3FC9D506B6E91D82AB09271BE565E59DF53C82E11549A6"
+      "bytes": 10220,
+      "sha256": "0E55EFCA669EF28464E0890AB7BCC9F5188BA5FBAE63AAF108AF17E8F1BC7450"
     },
     {
       "path": "api/CfSharp.CloudOperationJournalEntry.html",
       "bytes": 14387,
       "sha256": "A617CE400D25C42B486370F6761896A4091EBD52875EBD4648C1D0437894CBD8"
+    },
+    {
+      "path": "api/CfSharp.CloudOperationJournalPage.html",
+      "bytes": 11118,
+      "sha256": "2213AC5661C70115BE49AF2EB4D6968781FCF8C9E6024FCC197552575F3FD7B2"
     },
     {
       "path": "api/CfSharp.CloudPinState.html",
@@ -372,6 +451,26 @@
       "sha256": "D292236372D44437878BBB095C8A2129C171E6E490A33F44BB94A3CD962F02DB"
     },
     {
+      "path": "api/CfSharp.CloudPlaceholderCreationReceipt.html",
+      "bytes": 10881,
+      "sha256": "5A0D6D9EFB8006FA131051358B1EDBACED80D3C63726769ECEDD48FFD3EA61AC"
+    },
+    {
+      "path": "api/CfSharp.CloudPlaceholderCreationRecoveryResult.html",
+      "bytes": 9382,
+      "sha256": "A5B78774A1D7FB77136955A28FFDDFACDE05044E6881ECFE29B273E3683E8CEF"
+    },
+    {
+      "path": "api/CfSharp.CloudPlaceholderCreationRecoveryStatus.html",
+      "bytes": 6769,
+      "sha256": "E6B1A0FBBAFC5AB49F66F91111E49E4E67A3E05A7681F532D000DF0BE401AD9D"
+    },
+    {
+      "path": "api/CfSharp.CloudPlaceholderCreationRequest.html",
+      "bytes": 9545,
+      "sha256": "CD121B589E56AFFF2EA709F8BA25B4950404EC211ACC8211AAE0FF426C6B1B1C"
+    },
+    {
       "path": "api/CfSharp.CloudPlaceholderCreationResult.html",
       "bytes": 7232,
       "sha256": "60A9ECE5EACEF1622DC632D000A2795EEADD9A12C3DBAEC3E69A6D9D284281B5"
@@ -403,8 +502,8 @@
     },
     {
       "path": "api/CfSharp.CloudPlaceholderMutationResult.html",
-      "bytes": 9194,
-      "sha256": "DA64A87DE8C91906B41C008596415328A44D93EAA0AC23B6716E8250763C8D9A"
+      "bytes": 9697,
+      "sha256": "6E6DEC91A2ECEEC4212FBC7470879D90CB7544A0E83D2D37A037EB04476D0705"
     },
     {
       "path": "api/CfSharp.CloudPlaceholderPatch.Builder.html",
@@ -465,6 +564,36 @@
       "path": "api/CfSharp.CloudProgressTarget.html",
       "bytes": 14733,
       "sha256": "7229D3B4513CA71DB460074DC4CA0DB7D08C7E0F9A260DE456FA915F180C7ECB"
+    },
+    {
+      "path": "api/CfSharp.CloudProtectedLocalOperationContext.html",
+      "bytes": 22396,
+      "sha256": "BD93ADC515599113DB7C0B989C27485A275DF9C05299752ECF396B14CCA46044"
+    },
+    {
+      "path": "api/CfSharp.CloudProtectedLocalOperationMode.html",
+      "bytes": 5089,
+      "sha256": "C71C987E8EDC0B57A55D028B2051ADB9227E2FA417B569749E0A04D44708E7E3"
+    },
+    {
+      "path": "api/CfSharp.CloudProtectedLocalOperationOutcome.html",
+      "bytes": 6759,
+      "sha256": "3161264BF7836EED31F31E3B463B2CCC900347E49E10FFCE489D8ABD01C27F18"
+    },
+    {
+      "path": "api/CfSharp.CloudProtectedLocalOperationRequest.html",
+      "bytes": 16686,
+      "sha256": "5B8E69E274ED304B78941BB5D1E7C5EC97ACFD7831ABCF182EC1350AB4478808"
+    },
+    {
+      "path": "api/CfSharp.CloudProtectedLocalOperationResult.html",
+      "bytes": 23191,
+      "sha256": "C6BEC147162AAABC2706EB2581D82F1851607AEDE35ADAAC3A319D619F3D7DB7"
+    },
+    {
+      "path": "api/CfSharp.CloudProtectedLocalOperationStage.html",
+      "bytes": 6027,
+      "sha256": "74999A578F1AFF34982EB34244826E2F39073E1576EED33EBFD3EBF71AC0E5E3"
     },
     {
       "path": "api/CfSharp.CloudProviderCompletionNotification.html",
@@ -588,13 +717,18 @@
     },
     {
       "path": "api/CfSharp.CloudRemoteApplyOptions.html",
-      "bytes": 17650,
-      "sha256": "6E207550EEC19FB61034ABF6E896171144D2E2E5E4817AD0735A35B4126670AD"
+      "bytes": 22030,
+      "sha256": "0D05546DDF04B3D09DA53D548C25F5DBA091EA2B0016619CA9A46411BCB958C5"
     },
     {
       "path": "api/CfSharp.CloudRemoteApplyResult.html",
-      "bytes": 10598,
-      "sha256": "3EE58CBA3EA478534DC8528621791D5EF1EC84A77ABB4EFCB71874800037CCBB"
+      "bytes": 10746,
+      "sha256": "366EE1121F749AC24C713C39E0201E937F3AD13220E27550D5DAA29BC0DA3AD3"
+    },
+    {
+      "path": "api/CfSharp.CloudRemoteAttributeEchoPolicy.html",
+      "bytes": 6872,
+      "sha256": "B572265B5609859FA57316BD6CF1A9FF84296EDA7C9944464F7F2879BB144040"
     },
     {
       "path": "api/CfSharp.CloudRemoteBatchState.html",
@@ -608,8 +742,8 @@
     },
     {
       "path": "api/CfSharp.CloudRemoteChange.html",
-      "bytes": 19655,
-      "sha256": "646C5AD7EF838F1D780EB0E417DD999DC7097F5499E5D70BB49D340E91DE97A7"
+      "bytes": 19950,
+      "sha256": "D63CFC61EAD7909A9C18A23138A0A22C7AD6045AA485F0993A39EAE41B6C01E6"
     },
     {
       "path": "api/CfSharp.CloudRemoteChangeBatch.html",
@@ -632,14 +766,39 @@
       "sha256": "FEE76938F1CE4025C69CB91E0B436E8D97F384C01C62A78474DA8B9941AEEE3B"
     },
     {
+      "path": "api/CfSharp.CloudRemoteConflictDismissalStatus.html",
+      "bytes": 5389,
+      "sha256": "5246CFAE9BF57DBA52E470934EB821E690EACF187F9DBC80E65FB7D5CF99F8BC"
+    },
+    {
       "path": "api/CfSharp.CloudRemoteConflictReason.html",
-      "bytes": 5685,
-      "sha256": "CD0AA77B1AF72D6CCFEDAAF00F64D0DBC24D64C5A59A7A8BA2139DE68C4A4B8C"
+      "bytes": 7799,
+      "sha256": "4777234F58593FC56FEA7F8B9FD7F1EA38BB475DD04D9FE662AB8E3B2C4E2069"
+    },
+    {
+      "path": "api/CfSharp.CloudRemoteConflictRecord.html",
+      "bytes": 8469,
+      "sha256": "478CA4670B2169A5AF8E5C306A65E8CDB8CD313E0081C96B57868B554188F012"
     },
     {
       "path": "api/CfSharp.CloudRemoteConflictResolution.html",
       "bytes": 8912,
       "sha256": "1B652EEF79CEA98CE851B6B737103FA7DDF0513E391122764F94B1B874AE9F3E"
+    },
+    {
+      "path": "api/CfSharp.CloudRemoteDeleteReconciliationResult.html",
+      "bytes": 13132,
+      "sha256": "335A683F01FFDB5741A006F351305670ACBCBD8245B1E67CE366D953AE277F16"
+    },
+    {
+      "path": "api/CfSharp.CloudRemoteDeleteReconciliationStatus.html",
+      "bytes": 6879,
+      "sha256": "A5D261245D689ECC481FE5EF6EC73CE7CB0B118646A8A0BEFACC264F03D99748"
+    },
+    {
+      "path": "api/CfSharp.CloudRemoteDeleteRecoveryException.html",
+      "bytes": 10775,
+      "sha256": "29A55EE7AB7554D7D33254AD6D0CAC83A21B8E77ACBA1269A82A49B6A291F394"
     },
     {
       "path": "api/CfSharp.CloudRemoteDirectoryEntry.html",
@@ -658,8 +817,8 @@
     },
     {
       "path": "api/CfSharp.CloudStateChangeResult.html",
-      "bytes": 7871,
-      "sha256": "4586C253C6780A9EEE94CBC3DCA6997B8585A43D7B3CF069645E53453C9E8D72"
+      "bytes": 8301,
+      "sha256": "3046498846560A8B5F317E608F899F1E00BEB2C640E7E09D4D82F2DB95E4EBAF"
     },
     {
       "path": "api/CfSharp.CloudStateCheckpoint.html",
@@ -753,13 +912,18 @@
     },
     {
       "path": "api/CfSharp.html",
-      "bytes": 40698,
-      "sha256": "319220E420EF90FD464F3A9D44F1891AE09EB7531463C26EC54F6DA5003D9BDE"
+      "bytes": 49759,
+      "sha256": "0FBFC027B61EA854C5B9E44F1594AB07E55650783A47F9BFD101919CFA152A8B"
     },
     {
       "path": "api/CfSharp.ICloudCheckpointRepository.html",
       "bytes": 10273,
       "sha256": "F3C431906543B886D2E77873FBD005D7EDA10DD8B294BF9C959675A6781E11A1"
+    },
+    {
+      "path": "api/CfSharp.ICloudConflictCount.html",
+      "bytes": 7386,
+      "sha256": "707B53465084751A5E2AEE3B7B2F61AE3D1E831B46EE43F63DDB754AC7985AFD"
     },
     {
       "path": "api/CfSharp.ICloudConflictRepository.html",
@@ -783,13 +947,23 @@
     },
     {
       "path": "api/CfSharp.ICloudItemStateRepository.html",
-      "bytes": 13474,
-      "sha256": "98CD4BFB34528FAD8FF05A3219C0EAEC7130210AC054950459E14104C0AAE99D"
+      "bytes": 14882,
+      "sha256": "8E50CEBE63F3D4CD9E2F0B1DA0442F07F92074B47189D03A6C3DB25646B4CB7C"
     },
     {
       "path": "api/CfSharp.ICloudOperationJournal.html",
-      "bytes": 13695,
-      "sha256": "AAD46C296F078FCAAC5F00B6C75A64B7AA5A5B4FCBD73C7643D294C687044BE8"
+      "bytes": 14145,
+      "sha256": "EB5BEEA535AFD834C3F570784BF596F26299DE5B52C670AF3972753FFCB28CE0"
+    },
+    {
+      "path": "api/CfSharp.ICloudOperationJournalItemAssociationUpdates.html",
+      "bytes": 8335,
+      "sha256": "D16FEE0362FBE2EFE433EB46BF5E2622D6CA4AB341DB6B7ED58E54C12499E79D"
+    },
+    {
+      "path": "api/CfSharp.ICloudOperationJournalPaging.html",
+      "bytes": 10905,
+      "sha256": "921C86A957EC3332761CDE9402C01E39F941446FB88916B28D7A637604E98BF0"
     },
     {
       "path": "api/CfSharp.ICloudRemoteBatchRepository.html",
@@ -818,8 +992,8 @@
     },
     {
       "path": "api/CfSharp.ICloudStateTransaction.html",
-      "bytes": 12868,
-      "sha256": "902A0A0216B5D3FC944860F2673FDDFB7104B618173A93607466B1C7A8D391DE"
+      "bytes": 13149,
+      "sha256": "9BB4BEF9A2C4244B70F46FC126F0E47960D69D62D6D7FEF501066DDD9EE95458"
     },
     {
       "path": "api/CfSharp.Native.CfApi.html",
@@ -1333,8 +1507,8 @@
     },
     {
       "path": "api/CfSharp.Storage.Sqlite.SqliteCloudStateStoreFactory.html",
-      "bytes": 13968,
-      "sha256": "F5180BE37A3E24957BB4BBC81F10AF5F66906BD008B56CDC4A25D4743399A0BF"
+      "bytes": 15609,
+      "sha256": "6AAF53E292C4F99ED0E8E4D15C428CD917EDE2AEC42BFD6A93419E99F542D195"
     },
     {
       "path": "api/CfSharp.SyncRootRegistrationOptions.Builder.html",
@@ -1348,88 +1522,103 @@
     },
     {
       "path": "api/toc.html",
-      "bytes": 56223,
-      "sha256": "8B475069E7008703A4FD1023AF0CA23E18F417833EB5EC74FD5FCFE7F038470A"
+      "bytes": 64322,
+      "sha256": "3389305FFAF4DAE8F1032F71977066E75E7707B8E4FDA3C0F65F4222601120B7"
     },
     {
       "path": "api/toc.json",
-      "bytes": 52939,
-      "sha256": "F2E03700F6649E6AFE473FD435B3766A8F481A8A5DE5B4681F80D644B14F92CC"
+      "bytes": 60750,
+      "sha256": "AA9AE9EAFC70D3BB83B8ED4CF0D162A677A80D93420F19155EFA78D3F3722945"
     },
     {
       "path": "articles/architecture.html",
       "bytes": 5840,
-      "sha256": "90C7B3B7AA4F9E388933671DE173CBF9ED72692021A62CEF9E7204913C3441E7"
+      "sha256": "8E9EBB8C50EB9316D42E7F50F872658FA4C7985698A0D1EE80F6F360F71F92C0"
     },
     {
       "path": "articles/contributing.html",
-      "bytes": 5415,
-      "sha256": "E070E498C3F524145F7184E7C8577F946C17C106C5C8737A86667039C5E8208A"
+      "bytes": 6059,
+      "sha256": "A6F322D447A0C57EEF3C2DB6CF61100A12EB254413055145231F905C6BA895FD"
+    },
+    {
+      "path": "articles/custom-journal-migration.html",
+      "bytes": 8177,
+      "sha256": "28BC08E4F505AA126C038534E4CDB2C92C11E6054320AE185A39953261D3297C"
     },
     {
       "path": "articles/getting-started.html",
       "bytes": 6336,
-      "sha256": "DFC118768C967C814DB09DDEF4CAF82F0F08F8DECE0D524EB37825539A1D9683"
+      "sha256": "DB5BA27062577106E4198EB1A8706095DEF6CEBBC5A45CB8BCCD977AFFCB97ED"
     },
     {
       "path": "articles/index.html",
-      "bytes": 6250,
-      "sha256": "7F812F62AC3C2DE647FE821981F8122CB501E1D92B6CD665ABE5FCB0D22EDFD1"
+      "bytes": 6510,
+      "sha256": "524E86A611A852EAA18E9A98D1DAC09B2EAEC5FD0FF36D7661F26BFFE5CDD05E"
     },
     {
       "path": "articles/installation.html",
-      "bytes": 6116,
-      "sha256": "4D9CE7DB9AE8789E0DD886D54CCEFDD1214BF162AFA559C21E43B1068E66DE5A"
+      "bytes": 6926,
+      "sha256": "B83489374381D53C6CD495E5DC90AB08D448598375E20231202B006B40233C9F"
     },
     {
       "path": "articles/local-change-feed.html",
-      "bytes": 5673,
-      "sha256": "7F50F6FB63A2829DE1CB700484DAB7CFE0C405823CA6D91E1F32BB1F65FCC29D"
+      "bytes": 34548,
+      "sha256": "2E2B4FA770DBAB80971E53E61EA0F40E57F3E5BA26DB18C9098542F7379CD3F9"
+    },
+    {
+      "path": "articles/metadata-echo-coordination.html",
+      "bytes": 17887,
+      "sha256": "C09207CCF22C58FA76EAC0A6C12482568390F7A682E1A0F39293D2D77B884BA0"
     },
     {
       "path": "articles/placeholders.html",
-      "bytes": 6199,
-      "sha256": "8A5BD2CCBB6F47EFFE5E981EE6FC6C434540E994C4E74FC556A0010BDD854CE3"
+      "bytes": 41000,
+      "sha256": "7AAABF226E319C2D78A0C5C72656099EFBCCEFBE5BB4033640B3E2ED356FC783"
     },
     {
       "path": "articles/platform-support.html",
-      "bytes": 6043,
-      "sha256": "AF9EEC2BD8CAB51B801ADE7878561FF865B5A94AF88B0363AF37E9D615AC514B"
+      "bytes": 6915,
+      "sha256": "4AB5E94EFF5B93C5ABAAB699A920363F0C91C55E996699CEF02270014AAB3785"
+    },
+    {
+      "path": "articles/protected-local-operations.html",
+      "bytes": 15207,
+      "sha256": "0B9EC949BC5B404E4214E7B75B552D6A967ABC542A84036110CA40CDA96B0169"
     },
     {
       "path": "articles/releasing.html",
-      "bytes": 7793,
-      "sha256": "44EB8D5E2EA79471FFF1161A5813B757BB65D299F3B3E452C2336F615B296E00"
+      "bytes": 8650,
+      "sha256": "488EE8DCA8C7B17C279C1B0466CF63629E7BE350EC48B4CFF3BA33095E48BDE5"
     },
     {
       "path": "articles/remote-change-application.html",
-      "bytes": 5614,
-      "sha256": "117E51E0252810BD3E797751B68B50B5A9D6572014D9C10517988F5395AEA778"
+      "bytes": 65702,
+      "sha256": "7959E28C67C0FDA61CBFB5C2C69FE6D1B2F764D3A37354C8649FEEF6E531E46D"
     },
     {
       "path": "articles/sample-provider.html",
       "bytes": 5374,
-      "sha256": "AE8F68B5E39E2EF558309CCC4F4F22240C405ABBF98E1329B847CB5208D9B17A"
+      "sha256": "E7B1655727A3499233F9B985042F5ABE152823155766BDA5F4BD1ADF2B4B5CAF"
     },
     {
       "path": "articles/state-store-sqlite.html",
-      "bytes": 5821,
-      "sha256": "3D18668EDF7FA382853345D66CFA0382A253B32A2DD66CB0A8413B55E9D8C132"
+      "bytes": 19171,
+      "sha256": "B9301E461598E843B75E3D17BF69765E62CE0DF11699F86B8568D73171FE1EAA"
     },
     {
       "path": "articles/sync-root-lifecycle.html",
-      "bytes": 6018,
-      "sha256": "1C444C35DFDDDFB8B701F7DC9361CB5DFD804D339E74B7436DABFC6740A33D4A"
+      "bytes": 6731,
+      "sha256": "5E77E36DF6EC92A3B08C38719369E244E533659BAACB17AE459639452FB27863"
     },
     {
       "path": "articles/troubleshooting.html",
-      "bytes": 6158,
-      "sha256": "819F4FA6634049FF61BA596AD4887F733D979F6ABDE8DE535E8F13D3E389B72B"
+      "bytes": 7920,
+      "sha256": "6651D00E792A3FD85337BEBA826F28184FBA7B0A3F7A8CABE494CD7CE5E4977A"
     },
     {
       "path": "articles/api/index.html",
       "bytes": 4403,
-      "sha256": "082CEEEE465CCCA23977D96C5A9FAC3A0CE7323A2B316D3A512B00E247462505"
+      "sha256": "C82F7B71853D07A31EC6745D5F62AE7A8C6098F550712714BD861A9AF4AF7DC3"
     },
     {
       "path": "public/abnfDiagram-N423BO3Z-UQKB622U.min.js",
@@ -2559,7 +2748,7 @@
     {
       "path": "public/main.js",
       "bytes": 4439,
-      "sha256": "DEAF8881A838B86C9A3BDD93AA1F21A4A78E43B4A0F5361345AEE61781F897CA"
+      "sha256": "65501FD20607C4CC2151576C2FBD16FB050222881DC5256DF8A899B97BEB3178"
     },
     {
       "path": "public/mermaid.core-6N53LQ3H.min.js",

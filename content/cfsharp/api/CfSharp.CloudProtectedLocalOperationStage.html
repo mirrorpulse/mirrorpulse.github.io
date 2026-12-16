@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Enum CloudProtectedLocalOperationStage | CfSharp documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Enum CloudProtectedLocalOperationStage | CfSharp documentation ">
+      
+      <meta name="description" content="Identifies the last work phase of a protected local operation.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="CfSharp">
+            CfSharp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CfSharp.CloudProtectedLocalOperationStage">
+
+
+
+
+  <h1 id="CfSharp_CloudProtectedLocalOperationStage" data-uid="CfSharp.CloudProtectedLocalOperationStage" class="text-break">
+Enum CloudProtectedLocalOperationStage  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CfSharp.html">CfSharp</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CfSharp.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Identifies the last work phase of a protected local operation.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public enum CloudProtectedLocalOperationStage</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+  <h2 id="fields">Fields
+</h2>
+  <dl class="parameters">
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_AccessDescriptor"><code>AccessDescriptor = 6</code></dt>
+  
+  <dd><p>Reading or applying an Access-only descriptor.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Admission"><code>Admission = 0</code></dt>
+  
+  <dd><p>Acquiring facade path admission and store ownership.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Callback"><code>Callback = 5</code></dt>
+  
+  <dd><p>Awaiting the application callback.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Draining"><code>Draining = 7</code></dt>
+  
+  <dd><p>Rejecting new scope work while retaining resources for admitted work.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Inspection"><code>Inspection = 2</code></dt>
+  
+  <dd><p>Inspecting its current binding and native metadata.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_NativePreparation"><code>NativePreparation = 3</code></dt>
+  
+  <dd><p>Preparing native placeholder identity without synchronization acceptance.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Open"><code>Open = 1</code></dt>
+  
+  <dd><p>Opening the original native file object.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Projection"><code>Projection = 4</code></dt>
+  
+  <dd><p>Committing official item state.</p>
+</dd>
+    <dt id="CfSharp_CloudProtectedLocalOperationStage_Released"><code>Released = 8</code></dt>
+  
+  <dd><p>All callback work drained and native resources released.</p>
+</dd>
+  </dl>
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

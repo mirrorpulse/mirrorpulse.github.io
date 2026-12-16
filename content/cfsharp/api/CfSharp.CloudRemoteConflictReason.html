@@ -110,7 +110,17 @@ Enum CloudRemoteConflictReason
 </dd>
     <dt id="CfSharp_CloudRemoteConflictReason_Delete"><code>Delete = 3</code></dt>
   
-  <dd><p>A remote deletion conflicts with local unsynchronized state.</p>
+  <dd><p>A remote deletion requires destructive authorization or conflicts with local unsynchronized state.</p>
+</dd>
+    <dt id="CfSharp_CloudRemoteConflictReason_DirectoryMoveRecoveryUnavailable"><code>DirectoryMoveRecoveryUnavailable = 9</code></dt>
+  <dd><p>The original directory move exceeds the supported recovery evidence capacity or the filesystem cannot supply the evidence.</p>
+<p>The remote directory move performed no native rename. Reconcile the managed namespace
+and dismiss the conflict before issuing a new remote change that can be prepared.</p>
+</dd>
+  
+    <dt id="CfSharp_CloudRemoteConflictReason_LocalDeleteReconciliationRequired"><code>LocalDeleteReconciliationRequired = 7</code></dt>
+  
+  <dd><p>An original remote Delete was explicitly rejected against a matching local tombstone; native completion is unproven.</p>
 </dd>
     <dt id="CfSharp_CloudRemoteConflictReason_Metadata"><code>Metadata = 1</code></dt>
   
@@ -127,6 +137,25 @@ Enum CloudRemoteConflictReason
     <dt id="CfSharp_CloudRemoteConflictReason_PathCollision"><code>PathCollision = 4</code></dt>
   
   <dd><p>The remote target path is occupied by an unrelated local item.</p>
+</dd>
+    <dt id="CfSharp_CloudRemoteConflictReason_RemoteCreationReconciliationRequired"><code>RemoteCreationReconciliationRequired = 10</code></dt>
+  <dd><p>An uncertain native creation was closed without certifying whether the object was created.</p>
+<p>Resolving or dismissing the conflict leaves the original creation identity protected from another native birth.</p>
+</dd>
+  
+    <dt id="CfSharp_CloudRemoteConflictReason_RemoteDirectoryMoveReconciliationRequired"><code>RemoteDirectoryMoveReconciliationRequired = 11</code></dt>
+  <dd><p>An interrupted remote directory move was closed without certifying its native outcome.</p>
+<p>Requires a full local rescan. Resolving this conflict cannot issue a native rename.</p>
+</dd>
+  
+    <dt id="CfSharp_CloudRemoteConflictReason_RemoteFileMoveReconciliationRequired"><code>RemoteFileMoveReconciliationRequired = 12</code></dt>
+  <dd><p>An interrupted remote file move was closed without certifying its native outcome.</p>
+<p>Requires a full local rescan. Resolving this conflict cannot issue a native rename.</p>
+</dd>
+  
+    <dt id="CfSharp_CloudRemoteConflictReason_RemoteMetadataReconciliationRequired"><code>RemoteMetadataReconciliationRequired = 8</code></dt>
+  
+  <dd><p>An uncertain metadata write was explicitly closed after full reconciliation without certifying native success.</p>
 </dd>
     <dt id="CfSharp_CloudRemoteConflictReason_StaleRemoteRevision"><code>StaleRemoteRevision = 5</code></dt>
   

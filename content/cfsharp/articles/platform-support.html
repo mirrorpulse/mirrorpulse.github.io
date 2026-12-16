@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/MirrorPulse/CfSharp/blob/main/docs/platform-support.md#L1">
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/cfsharp/blob/main/docs/platform-support.md#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -111,6 +111,10 @@ capabilities use additional build or Cloud Files integration thresholds:</p>
 <td>Hydration range information</td>
 <td>Integration 1536 or later</td>
 </tr>
+<tr>
+<td>Protected local callbacks and Access-only descriptors</td>
+<td>Windows build 16299 or later; applicable native data/DACL access and verified same-object sharing</td>
+</tr>
 </tbody>
 </table>
 <p>Callers should feature-detect optional capabilities and handle the reported unsupported result.</p>
@@ -126,11 +130,18 @@ scripts before treating a local build as a supported result.</p>
 <p>The core API is Windows-only. Desktop Shell behavior, MSIX/Desktop Bridge packaging, Explorer
 visual evidence, and host registration are validated separately from the library's managed tests.
 The host application remains responsible for registration and removal UX.</p>
+<p>Protected local file operations reject existing writers, writable mappings and aliases. Local
+conversion or file DACL application requires the actual disallowed-placeholder-hardlink policy.
+Ordinary-file inspection does not provide hardlink freezing. Cold metadata and DACL work reads no
+source content. Directory metadata mode pins one namespace object while members remain free to
+change; it provides no tree freeze. Cancellation and short budgets stop new work, then drain actual
+callbacks before release. Native driver stalls and uncooperative callbacks can delay completion.
+See <a href="protected-local-operations.html">Protected local operations</a> for receipts and recovery.</p>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/MirrorPulse/CfSharp/blob/main/docs/platform-support.md#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/mirrorpulse/cfsharp/blob/main/docs/platform-support.md#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

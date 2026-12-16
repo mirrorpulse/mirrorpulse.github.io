@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CloudContentConfirmationResult | CfSharp documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CloudContentConfirmationResult | CfSharp documentation ">
+      
+      <meta name="description" content="Retains confirmation facts, native errors, and recoverable preparation or projection state.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="CfSharp">
+            CfSharp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="CfSharp.CloudContentConfirmationResult">
+
+
+
+  <h1 id="CfSharp_CloudContentConfirmationResult" data-uid="CfSharp.CloudContentConfirmationResult" class="text-break">
+Class CloudContentConfirmationResult  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="CfSharp.html">CfSharp</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>CfSharp.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Retains confirmation facts, native errors, and recoverable preparation or projection state.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class CloudContentConfirmationResult</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CloudContentConfirmationResult</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="CfSharp_CloudContentConfirmationResult_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Immutable and safe for concurrent reads. No handle ownership escapes the operation.
+A receipt describes one past verification, not the current file state. Subsequent local writes
+can clear in-sync. Native and database commits are not an atomic transaction. Retry the same
+request after a pending projection or preparation, verifying the entire proof again. A projection
+conflict requires reconciliation of the observed identity before deciding which proof to retry.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_BytesVerified_" data-uid="CfSharp.CloudContentConfirmationResult.BytesVerified*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_BytesVerified" data-uid="CfSharp.CloudContentConfirmationResult.BytesVerified">
+  BytesVerified
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets full-proof bytes read, including a separate verification after identity preparation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long BytesVerified { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_DurableProjectionCommitted_" data-uid="CfSharp.CloudContentConfirmationResult.DurableProjectionCommitted*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_DurableProjectionCommitted" data-uid="CfSharp.CloudContentConfirmationResult.DurableProjectionCommitted">
+  DurableProjectionCommitted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether the accepted identity was committed to the official store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DurableProjectionCommitted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudContentConfirmationResult_DurableProjectionCommitted_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A true value is a commit fact; a projection conflict can still leave that row stale.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_Elapsed_" data-uid="CfSharp.CloudContentConfirmationResult.Elapsed*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_Elapsed" data-uid="CfSharp.CloudContentConfirmationResult.Elapsed">
+  Elapsed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets total elapsed operation time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan Elapsed { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_Error_" data-uid="CfSharp.CloudContentConfirmationResult.Error*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_Error" data-uid="CfSharp.CloudContentConfirmationResult.Error">
+  Error
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the preserved failure, including a structured native exception where applicable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Exception? Error { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudContentConfirmationResult_Error_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Contains an AggregateException when native confirmation and projection both fail.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_LongestReference_" data-uid="CfSharp.CloudContentConfirmationResult.LongestReference*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_LongestReference" data-uid="CfSharp.CloudContentConfirmationResult.LongestReference">
+  LongestReference
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the longest observed protected reference lifetime, including cancellation drain.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan LongestReference { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_NativeApplied_" data-uid="CfSharp.CloudContentConfirmationResult.NativeApplied*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_NativeApplied" data-uid="CfSharp.CloudContentConfirmationResult.NativeApplied">
+  NativeApplied
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this invocation successfully issued the native in-sync mark.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NativeApplied { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_NativeConfirmationVerified_" data-uid="CfSharp.CloudContentConfirmationResult.NativeConfirmationVerified*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_NativeConfirmationVerified" data-uid="CfSharp.CloudContentConfirmationResult.NativeConfirmationVerified">
+  NativeConfirmationVerified
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether a native in-sync state was established or fully reverified against the proof.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NativeConfirmationVerified { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_NativeError_" data-uid="CfSharp.CloudContentConfirmationResult.NativeError*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_NativeError" data-uid="CfSharp.CloudContentConfirmationResult.NativeError">
+  NativeError
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the native phase's failure with its original stage and HRESULT, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Exception? NativeError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudContentConfirmationResult_NativeError_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Inspect NativeStage independently of any later projection failure.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_NativeIdentityPrepared_" data-uid="CfSharp.CloudContentConfirmationResult.NativeIdentityPrepared*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_NativeIdentityPrepared" data-uid="CfSharp.CloudContentConfirmationResult.NativeIdentityPrepared">
+  NativeIdentityPrepared
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this invocation successfully converted or changed the native identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NativeIdentityPrepared { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_NativeMarkHResult_" data-uid="CfSharp.CloudContentConfirmationResult.NativeMarkHResult*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_NativeMarkHResult" data-uid="CfSharp.CloudContentConfirmationResult.NativeMarkHResult">
+  NativeMarkHResult
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the actual successful mark HRESULT, or null when this invocation did not mark.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? NativeMarkHResult { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_NativeStage_" data-uid="CfSharp.CloudContentConfirmationResult.NativeStage*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_NativeStage" data-uid="CfSharp.CloudContentConfirmationResult.NativeStage">
+  NativeStage
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the native phase's final stage, preserved even if projection subsequently fails.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudContentConfirmationStage NativeStage { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudContentConfirmationStage.html">CloudContentConfirmationStage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_ObservedPlaceholderIdentity_" data-uid="CfSharp.CloudContentConfirmationResult.ObservedPlaceholderIdentity*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_ObservedPlaceholderIdentity" data-uid="CfSharp.CloudContentConfirmationResult.ObservedPlaceholderIdentity">
+  ObservedPlaceholderIdentity
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a defensive copy of the complete native identity last observed during projection, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ReadOnlyMemory&lt;byte&gt;? ObservedPlaceholderIdentity { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlymemory-1">ReadOnlyMemory</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudContentConfirmationResult_ObservedPlaceholderIdentity_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>An empty identity means the observed object was no longer a placeholder. This is a past observation, not a lock.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_ObservedSynchronizationState_" data-uid="CfSharp.CloudContentConfirmationResult.ObservedSynchronizationState*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_ObservedSynchronizationState" data-uid="CfSharp.CloudContentConfirmationResult.ObservedSynchronizationState">
+  ObservedSynchronizationState
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the later native state observed during projection, when available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudSynchronizationState? ObservedSynchronizationState { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudSynchronizationState.html">CloudSynchronizationState</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudContentConfirmationResult_ObservedSynchronizationState_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A subsequent local write can make this NotInSync despite a successful past mark.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_Outcome_" data-uid="CfSharp.CloudContentConfirmationResult.Outcome*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_Outcome" data-uid="CfSharp.CloudContentConfirmationResult.Outcome">
+  Outcome
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the typed operation outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudContentConfirmationOutcome Outcome { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudContentConfirmationOutcome.html">CloudContentConfirmationOutcome</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_PreparationHResult_" data-uid="CfSharp.CloudContentConfirmationResult.PreparationHResult*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_PreparationHResult" data-uid="CfSharp.CloudContentConfirmationResult.PreparationHResult">
+  PreparationHResult
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the actual successful preparation HRESULT, or null when no preparation succeeded.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? PreparationHResult { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_PreparationUsn_" data-uid="CfSharp.CloudContentConfirmationResult.PreparationUsn*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_PreparationUsn" data-uid="CfSharp.CloudContentConfirmationResult.PreparationUsn">
+  PreparationUsn
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the identity mutation's native USN observation, which may be zero.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? PreparationUsn { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudContentConfirmationResult_PreparationUsn_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The final mark uses a null USN pointer; this value is never a CAS token.</p>
+</div>
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_ProjectionError_" data-uid="CfSharp.CloudContentConfirmationResult.ProjectionError*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_ProjectionError" data-uid="CfSharp.CloudContentConfirmationResult.ProjectionError">
+  ProjectionError
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the projection failure independently of the native phase, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Exception? ProjectionError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_Request_" data-uid="CfSharp.CloudContentConfirmationResult.Request*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_Request" data-uid="CfSharp.CloudContentConfirmationResult.Request">
+  Request
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the copied proof to retain for recovery.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudContentConfirmationRequest Request { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudContentConfirmationRequest.html">CloudContentConfirmationRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_SegmentsRead_" data-uid="CfSharp.CloudContentConfirmationResult.SegmentsRead*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_SegmentsRead" data-uid="CfSharp.CloudContentConfirmationResult.SegmentsRead">
+  SegmentsRead
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the count of drained native read segments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SegmentsRead { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="CfSharp_CloudContentConfirmationResult_Stage_" data-uid="CfSharp.CloudContentConfirmationResult.Stage*"></a>
+
+  <h3 id="CfSharp_CloudContentConfirmationResult_Stage" data-uid="CfSharp.CloudContentConfirmationResult.Stage">
+  Stage
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the completion or failure stage.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CloudContentConfirmationStage Stage { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="CfSharp.CloudContentConfirmationStage.html">CloudContentConfirmationStage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

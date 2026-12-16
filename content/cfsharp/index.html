@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="">
       
       
-      <meta name="docfx:docurl" content="https://github.com/MirrorPulse/CfSharp/blob/main/README.md#L1">
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/cfsharp/blob/main/README.md#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -74,18 +74,16 @@
         <article data-uid="">
 <h1 id="cfsharp">CfSharp</h1>
 
-<p><a href="https://github.com/MirrorPulse/CfSharp/actions/workflows/ci.yml"><img src="https://github.com/MirrorPulse/CfSharp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<a href="https://github.com/MirrorPulse/CfSharp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-84f5d3.svg" alt="License: Apache-2.0"></a>
+<p><a href="https://github.com/mirrorpulse/cfsharp/actions/workflows/ci.yml"><img src="https://github.com/mirrorpulse/cfsharp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/mirrorpulse/cfsharp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-84f5d3.svg" alt="License: Apache-2.0"></a>
 <a href="articles/platform-support.html"><img src="https://img.shields.io/badge/platform-Windows-0078d4.svg" alt="Windows"></a></p>
 <p>CfSharp is a Windows-only .NET library for building Cloud Files sync providers with a safe,
 idiomatic C# API. It keeps the complete Windows Cloud Files surface reachable while taking care
 of native structure layout, callback lifetime, cancellation, durable coordination, and failure
 translation.</p>
-<blockquote>
-<p><strong>Preview channel:</strong> CfSharp preview packages are published from <code>develop</code> by the manually
-triggered Preview release workflow. Stable <code>1.0.0</code> is reserved for the protected <code>main</code> release
-path.</p>
-</blockquote>
+<p>Stable packages come from the protected <code>main</code> branch. Preview packages come from <code>develop</code>.
+See <a href="https://github.com/mirrorpulse/cfsharp/releases">Releases</a> for published versions and
+<a href="articles/installation.html">Installation and prerequisites</a> for package selection and upgrade guidance.</p>
 <h2 id="what-is-included">What is included</h2>
 <table>
 <thead>
@@ -112,23 +110,32 @@ path.</p>
 <p>The dependency direction is one way: <code>CfSharp.Native</code> is the interop layer, <code>CfSharp</code> provides
 the safe domain API, and the SQLite package depends on <code>CfSharp</code>. Remote transport, authentication,
 content bytes, and business conflict policy remain application-owned.</p>
+<p>The source API supports <a href="articles/local-change-feed.html">finite typed scans of pending local changes</a>
+without acknowledging a deferred head, and <a href="articles/placeholders.html">verified directory move recovery</a>
+that preserves subtree identities, current revisions, and pending journal operations. Applications
+retain their own dispatch policy and durable move intents.</p>
+<p><a href="articles/protected-local-operations.html">Protected local operations</a> retain one original native object
+across a short asynchronous callback, same-object local conversion and Access-only descriptor work.
+They preserve unuploaded bytes and pending state without marking in sync or acknowledging changes.
+The host owns original evidence, permission policy, verification and recovery; directory mode does
+not freeze tree membership.</p>
 <h2 id="quick-start">Quick start</h2>
 <h3 id="requirements">Requirements</h3>
 <ul>
 <li>Windows 10 version 1709 (build 16299) or later for the core Cloud Files API;</li>
-<li>.NET 10 SDK selected by <a href="https://github.com/MirrorPulse/CfSharp/blob/main/global.json"><code>global.json</code></a>;</li>
+<li>.NET 10 SDK selected by <a href="https://github.com/mirrorpulse/cfsharp/blob/main/global.json"><code>global.json</code></a>;</li>
 <li>x64 or ARM64 for the current support target. x86 is outside the stable release matrix;</li>
 <li>a sync root directory and a durable state database located outside that sync root.</li>
 </ul>
 <h3 id="build-from-source">Build from source</h3>
-<pre><code class="lang-powershell">git clone https://github.com/MirrorPulse/CfSharp.git
+<pre><code class="lang-powershell">git clone https://github.com/mirrorpulse/cfsharp.git
 cd CfSharp
 dotnet restore CfSharp.sln
 dotnet build CfSharp.sln --configuration Release --no-restore
-dotnet test CfSharp.sln --configuration Release --no-build
+dotnet test CfSharp.sln --configuration Release --no-build --filter &quot;Category!=AbiProbe&amp;Category!=ApiBaseline&amp;Category!=LongSoak&quot;
 </code></pre>
 <p>The first sample provider is available under
-<a href="https://github.com/MirrorPulse/CfSharp/tree/main/samples/CfSharp.SampleProvider"><code>samples/CfSharp.SampleProvider</code></a>. It mirrors a local content
+<a href="https://github.com/mirrorpulse/cfsharp/tree/main/samples/CfSharp.SampleProvider"><code>samples/CfSharp.SampleProvider</code></a>. It mirrors a local content
 directory as online-only placeholders:</p>
 <pre><code class="lang-powershell">dotnet run --project samples/CfSharp.SampleProvider -- `
   run C:\CloudContent `
@@ -164,6 +171,11 @@ CloudItemSnapshot snapshot = await report.InspectAsync(cancellationToken);
 a successful start. Disposing the facade stops process-scoped work and closes durable state, but
 does not unregister the persistent Windows sync-root registration. Call
 <code>CloudSyncRoot.Unregister()</code> only for explicit account removal or uninstall.</p>
+<p>To confirm content already accepted by a remote service, use
+<a href="articles/placeholders.html#protected-uploaded-content-confirmation"><code>CloudFile.ConfirmUploadedContentAsync</code></a>.
+It verifies the retained file/root/volume binding, complete identity, length, and SHA-256 under
+exclusive native protection, with optional guarded conversion and recoverable SQLite projection.
+Callers retain the upload proof and handle the typed outcome; the library performs no remote upload.</p>
 <h2 id="documentation">Documentation</h2>
 <ul>
 <li><a href="articles/index.html">Documentation home</a></li>
@@ -185,20 +197,25 @@ the <a href="articles/releasing.html">release and branch model</a>.</p>
 <p>The repository is Windows-first and keeps unsafe interop isolated in <code>CfSharp.Native</code>. Public APIs
 document ownership, lifetime, thread-safety, platform requirements, failure modes, and relevant
 native behavior. Changes should follow the atomic-commit and verification rules in
-<a href="https://github.com/MirrorPulse/CfSharp/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</p>
+<a href="https://github.com/mirrorpulse/cfsharp/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</p>
+<p>Security reports must follow <a href="https://github.com/mirrorpulse/cfsharp/blob/develop/SECURITY.md"><code>SECURITY.md</code></a>. Do not publish vulnerability details
+in a public issue or pull request.</p>
 <pre><code class="lang-powershell">dotnet format CfSharp.sln --verify-no-changes --no-restore
 dotnet build CfSharp.sln --configuration Release --no-restore
-dotnet test CfSharp.sln --configuration Release --no-build
+dotnet test CfSharp.sln --configuration Release --no-build --filter &quot;Category!=AbiProbe&amp;Category!=ApiBaseline&amp;Category!=LongSoak&quot;
 pwsh ./eng/verify-platform-matrix.ps1
 pwsh ./eng/verify-runtime-boundaries.ps1 -Configuration Release
 </code></pre>
+<p>This ordinary suite uses the same category filter as CI. Run the separate
+<a href="https://github.com/mirrorpulse/cfsharp/blob/main/CONTRIBUTING.md">API baseline and native ABI gates</a> with their required
+inputs; an unfiltered solution test run also selects those gates and the manual long soak.</p>
 <h2 id="license">License</h2>
-<p>CfSharp is licensed under the <a href="https://github.com/MirrorPulse/CfSharp/blob/main/LICENSE">Apache License 2.0</a>. Copyright © MirrorPulse Team.</p>
+<p>CfSharp is licensed under the <a href="https://github.com/mirrorpulse/cfsharp/blob/main/LICENSE">Apache License 2.0</a>. Copyright © MirrorPulse Team.</p>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/MirrorPulse/CfSharp/blob/main/README.md#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/mirrorpulse/cfsharp/blob/main/README.md#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

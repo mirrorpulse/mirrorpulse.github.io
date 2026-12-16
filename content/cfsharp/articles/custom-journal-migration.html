@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Custom journal migration for metadata recovery | CfSharp documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Custom journal migration for metadata recovery | CfSharp documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/cfsharp/blob/main/docs/custom-journal-migration.md#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="CfSharp">
+            CfSharp
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="custom-journal-migration-for-metadata-recovery">Custom journal migration for metadata recovery</h1>
+
+<p>The local change feed now requires <code>ICloudOperationJournalItemAssociationUpdates</code> on each
+transaction's <code>Operations</code> repository. This is an intentional breaking change for custom feed
+stores. <code>StartAsync</code> checks the capability in its first state transaction, before replaying
+validation receipts or opening any notification source. An unsupported repository receives
+<code>NotSupportedException</code> without a new journal write, lost-event marker or consumed receipt.
+Other use of the base journal interface does not acquire this requirement.</p>
+<p>The old <code>ICloudOperationJournal.UpdateAsync</code> contract promises retry metadata and payload changes.
+It never guaranteed that a supplied null <code>ItemId</code> would clear an existing association. An attribute
+observation can commit before post-commit native validation; after a crash, recovery must be able
+to clear that association while preserving the original operation ID, sequence and history.
+An undeclared assumption about the old interface would defer incompatibility until recovery.</p>
+<h2 id="migrate-before-opening-the-new-feed">Migrate before opening the new feed</h2>
+<ol>
+<li>Stop all old feed owners and retain the complete durable store. Do not delete journal rows,
+validation receipts, or reset sequence counters to make startup succeed.</li>
+<li>Implement association replacement in the existing transactional <code>UpdateAsync</code>. Persist the
+supplied nullable <code>ItemId</code>, keep the original operation ID and sequence, and preserve every
+other field supplied by recovery. Reads in that same transaction must see the new association;
+rollback must restore the old row and its receipt together.</li>
+<li>Only then implement <code>ICloudOperationJournalItemAssociationUpdates</code> on the concrete repository
+returned by every transaction. A wrapper must explicitly forward this capability as well as
+the update behavior. For example, a repository that already persists every supplied field can
+change its implemented interface from <code>ICloudOperationJournal</code> to the derived capability;
+it does not need a new method or a second journal.</li>
+<li>Run the shared <code>JournalUpdateClearsItemAssociationAndPreservesOriginalSequence</code> store contract.
+Also interrupt an attribute publication before validation, restart, reconcile and acknowledge
+the recovered observation. Verify the same operation ID, sequence, payload, timestamp and
+retry information, with a null association. Cover rollback, repeated startup and paging wrappers.</li>
+<li>Deploy the migrated store implementation before starting the new feed. Existing receipts are
+recovered transactionally into unbound observations requiring full reconciliation. After
+reconciliation, the original operations remain publicly readable and individually acknowledgeable.</li>
+</ol>
+<p>For a SQL journal, updating <code>item_id = NULL</code> on the existing row addressed by both operation ID
+and assigned sequence is sufficient for the association portion. Verify exactly one row was
+updated; preserve the remaining recovery fields. A remove/re-enqueue implementation assigns a
+new sequence and is not a valid migration. Stores with immutable association columns must first
+migrate their own schema or provide equivalent transactional semantics.</p>
+<p>The official SQLite provider already updates the nullable association in place. Its schema and
+stored data need no migration; use the matching provider version with the new core library.
+Custom stores cannot be upgraded merely by adding the declaration if their update still ignores
+<code>ItemId</code>: recovery reads back the result, rejects that claim, and retains evidence on rollback.</p>
+<p>There is no automatic deletion or acknowledgement of incompatible evidence. If a previous build
+already wrote a validation receipt, upgrading the custom repository as above recovers it without
+rewriting identifiers, ordering or accepted history. Until that migration is ready, keep the store
+offline from this feed version instead of repeatedly attempting startup.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/mirrorpulse/cfsharp/blob/main/docs/custom-journal-migration.md#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

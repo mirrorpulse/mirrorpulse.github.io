@@ -97,6 +97,16 @@ Classes
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudContentConfirmationRequest.html">CloudContentConfirmationRequest</a></dt>
+      <dd><p>Describes an immutable proof of content already accepted by a remote service.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudContentConfirmationResult.html">CloudContentConfirmationResult</a></dt>
+      <dd><p>Retains confirmation facts, native errors, and recoverable preparation or projection state.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudDehydrationOptions.html">CloudDehydrationOptions</a></dt>
       <dd><p>Controls explicit placeholder dehydration.</p>
 </dd>
@@ -119,6 +129,16 @@ Classes
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudDirectoryEnumerationOptions.Builder.html">CloudDirectoryEnumerationOptions.Builder</a></dt>
       <dd><p>Builds immutable local enumeration options.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudDirectoryMoveProof.html">CloudDirectoryMoveProof</a></dt>
+      <dd><p>Contains durable, pre-move evidence for one managed placeholder directory.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudDirectoryMoveReconciliationResult.html">CloudDirectoryMoveReconciliationResult</a></dt>
+      <dd><p>Reports directory recovery facts, including partial completion and original failures.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -188,8 +208,8 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudItemCoordinationException.html">CloudItemCoordinationException</a></dt>
-      <dd><p>Reports that a file-system mutation completed but its corresponding durable-state change did
-not commit.</p>
+      <dd><p>Reports that a file-system mutation completed but durable coordination or native completion
+validation failed.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -248,6 +268,31 @@ not commit.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudLocalChangeJournalException.html">CloudLocalChangeJournalException</a></dt>
+      <dd><p>Identifies a durable operation that cannot be decoded as an official local change.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudLocalChangePage.html">CloudLocalChangePage</a></dt>
+      <dd><p>Contains an owned, bounded typed journal page and its continuation facts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudLocalChangeRescan.html">CloudLocalChangeRescan</a></dt>
+      <dd><p>Identifies the start of one application-led full reconciliation of a sync root.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudLocalChangeScan.html">CloudLocalChangeScan</a></dt>
+      <dd><p>Retains a finite journal boundary belonging to one running local-change feed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudLocalFileBinding.html">CloudLocalFileBinding</a></dt>
+      <dd><p>Identifies a local file or directory object within one actual sync root and volume.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudMoveOptions.html">CloudMoveOptions</a></dt>
       <dd><p>Controls a same-root move or rename.</p>
 </dd>
@@ -255,6 +300,11 @@ not commit.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudOperationJournalEntry.html">CloudOperationJournalEntry</a></dt>
       <dd><p>Represents one ordered, replayable local operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudOperationJournalPage.html">CloudOperationJournalPage</a></dt>
+      <dd><p>Contains one immutable, bounded transactional journal delivery.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -285,6 +335,21 @@ not commit.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudPlaceholderCreationCanceledException.html">CloudPlaceholderCreationCanceledException</a></dt>
       <dd><p>Reports cancellation after a placeholder batch produced a partial result.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudPlaceholderCreationReceipt.html">CloudPlaceholderCreationReceipt</a></dt>
+      <dd><p>Owns historical evidence for one committed native placeholder creation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudPlaceholderCreationRecoveryResult.html">CloudPlaceholderCreationRecoveryResult</a></dt>
+      <dd><p>Contains the outcome of one original creation or read-only authentication.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudPlaceholderCreationRequest.html">CloudPlaceholderCreationRequest</a></dt>
+      <dd><p>Identifies one recoverable native placeholder creation in a root's durable store.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -336,6 +401,21 @@ committed to the configured durable state store.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudProgressTarget.html">CloudProgressTarget</a></dt>
       <dd><p>Identifies the destination of a provider progress report.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationContext.html">CloudProtectedLocalOperationContext</a></dt>
+      <dd><p>Provides coordinated same-object operations during one protected callback.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationRequest.html">CloudProtectedLocalOperationRequest</a></dt>
+      <dd><p>Specifies the original object and protection mode for one awaited local callback.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationResult.html">CloudProtectedLocalOperationResult</a></dt>
+      <dd><p>Records immutable facts after a protected operation and its admitted work have drained.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -449,8 +529,23 @@ committed to the configured durable state store.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudRemoteConflictRecord.html">CloudRemoteConflictRecord</a></dt>
+      <dd><p>Associates a decoded unresolved remote conflict with its durable identifier and owning root.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudRemoteConflictResolution.html">CloudRemoteConflictResolution</a></dt>
       <dd><p>Describes one explicit decision returned by an application conflict resolver.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudRemoteDeleteReconciliationResult.html">CloudRemoteDeleteReconciliationResult</a></dt>
+      <dd><p>Owns the immutable result of rejecting an original Delete without native work.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudRemoteDeleteRecoveryException.html">CloudRemoteDeleteRecoveryException</a></dt>
+      <dd><p>Reports an original remote Delete whose evidence requires explicit reconciliation.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -590,6 +685,11 @@ Interfaces
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.ICloudConflictCount.html">ICloudConflictCount</a></dt>
+      <dd><p>Provides an optional exact count on <a class="xref" href="CfSharp.ICloudStateTransaction.html#CfSharp_ICloudStateTransaction_Conflicts">Conflicts</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.ICloudConflictRepository.html">ICloudConflictRepository</a></dt>
       <dd><p>Maintains unresolved synchronization conflicts.</p>
 </dd>
@@ -617,6 +717,16 @@ Interfaces
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.ICloudOperationJournal.html">ICloudOperationJournal</a></dt>
       <dd><p>Maintains ordered local operations until an application acknowledges them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.ICloudOperationJournalItemAssociationUpdates.html">ICloudOperationJournalItemAssociationUpdates</a></dt>
+      <dd><p>Declares that a journal can persist item-association updates without replacing an operation's sequence.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.ICloudOperationJournalPaging.html">ICloudOperationJournalPaging</a></dt>
+      <dd><p>Provides optional, bounded keyset reads of a transactional operation journal.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -663,6 +773,21 @@ Enums
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudContentConfirmationOutcome.html">CloudContentConfirmationOutcome</a></dt>
+      <dd><p>Classifies confirmation without requiring exception-message parsing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudContentConfirmationStage.html">CloudContentConfirmationStage</a></dt>
+      <dd><p>Identifies the stage at which the reported observation or failure occurred.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudContentPreparation.html">CloudContentPreparation</a></dt>
+      <dd><p>Selects an explicitly guarded identity preparation before content confirmation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudDirectoryEntryKinds.html">CloudDirectoryEntryKinds</a></dt>
       <dd><p>Selects which local item kinds a directory enumeration returns.</p>
 </dd>
@@ -670,6 +795,16 @@ Enums
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudDirectoryEnumerationOrder.html">CloudDirectoryEnumerationOrder</a></dt>
       <dd><p>Controls deterministic ordering within each enumerated local directory.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudDirectoryMoveReconciliationOutcome.html">CloudDirectoryMoveReconciliationOutcome</a></dt>
+      <dd><p>Describes the observed outcome of directory move recovery without issuing a native move.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudDirectoryMoveReconciliationStage.html">CloudDirectoryMoveReconciliationStage</a></dt>
+      <dd><p>Identifies the last phase reached by directory move recovery.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -729,6 +864,11 @@ before a provider uses the corresponding native contract.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudLocalChangeAssociation.html">CloudLocalChangeAssociation</a></dt>
+      <dd><p>Describes the item association recorded for an individual journal observation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudLocalChangeKind.html">CloudLocalChangeKind</a></dt>
       <dd><p>Classifies one normalized local file-system change.</p>
 </dd>
@@ -756,6 +896,11 @@ before a provider uses the corresponding native contract.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudPlaceholderCreationProgress.html">CloudPlaceholderCreationProgress</a></dt>
       <dd><p>Identifies completed steps of a multi-step placeholder creation entry.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudPlaceholderCreationRecoveryStatus.html">CloudPlaceholderCreationRecoveryStatus</a></dt>
+      <dd><p>Describes the outcome of one recoverable creation entry.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -799,6 +944,21 @@ before a provider uses the corresponding native contract.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationMode.html">CloudProtectedLocalOperationMode</a></dt>
+      <dd><p>Selects the protection provided for one local object.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationOutcome.html">CloudProtectedLocalOperationOutcome</a></dt>
+      <dd><p>Classifies a protected operation without claiming product readiness or remote acceptance.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudProtectedLocalOperationStage.html">CloudProtectedLocalOperationStage</a></dt>
+      <dd><p>Identifies the last work phase of a protected local operation.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudProviderDehydrationReason.html">CloudProviderDehydrationReason</a></dt>
       <dd><p>Identifies why Windows requested dehydration.</p>
 </dd>
@@ -834,6 +994,11 @@ before a provider uses the corresponding native contract.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudRemoteAttributeEchoPolicy.html">CloudRemoteAttributeEchoPolicy</a></dt>
+      <dd><p>Specifies how independent native attribute notifications following remote metadata are attributed.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudRemoteBatchStatus.html">CloudRemoteBatchStatus</a></dt>
       <dd><p>Describes the durable lifecycle state of a remote change batch.</p>
 </dd>
@@ -849,8 +1014,18 @@ before a provider uses the corresponding native contract.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudRemoteConflictDismissalStatus.html">CloudRemoteConflictDismissalStatus</a></dt>
+      <dd><p>Describes the durable outcome of preserving local content and dismissing a remote conflict.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="CfSharp.CloudRemoteConflictReason.html">CloudRemoteConflictReason</a></dt>
       <dd><p>Describes why a remote change cannot be applied without an explicit decision.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="CfSharp.CloudRemoteDeleteReconciliationStatus.html">CloudRemoteDeleteReconciliationStatus</a></dt>
+      <dd><p>Describes a metadata-only decision for one original remote Delete entry.</p>
 </dd>
     </dl>
     <dl class="jumplist">

@@ -117,9 +117,15 @@ Enum CloudLocalChangeKind
   <dd><p>An item was deleted and is represented by a durable tombstone when known.</p>
 </dd>
     <dt id="CfSharp_CloudLocalChangeKind_MetadataUpdate"><code>MetadataUpdate = 2</code></dt>
-  
-  <dd><p>Metadata of an existing item changed.</p>
+  <dd><p>Metadata of an existing item changed, including an attribute-only or security-only Windows notification.</p>
+<p>Attribute and security notifications are captured independently of data/name notifications and persist as
+metadata operations for files and directories. This is an observation, not proof of a
+particular protected callback or remote acceptance. A simultaneous data change can produce
+a separate ContentUpdate. Older retained operations keep their original classification.
+A missing or mismatched native identity remains unbound and requires reconciliation;
+a security observation never discovers a new item from its historical path.</p>
 </dd>
+  
     <dt id="CfSharp_CloudLocalChangeKind_Move"><code>Move = 3</code></dt>
   
   <dd><p>An item moved or was renamed within the sync root.</p>

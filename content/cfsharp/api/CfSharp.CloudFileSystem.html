@@ -147,6 +147,11 @@ connects a content provider. The state-store factory is never called for invalid
 builder configuration.
 </p>
 <p>
+Construction resolves managed access-descriptor types without reading or changing permissions.
+Build the file system while the application identity can read its deployed assemblies, before
+entering an impersonated execution context that may have different access to packaged binaries.
+</p>
+<p>
 A successfully opened state store and provider session are owned exclusively by this instance.
 Synchronous or asynchronous disposal first stops the provider session and then disposes the
 store. Disposal never unregisters the persistent sync root; account removal remains an explicit
@@ -328,8 +333,38 @@ a failure or the per-call limit are reported as not processed.</p>
   <h4 class="section" id="CfSharp_CloudFileSystem_ApplyRemoteChangesAsync_CfSharp_CloudRemoteChangeBatch_CfSharp_CloudRemoteApplyOptions_System_Threading_CancellationToken__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>Remote content bytes never enter this method. File upserts update placeholder length,
 metadata, identity, and revision while leaving hydration to the configured provider. A
-durable batch record is written after each entry, so a process restart resumes from the
-last committed entry without publishing an unsafe cursor.</p>
+Delete under the default preservation policy retains the object, including clean files
+and empty directories, and records a durable conflict. Explicit KeepRemote resolution
+or disabled preservation authorizes deletion without promising concurrent attribute
+isolation. A durable conflict is a processed batch entry under the existing cursor
+contract, not proof that its object was deleted. A durable batch record is written
+after each entry, so a process restart resumes from the last committed entry without
+publishing an unsafe cursor.
+File moves retain versioned original object, ancestry, batch, and apply-policy evidence
+before native mutation. Replay authenticates that evidence before checking previous
+revisions, including when both revisions are equal. Successful recovery reports
+<a class="xref" href="CfSharp.CloudRemoteApplyEntryStatus.html#CfSharp_CloudRemoteApplyEntryStatus_Applied">Applied</a> after durable outcome publication;
+completed batch prefixes report <a class="xref" href="CfSharp.CloudRemoteApplyEntryStatus.html#CfSharp_CloudRemoteApplyEntryStatus_AlreadyApplied">AlreadyApplied</a>.
+Explicit upsert identities survive recreation at retired paths. Historical tombstones and
+their journal references remain available by identity. Creation retains store/root, ancestry
+and native-object evidence across projection and outcome commits; unproven or incompatible
+legacy creations remain fenced. Already-applied historical entries are acknowledgements,
+not instructions to restore an old generation over the current occupant. Incompatible
+accepted explicit identities are rejected without rewriting their original fingerprints.
+Changed objects, ancestry, or local work leave the entry failed and retryable with its
+preparation retained. Mismatched policy or preparation is rejected before progress changes.
+Storage failures during preparation reads or outcome publication propagate to the
+caller; replay rereads durable state, including when a commit completed before throwing.
+A metadata update whose native object changes before outcome publication retains its
+recovery evidence and the prior safe cursor.
+An entry that encounters a local journal association awaiting identity validation
+fails with a retryable outcome and retains the prior safe cursor.
+Cancellation after native success finishes item projection without cancellation and may
+leave outcome publication for replay. Directory move preparation also binds the original
+native directory and preservation policy to its batch entry. Replay requires the original
+preservation option and verifies the original object before resuming the move. Legacy
+directory proofs without a policy support protected replay. Use one active file-system owner
+per root/store; calls on that owner serialize and disposal drains admitted work.</p>
 </div>
 
   <h4 class="section">Exceptions</h4>
@@ -340,14 +375,96 @@ last committed entry without publishing an unsafe cursor.</p>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
     <dd><p>The batch conflicts with existing durable progress.</p>
 </dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>Retained recovery evidence is corrupt or incompatible, or an accepted explicit upsert
+prefix references a different item identity and requires explicit reconciliation.</p>
+</dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
     <dd><p>The file system has not started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Metadata outcome publication cannot verify the original
+native object or its durable projection, or an I/O operation fails.</p>
 </dd>
     <dt><a class="xref" href="CfSharp.CloudFilesException.html">CloudFilesException</a></dt>
     <dd><p>Windows rejects a requested namespace mutation.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
     <dd><p>Cancellation was observed at a safe boundary.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_ConfirmLegacyRemoteCreationNotAppliedAsync_" data-uid="CfSharp.CloudFileSystem.ConfirmLegacyRemoteCreationNotAppliedAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ConfirmLegacyRemoteCreationNotAppliedAsync_CfSharp_CloudRemoteChange_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ConfirmLegacyRemoteCreationNotAppliedAsync(CfSharp.CloudRemoteChange,System.Threading.CancellationToken)">
+  ConfirmLegacyRemoteCreationNotAppliedAsync(CloudRemoteChange, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Confirms that a legacy remote creation did not create its native object and makes its original preparation replayable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;bool&gt; ConfirmLegacyRemoteCreationNotAppliedAsync(CloudRemoteChange change, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>change</code> <a class="xref" href="CfSharp.CloudRemoteChange.html">CloudRemoteChange</a></dt>
+    <dd><p>The unchanged original file or directory upsert, including its original identity and cursor.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transaction before it commits.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> when the matching preparation is available for ordinary replay, including
+on a repeated confirmation. <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> when no preparation remains for this change.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ConfirmLegacyRemoteCreationNotAppliedAsync_CfSharp_CloudRemoteChange_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Call only after independently verifying that the original native creation did not occur.
+An empty target cannot establish this because a created object may have been moved. For a
+conflict resolution, verify the outcome at the effective target and pass the original
+conflict change. This Windows-only operation requires a started owner with a state store.
+It serializes with remote application and resolution, changes only the matching preparation,
+and performs no native work or provider callbacks. Replay the unchanged batch or conflict
+resolution to perform the usual ancestry, collision and local protection checks. The
+batch cursor and full-rescan fence advance through ordinary replay and acknowledgment.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The change is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The change is not an upsert or differs from the original request.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>The retained creation evidence is invalid or incompatible with this owner.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started or a native attempt or receipt is already recorded.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation was observed before commit.</p>
 </dd>
   </dl>
 
@@ -452,6 +569,83 @@ reconciliation of <a class="xref" href="CfSharp.CloudFileSystem.html#CfSharp_Clo
 
 
 
+  <a id="CfSharp_CloudFileSystem_DismissRemoteConflictAsync_" data-uid="CfSharp.CloudFileSystem.DismissRemoteConflictAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_DismissRemoteConflictAsync_System_Guid_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.DismissRemoteConflictAsync(System.Guid,System.Threading.CancellationToken)">
+  DismissRemoteConflictAsync(Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Preserves current local content and durably dismisses one unresolved remote conflict.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteConflictDismissalStatus&gt; DismissRemoteConflictAsync(Guid conflictId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conflictId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>The stable identifier returned by remote batch application.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transaction before its commit point.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteConflictDismissalStatus.html">CloudRemoteConflictDismissalStatus</a>&gt;</dt>
+    <dd><p>A durable dismissal, a previous dismissal, or an identifier not known to this API.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_DismissRemoteConflictAsync_System_Guid_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires a started Windows file system and a transactional state store. Safe for concurrent
+callers. Dismissal is ordered with remote apply, resolution, and managed namespace changes,
+and admitted against disposal. The conflict removal and receipt commit atomically. Receipts
+persist across restart without automatic expiry. Storage errors propagate and permit retry. No native mutation, upload,
+batch-cursor advance, or local-operation acknowledgement occurs. KeepLocal retains its
+existing unresolved semantics. A later remote change may create a new conflict. NotFound
+does not claim that an unknown identifier was successfully resolved by some other action.
+Dismissing an interrupted metadata resolution closes its recovery evidence. Any pending
+local observations and their full reconciliation requirements are preserved.
+Dismissing an interrupted standalone creation retires its preparation for this conflict.
+If native creation may have run or a placeholder was verified to share its item or remote ID,
+the evidence and creation identity protections persist and the feed requires a new full rescan.
+Dismissing an unfinished file or directory move resolution leaves both paths protected until full reconciliation.
+Dismissing a directory move conflict retires its unfinished path index when it still identifies
+that conflict's preparation. Completed evidence and other preparations remain available.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The identifier is empty.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The file system has not started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>The conflict envelope, dismissal receipt, or directory move proof is unsupported or corrupt.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>The namespace could not be verified during inspection of an unstarted standalone creation.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.win32exception">Win32Exception</a></dt>
+    <dd><p>Windows rejected a native metadata query during that inspection.</p>
+</dd>
+  </dl>
+
+
+
   <a id="CfSharp_CloudFileSystem_Dispose_" data-uid="CfSharp.CloudFileSystem.Dispose*"></a>
 
   <h3 id="CfSharp_CloudFileSystem_Dispose" data-uid="CfSharp.CloudFileSystem.Dispose">
@@ -484,7 +678,8 @@ context should call <a class="xref" href="CfSharp.CloudFileSystem.html#CfSharp_C
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.aggregateexception">AggregateException</a></dt>
-    <dd><p>More than one owned resource failed during disposal. Every resource is still attempted.
+    <dd><p>More than one owned resource failed during disposal. Resources are attempted in dependency
+order; an unfinished or failed feed drain keeps its dependent resources alive for a retry.
 Failed resources remain owned so disposal can be retried.</p>
 </dd>
   </dl>
@@ -521,11 +716,16 @@ and state store terminate.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudFileSystem_DisposeAsync_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Public operation admission stops immediately. Accepted local notifications retain internal
+path-scope admission until their feed drains, without holding the lifecycle admission lock.
+A failed feed drain retains dependent resources for a later disposal attempt.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.aggregateexception">AggregateException</a></dt>
-    <dd><p>More than one owned resource failed during disposal. Every resource is still attempted.
+    <dd><p>More than one owned resource failed during disposal. Resources are attempted in dependency order.
 Failed resources remain owned so disposal can be retried.</p>
 </dd>
   </dl>
@@ -539,7 +739,7 @@ Failed resources remain owned so disposal can be retried.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates an immutable path-bound directory reference without opening the item.</p>
+  <div class="markdown level1 summary"><p>Creates an immutable path-bound directory reference without enumerating its content.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -567,12 +767,24 @@ Failed resources remain owned so disposal can be retried.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudFileSystem_GetDirectory_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Containment uses metadata-only queries and permits Cloud Files directory tags without
+recalling the directory. This also applies to the root and populated cloud ancestors.
+Discovery beneath an unpopulated directory may require a connected provider. Each operation
+revalidates the namespace; a reference does not hold a directory handle or prevent renames.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
     <dd><p>The path is rooted, escapes the sync root lexically, or resolves outside it through an
-existing symbolic link or junction.</p>
+existing symbolic link or junction, or contains an unsupported reparse tag.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Path metadata cannot be read or a link chain cannot be resolved.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Access to path metadata is denied.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
     <dd><p>The file system has not finished starting.</p>
@@ -591,7 +803,7 @@ existing symbolic link or junction.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Creates an immutable path-bound file reference without opening the item.</p>
+  <div class="markdown level1 summary"><p>Creates an immutable path-bound file reference without opening its content.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -619,18 +831,221 @@ existing symbolic link or junction.</p>
 
 
 
+  <h4 class="section" id="CfSharp_CloudFileSystem_GetFile_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Path containment uses metadata-only queries and distinguishes Cloud Files placeholders
+from name-redirecting links. Existing placeholders do not require a connected provider
+merely to construct a reference, including when placeholder attributes are exposed.
+Content reads and discovery beneath an unpopulated directory may still require a provider.
+Reference construction does not reserve the namespace; operations validate it again.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
     <dd><p>The path is rooted, identifies the sync root, escapes it lexically, or resolves outside it
-through an existing symbolic link or junction.</p>
+through an existing symbolic link or junction, or contains an unsupported reparse tag.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Path metadata cannot be read or a link chain cannot be resolved.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Access to path metadata is denied.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
     <dd><p>The file system has not finished starting.</p>
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
     <dd><p>The file system is stopping or disposed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_GetRemoteConflictAsync_" data-uid="CfSharp.CloudFileSystem.GetRemoteConflictAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_GetRemoteConflictAsync_System_Guid_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.GetRemoteConflictAsync(System.Guid,System.Threading.CancellationToken)">
+  GetRemoteConflictAsync(Guid, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads one decoded unresolved remote conflict without changing its state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteConflictRecord?&gt; GetRemoteConflictAsync(Guid conflictId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>conflictId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+    <dd><p>The stable identifier returned by a remote batch or conflict query.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transactional read.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteConflictRecord.html">CloudRemoteConflictRecord</a>&gt;</dt>
+    <dd><p>An owned, immutable record, or null if this instance has no such unresolved conflict.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_GetRemoteConflictAsync_System_Guid_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires a started Windows file system. Concurrent calls are supported and participate in
+disposal admission. LocalState is read in the same transaction, not a historical snapshot.
+No native mutation, conflict resolution, or state-store ownership transfer occurs.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The identifier is empty.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The file system has not started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>The stored envelope is corrupt or unsupported.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_GetRemoteDeleteReconciliationAsync_" data-uid="CfSharp.CloudFileSystem.GetRemoteDeleteReconciliationAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_GetRemoteDeleteReconciliationAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.GetRemoteDeleteReconciliationAsync(CfSharp.CloudRemoteChangeBatch,System.Int32,System.Threading.CancellationToken)">
+  GetRemoteDeleteReconciliationAsync(CloudRemoteChangeBatch, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recovers the detailed original non-destructive Delete result, including after conflict dismissal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteDeleteReconciliationResult&gt; GetRemoteDeleteReconciliationAsync(CloudRemoteChangeBatch batch, int entryIndex, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="CfSharp.CloudRemoteChangeBatch.html">CloudRemoteChangeBatch</a></dt>
+    <dd><p>The unchanged original request whose complete fingerprint is verified.</p>
+</dd>
+    <dt><code>entryIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The original zero-based Delete ordinal.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels lifecycle admission or the transactional read.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteDeleteReconciliationResult.html">CloudRemoteDeleteReconciliationResult</a>&gt;</dt>
+    <dd><p>The recorded Conflict snapshot with AlreadyRecorded status, NotFound, or a batch/scope refusal.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_GetRemoteDeleteReconciliationAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Read-only, safe for concurrent callers, and admitted into owner disposal. No native path
+query, application callback, or store ownership transfer occurs. It works before application
+namespace re-audit and on a disconnected owner, even if registration is subsequently
+removed. Normal startup still validates the root/registration and opens the same store.
+The result is historical; later occupants, revisions,
+local operations, batch progress and explicit dismissal are not rewritten or acknowledged.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The batch is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The ordinal is invalid or is not a Delete.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started or progress is inconsistent.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>A receipt, conflict, or its atomic progress is corrupt.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The custom store lacks a required transactional operation.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>The read was canceled.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_ListRemoteConflictsAsync_" data-uid="CfSharp.CloudFileSystem.ListRemoteConflictsAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ListRemoteConflictsAsync_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ListRemoteConflictsAsync(System.Threading.CancellationToken)">
+  ListRemoteConflictsAsync(CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a complete decoded snapshot of this instance's unresolved remote conflicts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;IReadOnlyList&lt;CloudRemoteConflictRecord&gt;&gt; ListRemoteConflictsAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission, enumeration, or decoding.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="CfSharp.CloudRemoteConflictRecord.html">CloudRemoteConflictRecord</a>&gt;&gt;</dt>
+    <dd><p>An owned read-only snapshot ordered by creation time, then conflict identifier.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ListRemoteConflictsAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires a started Windows file system. All records and their current LocalState are read
+in one transaction. The result is safe for concurrent reads and survives disposal. This
+method reads the complete repository and uses memory proportional to the conflict count;
+it does not silently omit undecodable records or mutate conflicts, checkpoints, or receipts.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The file system has not started.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>A stored envelope is corrupt or unsupported.</p>
 </dd>
   </dl>
 
@@ -766,6 +1181,447 @@ set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/bui
 
 
 
+  <a id="CfSharp_CloudFileSystem_ReconcileRemoteCreationAsync_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteCreationAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ReconcileRemoteCreationAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteCreationAsync(CfSharp.CloudRemoteChangeBatch,System.Int32,System.Threading.CancellationToken)">
+  ReconcileRemoteCreationAsync(CloudRemoteChangeBatch, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes an unresolved remote creation as a durable conflict without changing the namespace.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteApplyResult&gt; ReconcileRemoteCreationAsync(CloudRemoteChangeBatch batch, int entryIndex, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="CfSharp.CloudRemoteChangeBatch.html">CloudRemoteChangeBatch</a></dt>
+    <dd><p>The unchanged original batch, including its cursor envelope and entry order.</p>
+</dd>
+    <dt><code>entryIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based ordinal of the original file or directory upsert.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transaction before it commits.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteApplyResult.html">CloudRemoteApplyResult</a>&gt;</dt>
+    <dd><p>The new durable prefix, safe cursor and conflict. Repeating the request after commit reports the current
+prefix with <a class="xref" href="CfSharp.CloudRemoteApplyEntryStatus.html#CfSharp_CloudRemoteApplyEntryStatus_AlreadyApplied">AlreadyApplied</a> for the closed entry.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ReconcileRemoteCreationAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires a started Windows owner with a transactional store. Calls serialize with remote application and
+resolution, and disposal drains admitted work. Use this when the native result is unknown, a receipted creation
+fails replay validation, or a placeholder sharing the item or remote ID was verified at an unstarted target.
+A reparse obstruction in the guarded parent chain or at the prepared target permits closure.
+Inspection stops at that component. A placeholder with an undecodable identity at the prepared
+target also permits closure and remains unchanged.
+Use ordinary replay while the receipt and its local state still satisfy replay validation. The conflict, retained
+evidence, identity protection, full-rescan requirement and one entry of progress commit atomically.
+No native mutation, provider callback, item projection or local journal acknowledgment occurs. Neither resolving
+nor dismissing the conflict authorizes another native creation with either of the retained identities.
+Complete a new full-rescan boundary and acknowledge it before resuming local journal delivery.
+Dismiss a standalone resolution using its original conflict ID. For an older unscoped resolution whose
+original batch entry has already been processed, this method can close a matching preparation and leave
+the cursor at its current position. For a legacy native receipt, the corresponding conflict must already
+be closed. An unstarted preparation requires a verified identity overlap, a reparse obstruction,
+or an undecodable placeholder at the prepared target.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The batch is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>The entry ordinal is outside the batch.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The entry is not an upsert or the batch differs from the durable request.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started, the entry is not next, ordinary replay can
+verify the original receipt, or an unstarted preparation lacks evidence of an identity overlap or obstruction.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>Retained progress or creation evidence is incompatible.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>The preparation belongs to another batch entry or the namespace could not be verified during inspection.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.win32exception">Win32Exception</a></dt>
+    <dd><p>Windows rejected a native metadata query.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The filesystem could not provide a complete native binding for the target.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation was observed before the transaction completed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_ReconcileRemoteDeleteAsync_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteDeleteAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ReconcileRemoteDeleteAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_CfSharp_CloudRemoteApplyOptions_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteDeleteAsync(CfSharp.CloudRemoteChangeBatch,System.Int32,CfSharp.CloudRemoteApplyOptions,System.Threading.CancellationToken)">
+  ReconcileRemoteDeleteAsync(CloudRemoteChangeBatch, int, CloudRemoteApplyOptions?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rejects one exact original remote Delete as a durable, non-destructive conflict.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteDeleteReconciliationResult&gt; ReconcileRemoteDeleteAsync(CloudRemoteChangeBatch batch, int entryIndex, CloudRemoteApplyOptions? options = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="CfSharp.CloudRemoteChangeBatch.html">CloudRemoteChangeBatch</a></dt>
+    <dd><p>The unchanged original batch, including its identifiers, entries, and cursor envelope.</p>
+</dd>
+    <dt><code>entryIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based next durable ordinal; a previous recorded reconciliation is replayable.</p>
+</dd>
+    <dt><code>options</code> <a class="xref" href="CfSharp.CloudRemoteApplyOptions.html">CloudRemoteApplyOptions</a></dt>
+    <dd><p>The original preserving policy, or conservative defaults. A resolver is not permitted.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transaction before commit.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteDeleteReconciliationResult.html">CloudRemoteDeleteReconciliationResult</a>&gt;</dt>
+    <dd><p>A recorded Conflict, its previous durable result, or a typed non-mutating refusal.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ReconcileRemoteDeleteAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_CfSharp_CloudRemoteApplyOptions_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Requires a started Windows owner and its explicitly selected transactional store. Calls
+serialize with remote application/resolution; contention returns Busy. Disposal drains
+admitted work. This method acquires no native namespace handle, invokes no application
+resolver/provider, and performs no enumeration, hydration, native mutation, or local ACK.
+It requires an exact matching official tombstone and refuses original pending native
+recovery. A tombstone authorizes only rejection, never a successful native completion.
+Path comparison follows Windows case-insensitive, separator-normalized semantics;
+the request and tombstone retain their independent original spellings in the outcome.
+The conflict, versioned receipt, and exactly one entry of progress commit atomically.
+Existing preview.11 progress, including a partially applied batch, needs no new native
+receipt or SQL migration. Resubmit the original preserving options; preview.11 did not
+retain a complete policy for unprepared entries. This method permits no destructive policy
+and binds subsequent reconciliation replays to its recorded options. Receipt metadata is
+bounded to one MiB, with individual UTF-8 strings limited to 32768 bytes.
+A new batch may start at ordinal zero. No following entry is attempted. The safe cursor
+follows ordinary processed-conflict semantics; Applied describes batch progress, not native
+deletion. Query after a lost return or ordinary AlreadyApplied replay. KeepRemote/KeepBoth
+never execute this conflict; the application can explicitly dismiss it after its own proof.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The batch is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The ordinal is invalid, is not a Delete, or the options are invalid.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner has not started or its retained progress is inconsistent.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>A retained receipt or accepted prefix is corrupt or incompatible.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The transactional store lacks a required operation, or receipt metadata exceeds its budget.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation precedes commit; after an ambiguous commit, query the original request.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_ReconcileRemoteDirectoryMoveAsync_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteDirectoryMoveAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ReconcileRemoteDirectoryMoveAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteDirectoryMoveAsync(CfSharp.CloudRemoteChangeBatch,System.Int32,System.Threading.CancellationToken)">
+  ReconcileRemoteDirectoryMoveAsync(CloudRemoteChangeBatch, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes a prepared remote directory move as a durable conflict without issuing a rename.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteApplyResult&gt; ReconcileRemoteDirectoryMoveAsync(CloudRemoteChangeBatch batch, int entryIndex, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="CfSharp.CloudRemoteChangeBatch.html">CloudRemoteChangeBatch</a></dt>
+    <dd><p>The unchanged original remote batch, including its order and cursors.</p>
+</dd>
+    <dt><code>entryIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based ordinal of the prepared directory move.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transaction before it commits.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteApplyResult.html">CloudRemoteApplyResult</a>&gt;</dt>
+    <dd><p>The current durable prefix and safe cursor. The first successful call records a conflict.
+Repeating it after commit reports the entry as <a class="xref" href="CfSharp.CloudRemoteApplyEntryStatus.html#CfSharp_CloudRemoteApplyEntryStatus_AlreadyApplied">AlreadyApplied</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ReconcileRemoteDirectoryMoveAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Use ordinary replay when the original move can still be completed. This explicit decision is for
+a host that has examined its namespace and elects to close the original attempt without replay.
+The operation requires a started Windows owner and a transactional store. It serializes with
+remote apply, managed namespace changes, and local change publication. Disposal drains admitted calls.
+No native mutation, provider callback, item projection, or local journal acknowledgment occurs.
+The conflict, one entry of progress, and retirement of the active preparation commit together.
+Native completion is unproven. Start and acknowledge a fresh full rescan before resuming local delivery.
+Resolving the recorded conflict cannot issue another move. Storage failures propagate to the caller.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The batch is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>The ordinal is outside the batch.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The entry is not a directory move or the original batch differs.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started, the entry is not next, or it has no preparation.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>The retained batch prefix or directory move evidence is inconsistent.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation was observed before the transaction completed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_ReconcileRemoteFileMoveAsync_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteFileMoveAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ReconcileRemoteFileMoveAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteFileMoveAsync(CfSharp.CloudRemoteChangeBatch,System.Int32,System.Threading.CancellationToken)">
+  ReconcileRemoteFileMoveAsync(CloudRemoteChangeBatch, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes a prepared remote file move as a durable conflict without issuing a rename.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteApplyResult&gt; ReconcileRemoteFileMoveAsync(CloudRemoteChangeBatch batch, int entryIndex, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="CfSharp.CloudRemoteChangeBatch.html">CloudRemoteChangeBatch</a></dt>
+    <dd><p>The unchanged original remote batch, including its order and cursors.</p>
+</dd>
+    <dt><code>entryIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based ordinal of the prepared file move.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels admission or the transaction before it commits.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteApplyResult.html">CloudRemoteApplyResult</a>&gt;</dt>
+    <dd><p>The current durable prefix and safe cursor. The first successful call records a conflict.
+Repeating it after commit reports <a class="xref" href="CfSharp.CloudRemoteApplyEntryStatus.html#CfSharp_CloudRemoteApplyEntryStatus_AlreadyApplied">AlreadyApplied</a> for the entry.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ReconcileRemoteFileMoveAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Use ordinary replay when the original move can still be completed. Use this explicit decision
+after examining the namespace when the application elects to abandon the prepared attempt.
+Requires a started Windows owner with a transactional store. Calls serialize with remote
+apply, managed namespace changes, and local journal publication. Disposal drains admitted work.
+No native mutation, item projection, provider callback, or local journal acknowledgement occurs.
+The conflict, one entry of progress, and retirement of the active preparation commit together.
+Begin and acknowledge a fresh full rescan before resuming local journal delivery. Resolving
+this conflict cannot issue a rename. Storage failures propagate to the caller.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The batch is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>The ordinal is outside the batch.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The entry is not a file move or the original batch differs.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started, the entry is not next, or it has no preparation.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>The retained batch prefix or move evidence is inconsistent.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation was observed before the transaction completed.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="CfSharp_CloudFileSystem_ReconcileRemoteMetadataAsync_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteMetadataAsync*"></a>
+
+  <h3 id="CfSharp_CloudFileSystem_ReconcileRemoteMetadataAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ReconcileRemoteMetadataAsync(CfSharp.CloudRemoteChangeBatch,System.Int32,System.Threading.CancellationToken)">
+  ReconcileRemoteMetadataAsync(CloudRemoteChangeBatch, int, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Records the next uncertain remote metadata entry as a non-mutating conflict after full reconciliation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;CloudRemoteApplyResult&gt; ReconcileRemoteMetadataAsync(CloudRemoteChangeBatch batch, int entryIndex, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>batch</code> <a class="xref" href="CfSharp.CloudRemoteChangeBatch.html">CloudRemoteChangeBatch</a></dt>
+    <dd><p>The unchanged original batch, including its cursor envelope and entry order.</p>
+</dd>
+    <dt><code>entryIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based ordinal of the metadata update to close.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Token that cancels admission or the transaction before it commits.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="CfSharp.CloudRemoteApplyResult.html">CloudRemoteApplyResult</a>&gt;</dt>
+    <dd><p>The durable batch prefix, safe cursor and conflict. An already processed entry returns
+<a class="xref" href="CfSharp.CloudRemoteApplyEntryStatus.html#CfSharp_CloudRemoteApplyEntryStatus_AlreadyApplied">AlreadyApplied</a> with the current durable prefix.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="CfSharp_CloudFileSystem_ReconcileRemoteMetadataAsync_CfSharp_CloudRemoteChangeBatch_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Complete and acknowledge the feed's full rescan before calling. The application chooses this
+outcome after reconciling the actual namespace and any work required for the original change.
+This Windows-only operation serializes with other remote calls and commits one entry only.
+A recorded native completion is checked first. If the original outcome can still be
+verified, replay the batch normally. Closing an unverifiable entry leaves the native
+object, official revision and local journal untouched. It does not invoke the provider.
+A transient sharing or locking failure preserves the original evidence and is propagated.
+The conflict cannot execute a later KeepRemote decision. Repeating the request after an
+ambiguous commit returns the current prefix without creating another conflict.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>The batch is null.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>The entry ordinal is outside the batch.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>The entry is not a metadata update or the batch fingerprint differs.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>The owner is not started, the next entry differs, or
+the evidence calls for ordinary replay, or full reconciliation has not been acknowledged.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>Retained progress or evidence is inconsistent.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.win32exception">Win32Exception</a></dt>
+    <dd><p>A native sharing or locking conflict prevents the original binding check.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>A storage operation fails or a path guard reports a sharing or locking conflict.</p>
+</dd>
+    <dt><a class="xref" href="CfSharp.CloudFilesException.html">CloudFilesException</a></dt>
+    <dd><p>A Cloud Files query reports a sharing or locking conflict.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></dt>
+    <dd><p>The file-system owner is stopping or disposed.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
+    <dd><p>Cancellation was observed before completion.</p>
+</dd>
+  </dl>
+
+
+
   <a id="CfSharp_CloudFileSystem_ResolveRemoteConflictAsync_" data-uid="CfSharp.CloudFileSystem.ResolveRemoteConflictAsync*"></a>
 
   <h3 id="CfSharp_CloudFileSystem_ResolveRemoteConflictAsync_System_Guid_CfSharp_CloudRemoteConflictResolution_System_Threading_CancellationToken_" data-uid="CfSharp.CloudFileSystem.ResolveRemoteConflictAsync(System.Guid,CfSharp.CloudRemoteConflictResolution,System.Threading.CancellationToken)">
@@ -807,6 +1663,23 @@ set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/bui
 
 
 
+  <h4 class="section" id="CfSharp_CloudFileSystem_ResolveRemoteConflictAsync_System_Guid_CfSharp_CloudRemoteConflictResolution_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>KeepRemote explicitly authorizes destructive deletion, including an otherwise clean
+object retained by default preservation. Native identity, sealed evidence and final
+transaction checks still apply, but user-mode deletion does not exclude concurrent
+external attribute writes. The conflict is removed only after validated completion.
+For a metadata update, retry KeepRemote with the same conflict identifier to
+settle a verified native write without changing the placeholder again. If the
+outcome cannot be verified, reconcile the root before dismissing the conflict.
+For a file upsert blocked by metadata, KeepRemote checks the current file content
+again. A content conflict leaves the original conflict identifier unresolved.
+Calls serialize on this file-system instance; no ownership of caller resources changes.
+Delete and metadata reconciliation conflicts remain Conflict for every decision.
+Directory moves with unavailable recovery evidence also remain Conflict.
+Explicit dismissal closes these records after application reconciliation.
+KeepRemote for a move requires its original native evidence.
+A conflict without that evidence remains unresolved.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -815,6 +1688,10 @@ set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/bui
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
     <dd><p>The durable conflict envelope is corrupt.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>A local observation for the item is still awaiting
+identity validation. Retry with the same conflict identifier.</p>
 </dd>
   </dl>
 
@@ -838,8 +1715,9 @@ set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/bui
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
-    <dd><p>Token that cancels waiting for lifecycle ownership or opening the state store. Native
-registration and connection calls are synchronous and cannot be interrupted once entered.</p>
+    <dd><p>Token that cancels waiting for lifecycle ownership, opening the state store, or recovering
+staged local observations. Native registration and connection calls are synchronous and
+cannot be interrupted once entered.</p>
 </dd>
   </dl>
 
@@ -856,6 +1734,10 @@ registration and connection calls are synchronous and cannot be interrupted once
 
 
 
+  <h4 class="section" id="CfSharp_CloudFileSystem_StartAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Startup recovers staged local observations before admitting remote changes or opening the feed.
+Recovered observations require local reconciliation.</p>
+</div>
 
   <h4 class="section">Exceptions</h4>
   <dl class="parameters">
@@ -870,6 +1752,10 @@ registration and connection calls are synchronous and cannot be interrupted once
 </dd>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></dt>
     <dd><p>Startup was canceled before completion.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+    <dd><p>The official SQLite provider cannot enforce the required state schema, or the store cannot
+safely clear a staged journal association.</p>
 </dd>
     <dt><a class="xref" href="CfSharp.CloudFilesException.html">CloudFilesException</a></dt>
     <dd><p>Windows rejects sync-root registration, lookup, or provider connection.</p>
