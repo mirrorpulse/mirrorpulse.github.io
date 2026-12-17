@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "CfSharp",
-  "sourceCommit": "a0aebdd3947552aba36d7b41578ecdd99e855ad9",
-  "generatedAtUtc": "2026-12-17T05:47:53.6413229Z",
+  "sourceCommit": "06dbe29fd04d2a342ccde73272e400e1c2f459ea",
+  "generatedAtUtc": "2026-12-17T06:53:22.4393031Z",
   "generator": {
     "name": "DocFX",
     "version": "2.81.0"
@@ -22,8 +22,8 @@
     },
     {
       "path": "index.json",
-      "bytes": 799249,
-      "sha256": "6EA8CB3A1F64A707BC8A3938A7C56E94028684E414133A264EEA7A0CFE8B7F27"
+      "bytes": 799548,
+      "sha256": "AE79A76CFA0884F447E2A309D5E86DB339EB330AE72E9B599F681868A51DEF1D"
     },
     {
       "path": "logo.svg",
@@ -1562,8 +1562,8 @@
     },
     {
       "path": "articles/local-change-feed.html",
-      "bytes": 34548,
-      "sha256": "2E2B4FA770DBAB80971E53E61EA0F40E57F3E5BA26DB18C9098542F7379CD3F9"
+      "bytes": 34873,
+      "sha256": "AFFAB5E5A594C917A389B90A6AFD57482ECF065E75D35470F12E74E86568966F"
     },
     {
       "path": "articles/metadata-echo-coordination.html",
