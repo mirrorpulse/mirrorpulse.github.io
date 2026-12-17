@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "CfSharp",
-  "sourceCommit": "2865e5023873a581f1002548ff52197a1ec1bd3f",
-  "generatedAtUtc": "2026-12-16T01:42:59.3305226Z",
+  "sourceCommit": "a0aebdd3947552aba36d7b41578ecdd99e855ad9",
+  "generatedAtUtc": "2026-12-17T05:47:53.6413229Z",
   "generator": {
     "name": "DocFX",
     "version": "2.81.0"
@@ -22,8 +22,8 @@
     },
     {
       "path": "index.json",
-      "bytes": 797567,
-      "sha256": "C9610ACEF264FA999DA3D971D20852E1EC52D06CF6E12D0ED74641EEF1E75BAC"
+      "bytes": 799249,
+      "sha256": "6EA8CB3A1F64A707BC8A3938A7C56E94028684E414133A264EEA7A0CFE8B7F27"
     },
     {
       "path": "logo.svg",
@@ -72,8 +72,8 @@
     },
     {
       "path": "api/CfSharp.CloudContentConfirmationOutcome.html",
-      "bytes": 7559,
-      "sha256": "6DE7378AC532BBAB98A144491AE798CA7E209B8AC2F07782EDCB5E445A65BEEF"
+      "bytes": 7722,
+      "sha256": "CDD45F7AEC0BD4F39116D7C684A8259033C31EA22726A2674469F7A3A792DF93"
     },
     {
       "path": "api/CfSharp.CloudContentConfirmationRequest.html",
@@ -1572,8 +1572,8 @@
     },
     {
       "path": "articles/placeholders.html",
-      "bytes": 41000,
-      "sha256": "7AAABF226E319C2D78A0C5C72656099EFBCCEFBE5BB4033640B3E2ED356FC783"
+      "bytes": 41730,
+      "sha256": "4C9A5ED801FA7BFD856087894BBE4EC08A216C58E77D46F6A158EBA8240EC7DC"
     },
     {
       "path": "articles/platform-support.html",
@@ -1587,8 +1587,8 @@
     },
     {
       "path": "articles/releasing.html",
-      "bytes": 8918,
-      "sha256": "BAAD6C158EFC5A25D35942B7797C4F9CCAB4A87D1F2310EBBA68FDB50F94B01E"
+      "bytes": 9886,
+      "sha256": "17194B6F21E070AB0EBAD3A5643D78FF0480351A0B81DB2444E09E72C7207623"
     },
     {
       "path": "articles/remote-change-application.html",
