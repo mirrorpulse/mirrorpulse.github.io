@@ -111,11 +111,13 @@ before calculating a version. Package projects keep <code>VersionPrefix</code> a
 invocation supplies an explicit version. This prevents a stale project-file version from becoming a
 published package version.</p>
 <h2 id="preview-releases">Preview releases</h2>
-<p>Run <strong>Preview release</strong> manually with <code>develop</code> selected and type <code>PUBLISH</code> in the confirmation
-field. The workflow increments the current NuGet preview counter, runs the Release/API/trim/AOT and
-test gates, prepares the three packages and symbols, publishes them through NuGet trusted publishing,
-and creates a prerelease tag and GitHub release. The first run starts at <code>0.1.0-preview.1</code> when no
-CfSharp package exists on NuGet.org.</p>
+<p>Run <strong>Preview release</strong> manually with <code>develop</code> selected. The default is a dry run. To publish,
+enable <code>publish</code> and type <code>PUBLISH</code> in the confirmation field. The workflow increments the current
+NuGet preview counter, runs the Release/API/trim/AOT and test gates, then freezes the three packages,
+symbols, and metadata in a candidate artifact. The publication job runs in the <code>preview</code> environment.
+It verifies the candidate and version, creates the immutable tag and a GitHub draft,
+publishes the packages through NuGet trusted publishing, and makes the verified prerelease public.
+The first run starts at <code>0.1.0-preview.1</code> when no CfSharp package exists on NuGet.org.</p>
 <p>Before the first run, configure the NuGet trusted-publishing policy with:</p>
 <ul>
 <li>Repository owner: <code>mirrorpulse</code>;</li>
@@ -133,24 +135,25 @@ release label. For the first stable release, use <code>breaking</code> after con
 has no stable version of any of the three packages.</li>
 <li>Wait for the x64, ARM64, native ABI, and branch-policy checks and the required pull request
 review. GitHub then permits the promotion to <code>main</code>.</li>
-<li>After the merge, determine the next stable version from NuGet. A maintainer creates the
-annotated <code>v&lt;version&gt;</code> tag at the release pull request's exact merge commit. Use that commit
-even if <code>main</code> has advanced. This lets GitHub Actions use the existing tag when GitHub
-restricts creating tags on historical commits with different workflow files.</li>
-<li>Open <strong>Stable release</strong>, select <code>main</code>, and supply the merged pull request number and expected
-stable package version. The workflow verifies the promoted commit's ancestry and tag, then
-displays the pull request, commit, and version before requesting approval.
-When the environment prevents self-review, the person dispatching the release must be
-different from the deployment reviewer.</li>
-<li>An eligible reviewer approves the <code>stable</code> deployment in GitHub Actions. The publish job
-checks out the verified merge commit, runs the release gates, and confirms that NuGet's
-calculated version matches the requested version before packaging. It uploads the packages,
-symbols, and metadata to a draft GitHub release before publishing to NuGet. After all three
+<li>The push to <code>main</code> automatically starts <strong>Stable release</strong>. It identifies the unique merged
+release pull request for the exact commit and calculates the next stable version from NuGet.
+It builds and verifies the candidate with read-only repository permissions, freezes its asset
+inventory, and waits for the complete x64 and ARM64 CI on the promoted commit.</li>
+<li>An eligible reviewer approves the <code>stable</code> deployment in GitHub Actions. When the environment
+prevents self-review, the person merging the pull request must differ from the deployment reviewer.</li>
+<li>The publication job downloads the exact verified candidate, rechecks its version and inventory,
+creates the immutable <code>v&lt;version&gt;</code> tag using the workflow's GitHub token, and stages the packages,
+symbols, and metadata in a draft GitHub release before publishing to NuGet. After all three
 NuGet pushes succeed, <code>publish-github-release</code> verifies the tag and the draft's asset digests,
-then makes the release public.</li>
+then makes the release public. Manually running <strong>Stable release</strong> from <code>main</code> prepares a dry-run
+candidate only. Rerun the original push workflow to recover a failed stable publication.</li>
 </ol>
-<p>If <code>publish-github-release</code> fails, rerun that job on the same workflow run. It uses the existing
-draft and the successful NuGet job's recorded digests. If preparation fails before any NuGet push,
+<p>Automatic tag creation requires the source commit to remain the tip of its release branch until
+the tag is created. GitHub can restrict tag creation on commits with changed workflow files.
+Once the tag exists, a retry can reuse it even if the branch advances, provided it resolves to the
+exact release commit and the NuGet version is still available. The workflow never moves an existing tag.</p>
+<p>For either channel, if <code>publish-github-release</code> fails, rerun that job on the same workflow run.
+It uses the existing draft and the candidate's recorded digests. If preparation fails before any NuGet push,
 inspect the failed attempt and remove any incomplete draft while keeping the matching tag before
 retrying. If a NuGet push fails, check which packages NuGet accepted and keep the original Actions
 artifact and draft for recovery.</p>
