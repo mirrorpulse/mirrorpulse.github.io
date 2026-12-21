@@ -6,6 +6,8 @@ const product = 'https://github.com/mirrorpulse/MirrorPulse'
 
 export default function App({ language }: { language: Language }) {
   const text = copy[language]
+  const helpLocale = language === 'en' ? 'en-US' : text.tag
+  const help = `${product}/blob/develop/docs/help/${helpLocale}.md`
 
   return (
     <main className="site-shell">
@@ -33,7 +35,7 @@ export default function App({ language }: { language: Language }) {
           <p className="hero-lede">{text.intro}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={product}>{text.project}</a>
-            <a className="button button-quiet" href={product + '/issues'}>{text.support}</a>
+            <a className="button button-quiet" href={help}>{text.support}</a>
           </div>
         </div>
         <div className="signal-card" aria-hidden="true">
