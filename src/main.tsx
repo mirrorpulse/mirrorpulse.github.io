@@ -1,10 +1,17 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { copy, languageFromPath } from './content.ts'
 
-createRoot(document.getElementById('root')!).render(
+const language = languageFromPath(location.pathname)
+document.documentElement.lang = copy[language].tag
+document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+const container = document.getElementById('root')!
+const page = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App language={language} />
+  </StrictMode>
 )
+if (container.firstElementChild) hydrateRoot(container, page)
+else createRoot(container).render(page)

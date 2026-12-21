@@ -344,3 +344,61 @@ h1 {
   .card-heading { flex-direction: column; }
   .footer-separator { display: none; }
 }
+
+.topbar {
+  gap: 18px 28px;
+  flex-wrap: wrap;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languages a {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.languages a[aria-current] {
+  border-color: var(--line);
+  background: rgb(132 245 211 / 10%);
+  color: var(--ink-strong);
+}
+
+.project-card {
+  border-radius: 26px;
+  backdrop-filter: blur(12px);
+}
+
+.project-card h2 {
+  margin-block: 0 14px;
+}
+
+[dir="rtl"] h1 {
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+[dir="rtl"] .eyebrow {
+  letter-spacing: normal;
+}
+
+@media (min-width: 1000px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .languages a[aria-current] { border-color: Highlight; }
+  .project-card { border-color: CanvasText; }
+}
