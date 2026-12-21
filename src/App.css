@@ -79,7 +79,7 @@
   padding: clamp(74px, 11vw, 142px) 0 118px;
 }
 
-.hero-copy { max-width: 700px; }
+.hero-copy { min-width: 0; max-width: 700px; }
 
 .eyebrow,
 .card-kicker {
@@ -93,15 +93,15 @@
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
   margin-bottom: 22px;
+  overflow-wrap: anywhere;
 }
 
 .status-dot {
+  display: inline-block;
   width: 7px;
   height: 7px;
+  margin-inline-end: 9px;
   border-radius: 50%;
   background: var(--mint);
   box-shadow: 0 0 0 5px rgba(132, 245, 211, 0.12);
@@ -119,6 +119,8 @@ h1 {
   font-weight: 650;
   letter-spacing: -0.075em;
   line-height: 0.98;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .hero-lede {
@@ -330,7 +332,7 @@ h1 {
 
 @media (max-width: 780px) {
   .site-shell { width: min(100% - 34px, 620px); }
-  .hero { grid-template-columns: 1fr; padding: 64px 0 76px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 64px 0 76px; }
   .signal-card { max-width: 390px; justify-self: start; }
   .project-grid { grid-template-columns: 1fr; padding-bottom: 64px; }
 }
