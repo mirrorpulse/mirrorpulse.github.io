@@ -1,90 +1,68 @@
 import './App.css'
+import { copy, languages } from './content.ts'
+import type { Language } from './content.ts'
 
-const githubUrl = 'https://github.com/MirrorPulse'
-const cfSharpUrl = 'https://github.com/MirrorPulse/CfSharp'
+const product = 'https://github.com/mirrorpulse/MirrorPulse'
 
-function App() {
+export default function App({ language }: { language: Language }) {
+  const text = copy[language]
+  const helpLocale = language === 'en' ? 'en-US' : text.tag
+  const help = `${product}/blob/develop/docs/help/${helpLocale}.md`
+
   return (
     <main className="site-shell">
-      <nav className="topbar" aria-label="Primary navigation">
-        <a className="brand" href="/" aria-label="MirrorPulse home">
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span>MirrorPulse</span>
+      <nav className="topbar" aria-label={text.navigation}>
+        <a className="brand" href={'/' + language + '/'}>
+          <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
+          MirrorPulse
         </a>
-        <a className="nav-link" href={githubUrl} target="_blank" rel="noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
+        <ul className="languages" aria-label={text.languages}>
+          {languages.map((choice) => (
+            <li key={choice}>
+              <a href={'/' + choice + '/'} lang={copy[choice].tag}
+                aria-current={choice === language ? 'page' : undefined}>
+                {copy[choice].language}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> Coming soon · building in public</p>
-          <h1 id="hero-title">Infrastructure that keeps your files in rhythm.</h1>
-          <p className="hero-lede">
-            MirrorPulse is shaping dependable, observable foundations for software that moves
-            data between the cloud and the devices people use every day.
-          </p>
+          <p className="eyebrow"><span aria-hidden="true" className="status-dot" />{text.status}</p>
+          <h1 id="hero-title">{text.title}</h1>
+          <p className="hero-lede">{text.intro}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/cfsharp/">
-              Explore CfSharp <span aria-hidden="true">→</span>
-            </a>
-            <a className="button button-quiet" href={cfSharpUrl} target="_blank" rel="noreferrer">
-              View the repository <span aria-hidden="true">↗</span>
-            </a>
+            <a className="button button-primary" href={product}>{text.project}</a>
+            <a className="button button-quiet" href={help}>{text.support}</a>
           </div>
         </div>
-        <div className="signal-card" aria-label="MirrorPulse signal visualization">
+        <div className="signal-card" aria-hidden="true">
           <div className="signal-orbit orbit-one" />
           <div className="signal-orbit orbit-two" />
-          <div className="signal-core">
-            <span className="core-pulse" />
-            <span className="core-label">M / P</span>
-          </div>
-          <div className="signal-label label-top">stable paths</div>
-          <div className="signal-label label-bottom">quiet complexity</div>
+          <div className="signal-core"><span className="core-pulse" /></div>
         </div>
       </section>
 
-      <section className="project-grid" aria-label="Featured project">
+      <section className="project-grid" aria-label={text.storage}>
         <article className="project-card project-card-featured">
-          <div className="card-heading">
-            <div>
-              <p className="card-kicker">Featured project</p>
-              <h2>CfSharp</h2>
-            </div>
-            <span className="card-badge">In development</span>
-          </div>
-          <p>
-            A safe, idiomatic .NET surface for the Windows Cloud Files API, with durable state,
-            explicit lifecycles, and complete native coverage.
-          </p>
-          <a className="card-link" href="/cfsharp/">
-            Read the documentation <span aria-hidden="true">→</span>
-          </a>
+          <h2>{text.storage}</h2>
+          <p>{text.storageDescription}</p>
         </article>
-        <article className="project-card project-card-muted">
-          <p className="card-kicker">Next on the horizon</p>
-          <h2>More signals soon</h2>
-          <p>
-            Small, focused tools for systems that should feel calm even when the network does not.
-          </p>
-          <a className="card-link" href={githubUrl} target="_blank" rel="noreferrer">
-            Follow along <span aria-hidden="true">↗</span>
-          </a>
+        <article className="project-card">
+          <h2>{text.adapter}</h2>
+          <p>{text.adapterDescription}</p>
+          <a className="card-link" href="/adapter/">{text.adapterLink}</a>
+        </article>
+        <article className="project-card">
+          <h2>{text.cfsharp}</h2>
+          <p>{text.cfsharpDescription}</p>
+          <a className="card-link" href="/cfsharp/">{text.cfsharpLink}</a>
         </article>
       </section>
 
-      <footer className="footer">
-        <span>© {new Date().getFullYear()} MirrorPulse Team</span>
-        <span className="footer-separator" aria-hidden="true">•</span>
-        <span>Thoughtful infrastructure, one pulse at a time.</span>
-      </footer>
+      <footer className="footer"><span>© MirrorPulse Team</span></footer>
     </main>
   )
 }
-
-export default App
