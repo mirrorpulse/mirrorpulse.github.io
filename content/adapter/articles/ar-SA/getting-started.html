@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar-SA">
+  <head>
+    <meta charset="utf-8">
+      <title>كيفية إنشاء مهايئ | MirrorPulse Adapter SDK documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="كيفية إنشاء مهايئ | MirrorPulse Adapter SDK documentation ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/adapter-sdk/blob/main/docs/ar-SA/getting-started.md#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="mp-home-link" href="https://mirrorpulse.github.io/" aria-label="Back to MirrorPulse home" title="Back to MirrorPulse home"><span aria-hidden="true">MirrorPulse</span></a>
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Adapter SDK">
+            Adapter SDK
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article dir="rtl" data-uid="">
+<h1 id="كيفية-إنشاء-مهايئ">كيفية إنشاء مهايئ</h1>
+
+<p>يربط المهايئ مصدر تخزين بتطبيق MirrorPulse. أنشئ حزمة المثال من القالب وتحقق منها، ثم استبدل التخزين في الذاكرة تدريجيًا. تعرّف كل حزمة جذرًا واحدًا ويمكن إنشاء عدة عمليات نشر مستقلة منها.</p>
+<h2 id="المتطلبات">المتطلبات</h2>
+<p>ثبّت PowerShell 7 وحزمة .NET SDK المحددة في ملف <code dir="ltr">global.json</code> الخاص بالقالب. استخدم Windows 11 على x64 أو ARM64 لتشغيل العامل المطابق. يمكن بناء حزم Windows من macOS أو Linux. جهّز بيئة MirrorPulse منفصلة للاختبار ومصدر تخزين تتحكم فيه.</p>
+<h2 id="بناء-حزمة-المثال">بناء حزمة المثال</h2>
+<p>أنشئ مستودعًا من <a href="https://github.com/mirrorpulse/adapter-template">قالب المهايئ</a> ثم استنسخه. شغّل <code dir="ltr">Build-Adapter.cmd</code> على Windows أو <code dir="ltr">./build-adapter.sh</code> على macOS أو Linux. يمكنك أيضًا تشغيل الأمر التالي من جذر المستودع.</p>
+<pre dir="ltr"><code dir="ltr" class="lang-powershell">pwsh ./Build-Adapter.ps1 -Version 1.0.0-preview.1
+</code></pre>
+<p>يضع البرنامج حزمة <code dir="ltr">.mpadapter</code> لكلتا المعماريتين x64 وARM64 في <code dir="ltr">artifacts/release</code> ويوقّعها بمفتاح تطوير مؤقت. احتفظ بالحزمة وملف التوقيع معًا، واستخدم بيئة اختبار مهيأة للوثوق بهذا الناشر التجريبي.</p>
+<h2 id="تحديد-هوية-الحزمة-وحقول-الاتصال">تحديد هوية الحزمة وحقول الاتصال</h2>
+<ul>
+<li><code dir="ltr">eng/release-manifest.json</code>. حدد معرّفًا فريدًا للمهايئ والناشر ومفتاح الجذر ونطاق البروتوكول. أبقِ معرّف المهايئ ومفتاح الجذر ثابتين بعد النشر.</li>
+<li><code dir="ltr">template/package/forms/config.xml</code>. صرّح بحقول الاتصال لكل نشر وحدد الحقول المطلوبة والاختيارية.</li>
+<li><code dir="ltr">template/package/locales/</code>. ترجم العنوان والوصف والحقول والخيارات والنص البديل للصور. استخدم المفاتيح نفسها في جميع ملفات اللغات.</li>
+<li><code dir="ltr">template/package/assets/logo.png</code>. أضف شعارًا محليًا وحدّث مساره في البيان إذا تغيّر.</li>
+<li><code dir="ltr">samples/MirrorPulse.Adapter.SampleWorker/</code>. استبدل تنفيذ التخزين في الذاكرة واحتفظ بإدارة العمليات والرسائل التي توفرها حزمة التطوير.</li>
+</ul>
+<p>راجع <a href="../package-configuration.html">إعداد الحزمة</a> للاطلاع على أمثلة النماذج واللغات والتفويض. يعرض مضيف MirrorPulse النموذج ويحفظ نتائج التفويض. يتلقى العامل الإعدادات اللازمة ومراجع بيانات الاعتماد غير الشفافة.</p>
+<h2 id="التحقق-من-القراءة-والكتابة-والاسترداد">التحقق من القراءة والكتابة والاسترداد</h2>
+<p>ابدأ بسرد ملفات المجلد وقراءة حالتها وقراءة نطاق محدود من محتواها. استخدم مفتاح الجذر المحدد في الطلب، واحصر مؤشرات السرد في مجلدها. أبلغ عن تعارض إذا لم يطابق الإصدار شرط الكتابة. عند دعم الكتابة، اختبر إعادة المحاولة وإعادة تشغيل العامل باستخدام معرّف العملية نفسه. راجع <a href="../implementing-a-worker.html">تنفيذ العامل</a>.</p>
+<h2 id="تثبيت-نشر-واحد-وتشغيله">تثبيت نشر واحد وتشغيله</h2>
+<ol>
+<li><p>أعد بناء الحزمة وثبّتها من إدارة المهايئات في MirrorPulse. يمكنك أيضًا استخدام أمر سطر الأوامر التالي في إصدار قياسي يثق بالناشر التجريبي.</p>
+<pre dir="ltr"><code dir="ltr" class="lang-powershell">mp adapter install --package 'C:\path\to\your-adapter.mpadapter'
+</code></pre>
+</li>
+<li><p>أنشئ نشرًا للحزمة واملأ الحقول المطلوبة واحفظها. إذا كان النشر معطّلًا، ففعّله.</p>
+</li>
+<li><p>تحقق من اتصال العامل وأن المجلد يعرض المصدر المحدد فقط. افتح ملفًا صغيرًا وقارن محتواه.</p>
+</li>
+<li><p>إذا كانت الكتابة مدعومة، عدّل ملف اختبار وتحقق من وصول التغيير إلى المصدر. أوقف المضيف وأعد فتحه وتحقق من الإعدادات ونطاق الجذر.</p>
+</li>
+</ol>
+<p>قبل النشر، اتبع <a href="../test-and-publish.html">اختبار المهايئ ونشره</a> للتحقق من الحزمة الموقّعة الفعلية ومعماريتي Windows. تبقى أسماء واجهة البرمجة والحقول الآلية بالإنجليزية.</p>
+<h2 id="التحقق-من-جلسة-العامل">التحقق من جلسة العامل</h2>
+<p>عند تشغيل العامل، اقرأ وسائط النشر بواسطة <code dir="ltr">AdapterWorkerProcessArguments</code>، واتصل عبر <code dir="ltr">AdapterNamedPipeClient</code>، واربط <code dir="ltr">AdapterControlChannel</code> بالمثيل والجلسة الحاليين. أرسل Hello واحتفظ بمعرّف الطلب. بعد استلام Ready المطابق، استدعِ <code dir="ltr">AdapterHandshake.ValidateReady</code> قبل اختيار البروتوكول. استخدم الإمكانات المتفق عليها فقط. اقرأ الجذر والإعدادات المصرح بها، ثم أرسل Connected بعد نجاح الاتصال. لا تتصل بالتخزين إذا كان الجذر معطّلًا.</p>
+<p>استخدم قارئ إطارات واحدًا وأرسل كل إطار كاملًا بالتتابع. واصل قبول طلب الإلغاء المطابق أثناء الرفع. أغلق التدفقات وحرّر موارد النقل المؤقتة عند الإنهاء. أبقِ بيانات الاعتماد وأخطاء الخادم الأصلية خارج الردود والسجلات العادية.</p>
+<h2 id="الاختبار-والنشر">الاختبار والنشر</h2>
+<p>شغّل أمر التحقق التالي من مستودع القالب. أنشئ نشرين باستخدام مصدر اختباري وتحقّق من استقلال الإعدادات والحالة. اختبر المجلدات متعددة الصفحات والقراءة بالنطاق، وتأكد من رفض المراجعة القديمة أو الجذر الخاطئ أو مؤشر المتابعة غير الصالح. عند دعم الكتابة، اختبر انقطاع الرفع وفقد الرد. تحقّق من بقاء معرّف العملية ومن تحرير موارد النقل عند الإلغاء. إذا تعذّر إثبات النتيجة، أبلغ عنها صراحةً بوصفها غير معروفة.</p>
+<pre dir="ltr"><code dir="ltr" class="lang-powershell">pwsh ./eng/verify.ps1
+</code></pre>
+<p>تعلن الحزمة جذرًا واحدًا وتحتوي على عاملي <code dir="ltr">win-x64</code> و<code dir="ltr">win-arm64</code> والأصول المحلية والإشعارات المطلوبة. اختبر الحزمة الموقّعة نفسها على المعماريتين تحت سياسة الثقة الخاصة بالإصدار. سجل التزام المصدر وبصمة SHA-256 للحزمة والنتائج الفعلية. ثبّت مفاتيح الجذر والحقول ومعرّفات الخيارات المنشورة. أي تغيير في الحزمة يحتاج إلى إصدار جديد.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/mirrorpulse/adapter-sdk/blob/main/docs/ar-SA/getting-started.md#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

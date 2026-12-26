@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "MirrorPulse Adapter SDK",
-  "sourceCommit": "9ebf512a225ab21fa0288d211d76a17a67eb7672",
-  "generatedAtUtc": "2026-11-24T13:02:50.5317583Z",
+  "sourceCommit": "7c6558b06b323ae96e71bd7cd3b24253cc850f64",
+  "generatedAtUtc": "2026-12-26T03:05:36.8078145Z",
   "generator": {
     "name": "DocFX",
     "version": "2.81.0"
@@ -18,13 +18,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 8535,
-      "sha256": "C3CFB0FA658DED0B1397D168E5B011AA0466AC4EACBEA9F437D5A5E6684150FD"
+      "bytes": 8866,
+      "sha256": "2EFD5CFAF228038F78CAB3D095B0E1CAEA12464F0ED773C425B175E9D62F2AEA"
     },
     {
       "path": "index.json",
-      "bytes": 238316,
-      "sha256": "980F514D9F1B298310BC372981C1A2A380745BC6D3A0FC3EFF16CBA3CD318A10"
+      "bytes": 271149,
+      "sha256": "7F02077B950A4D42782AD1D61D4EF8B7E6A2020A9E496F268D458EDA35CBE03C"
     },
     {
       "path": "logo.svg",
@@ -33,13 +33,13 @@
     },
     {
       "path": "toc.html",
-      "bytes": 24543,
-      "sha256": "2E960E788228F9271EF782BD5D4DC5E8165764E27B75B3F72F91F81C058D6127"
+      "bytes": 25478,
+      "sha256": "6873D825B0C71CAA6182EBC6846BF7985C2A9BDC0BF028F0C1FE418834FB08F4"
     },
     {
       "path": "toc.json",
-      "bytes": 22055,
-      "sha256": "EB609EFDF86B50729DF33786F8EEF723C39C26CDABA0C4B2B305B6E80FA13E2B"
+      "bytes": 22647,
+      "sha256": "FF6621227582325E45E9E244193C32F579F7664263F429190BBA253FEA447F79"
     },
     {
       "path": "xrefmap.yml",
@@ -468,8 +468,8 @@
     },
     {
       "path": "articles/getting-started.html",
-      "bytes": 9142,
-      "sha256": "66D307FF898F4C125220AAFC09E368E1E9FF3864EF6EBB28490C184E110A069B"
+      "bytes": 9500,
+      "sha256": "6153CB863FD697D7E96E0186A22307A5B3F38CB53F4D95D23C9102F9867A407C"
     },
     {
       "path": "articles/implementing-a-worker.html",
@@ -505,6 +505,31 @@
       "path": "articles/test-and-publish.html",
       "bytes": 8554,
       "sha256": "E09C3EF857D966DC5A236E8A0660C9C7409E085FEBE92B1CA26824F17B11D6AA"
+    },
+    {
+      "path": "articles/ar-SA/getting-started.html",
+      "bytes": 12576,
+      "sha256": "6E1CE57426161EA2C465EFB2BD7652650B1A6A0D175FDE0C6F182A2A0E7F3138"
+    },
+    {
+      "path": "articles/es-ES/getting-started.html",
+      "bytes": 10972,
+      "sha256": "E7CAA2745F01F175B4B6B3521DDADB267F46EBA869A7F6840D2C5C582C8B8C7B"
+    },
+    {
+      "path": "articles/fr-FR/getting-started.html",
+      "bytes": 11137,
+      "sha256": "69926DD56946743C3C80845EFC2C56110723F75C27953A9801268E57539A57A3"
+    },
+    {
+      "path": "articles/ru-RU/getting-started.html",
+      "bytes": 14415,
+      "sha256": "E31E46ACF032A2862248AC599F0DEE11125AFED1B99EEEAE4B5E08A61AE3AAC1"
+    },
+    {
+      "path": "articles/zh-CN/getting-started.html",
+      "bytes": 9510,
+      "sha256": "D534CB7CCC64E08B28852AA872C80E644C45B6BEDA159E2C84D83A2C7BD0B06F"
     },
     {
       "path": "public/abnfDiagram-N423BO3Z-UQKB622U.min.js",

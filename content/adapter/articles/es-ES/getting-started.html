@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8">
+      <title>C&#243;mo crear un adaptador | MirrorPulse Adapter SDK documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="C&#243;mo crear un adaptador | MirrorPulse Adapter SDK documentation ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/adapter-sdk/blob/main/docs/es-ES/getting-started.md#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="mp-home-link" href="https://mirrorpulse.github.io/" aria-label="Back to MirrorPulse home" title="Back to MirrorPulse home"><span aria-hidden="true">MirrorPulse</span></a>
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Adapter SDK">
+            Adapter SDK
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article dir="ltr" data-uid="">
+<h1 id="cómo-crear-un-adaptador">Cómo crear un adaptador</h1>
+
+<p>Un adaptador conecta un origen de almacenamiento con MirrorPulse. Compila y comprueba primero el paquete de ejemplo de la plantilla y sustituye después el almacenamiento en memoria paso a paso. Cada paquete declara una raíz y admite varias implementaciones independientes.</p>
+<h2 id="requisitos">Requisitos</h2>
+<p>Instala PowerShell 7 y el SDK de .NET indicado en <code>global.json</code> de la plantilla. Usa Windows 11 x64 o ARM64 para ejecutar el proceso de la arquitectura correspondiente. Puedes compilar los paquetes de Windows desde macOS o Linux. Prepara un entorno de prueba de MirrorPulse separado y un origen de almacenamiento que controles.</p>
+<h2 id="compilar-el-paquete-de-ejemplo">Compilar el paquete de ejemplo</h2>
+<p>Crea un repositorio a partir de la <a href="https://github.com/mirrorpulse/adapter-template">plantilla de adaptador</a> y clónalo. Ejecuta <code>Build-Adapter.cmd</code> en Windows o <code>./build-adapter.sh</code> en macOS o Linux. También puedes ejecutar este comando desde la raíz del repositorio.</p>
+<pre><code class="lang-powershell">pwsh ./Build-Adapter.ps1 -Version 1.0.0-preview.1
+</code></pre>
+<p>El script crea un paquete <code>.mpadapter</code> para x64 y ARM64 en <code>artifacts/release</code> y lo firma con una clave de desarrollo desechable. Conserva juntos el paquete y el archivo de firma. Usa un entorno de prueba configurado para confiar en ese publicador.</p>
+<h2 id="configurar-la-identidad-del-paquete-y-los-campos-de-conexión">Configurar la identidad del paquete y los campos de conexión</h2>
+<ul>
+<li><code>eng/release-manifest.json</code>. Define un identificador único del adaptador, el publicador, la clave de la raíz y el intervalo del protocolo. Tras publicar, conserva el identificador y la clave.</li>
+<li><code>template/package/forms/config.xml</code>. Declara los campos de conexión de cada implementación e indica cuáles son obligatorios.</li>
+<li><code>template/package/locales/</code>. Traduce el título, la descripción, los campos, las opciones y el texto alternativo de las imágenes. Mantén las mismas claves en todos los idiomas.</li>
+<li><code>template/package/assets/logo.png</code>. Añade un logotipo local. Si cambia de ubicación, actualiza la ruta en el manifiesto.</li>
+<li><code>samples/MirrorPulse.Adapter.SampleWorker/</code>. Sustituye el almacenamiento en memoria y conserva la gestión de procesos y mensajes que proporciona el SDK.</li>
+</ul>
+<p>Consulta <a href="../package-configuration.html">Configuración del paquete</a> para ver ejemplos de formularios, traducciones y autorización. El host de MirrorPulse muestra el formulario y guarda los resultados de la autorización. El proceso del adaptador recibe la configuración necesaria y referencias opacas a las credenciales.</p>
+<h2 id="probar-lectura-escritura-y-recuperación">Probar lectura, escritura y recuperación</h2>
+<p>Empieza por listar directorios, consultar metadatos y leer un intervalo limitado de un archivo. Usa la clave de raíz de la solicitud y limita cada cursor a su directorio. Informa de un conflicto si la versión no cumple la condición de escritura. Si se admite la escritura, prueba un reintento y un reinicio del proceso con el mismo identificador de operación. Consulta <a href="../implementing-a-worker.html">Implementar un Worker</a>.</p>
+<h2 id="instalar-y-ejecutar-una-implementación">Instalar y ejecutar una implementación</h2>
+<ol>
+<li><p>Vuelve a compilar el paquete e instálalo desde la gestión de adaptadores de MirrorPulse. En una edición estándar que confíe en el publicador de prueba también puedes ejecutar el siguiente comando.</p>
+<pre><code class="lang-powershell">mp adapter install --package 'C:\path\to\your-adapter.mpadapter'
+</code></pre>
+</li>
+<li><p>Crea una implementación de la versión instalada. Rellena los campos obligatorios, guárdalos y activa la implementación si es necesario.</p>
+</li>
+<li><p>Comprueba que el proceso se conecta y que la carpeta solo muestra el origen configurado. Abre un archivo pequeño y compara su contenido.</p>
+</li>
+<li><p>Si se admite la escritura, edita un archivo de prueba y comprueba el cambio en el origen. Detén y vuelve a abrir el host, y comprueba la configuración y el ámbito de la raíz.</p>
+</li>
+</ol>
+<p>Antes de publicar, sigue <a href="../test-and-publish.html">Probar y publicar un adaptador</a> para verificar el paquete firmado real en ambas arquitecturas de Windows. Los nombres de la API y los campos de máquina se mantienen en inglés.</p>
+<h2 id="comprueba-la-sesión-del-worker">Comprueba la sesión del Worker</h2>
+<p>Al arrancar, lee los argumentos con <code>AdapterWorkerProcessArguments</code>, conéctate mediante <code>AdapterNamedPipeClient</code> y limita <code>AdapterControlChannel</code> a la instancia y la sesión actuales. Envía Hello y conserva el identificador de la solicitud. Al recibir el Ready correspondiente, ejecuta <code>AdapterHandshake.ValidateReady</code> antes de seleccionar el protocolo. Usa solo las capacidades acordadas. Lee la raíz y la configuración autorizadas y envía Connected cuando la conexión esté lista. No conectes al almacenamiento si la raíz está desactivada.</p>
+<p>Usa un único lector de tramas y escribe las tramas completas en orden. Mientras se carga un archivo, sigue aceptando la orden de cancelación correspondiente. Al terminar, cierra los flujos y libera los recursos temporales. Evita incluir credenciales o errores originales del servidor en respuestas y registros habituales.</p>
+<h2 id="prueba-y-publicación">Prueba y publicación</h2>
+<p>Ejecuta la comprobación siguiente en el repositorio creado desde la plantilla. Crea dos despliegues con un origen de prueba y verifica el aislamiento de la configuración y del estado. Prueba la paginación y la lectura por rangos. El Worker debe rechazar revisiones antiguas, raíces incorrectas y cursores no válidos. Si admite escritura, prueba una carga interrumpida y una respuesta perdida. Comprueba el ID original y la liberación de recursos al cancelar. Indica de forma explícita si no puedes confirmar el resultado.</p>
+<pre><code class="lang-powershell">pwsh ./eng/verify.ps1
+</code></pre>
+<p>El paquete declara una raíz e incluye los Workers de <code>win-x64</code> y <code>win-arm64</code>, los recursos locales y los avisos obligatorios. Usa el firmante y la política de confianza previstos para verificar el mismo paquete firmado en ambas arquitecturas. Registra el commit de origen, el SHA-256 del paquete y el resultado observado. Mantén las claves de raíz y campos y los identificadores publicados. Si cambian los archivos del paquete, publica una versión nueva.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/mirrorpulse/adapter-sdk/blob/main/docs/es-ES/getting-started.md#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

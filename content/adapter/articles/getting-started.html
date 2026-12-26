@@ -75,6 +75,7 @@
         <article data-uid="">
 <h1 id="getting-started">Getting started</h1>
 
+<p><a href="zh-CN/getting-started.html">简体中文</a> · <a href="ar-SA/getting-started.html">العربية</a> · <a href="fr-FR/getting-started.html">Français</a> · <a href="ru-RU/getting-started.html">Русский</a> · <a href="es-ES/getting-started.html">Español</a></p>
 <p>Build the template first so you have a known working package. Then replace its
 in-memory backend one operation at a time and try the resulting Worker in
 MirrorPulse.</p>
@@ -144,8 +145,9 @@ happens after the connection or Worker stops. Follow
 <h2 id="4-try-a-signed-package-in-mirrorpulse">4. Try a signed package in MirrorPulse</h2>
 <ol>
 <li>Build the package again and install it using <strong>Adapter management</strong>, or run
-<code>MirrorPulse adapter install C:/path/to/your-adapter.mpadapter</code> from an edition
-that trusts your test signer.</li>
+<code>mp adapter install --package 'C:\path\to\your-adapter.mpadapter'</code> from a
+standard edition that trusts your test signer. Use your edition's CLI alias
+when building a custom edition.</li>
 <li>Create a deployment for the installed version. Enter the required form
 values, save them, then enable the deployment if it is disabled.</li>
 <li>Verify that the Host starts the Worker and the root shows only the

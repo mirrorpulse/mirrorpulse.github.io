@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+      <title>如何构建适配器 | MirrorPulse Adapter SDK documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="如何构建适配器 | MirrorPulse Adapter SDK documentation ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/adapter-sdk/blob/main/docs/zh-CN/getting-started.md#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+        <script type="module" src="../../public/main.js"></script>
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="mp-home-link" href="https://mirrorpulse.github.io/" aria-label="Back to MirrorPulse home" title="Back to MirrorPulse home"><span aria-hidden="true">MirrorPulse</span></a>
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Adapter SDK">
+            Adapter SDK
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article dir="ltr" data-uid="">
+<h1 id="如何构建适配器">如何构建适配器</h1>
+
+<p>适配器把存储来源接入 MirrorPulse。先从模板打包并验证示例，再逐步替换示例的内存存储。每个包声明一个根目录，可创建多个独立部署。</p>
+<h2 id="准备工作">准备工作</h2>
+<p>安装 PowerShell 7 和模板 <code>global.json</code> 指定的 .NET SDK。使用 Windows 11 x64 或 ARM64 运行相应的 Worker。macOS 和 Linux 可交叉构建 Windows 包。准备独立的 MirrorPulse 测试环境和你能控制的存储来源。</p>
+<h2 id="构建样例包">构建样例包</h2>
+<p>通过 <a href="https://github.com/mirrorpulse/adapter-template">Adapter 模板</a> 创建仓库，并克隆到本机。在 Windows 运行 <code>Build-Adapter.cmd</code>，在 macOS 或 Linux 运行 <code>./build-adapter.sh</code>。也可以在仓库根目录执行下列命令。</p>
+<pre><code class="lang-powershell">pwsh ./Build-Adapter.ps1 -Version 1.0.0-preview.1
+</code></pre>
+<p>脚本会把适用于 x64 和 ARM64 的 <code>.mpadapter</code> 输出到 <code>artifacts/release</code>，并使用一次性开发密钥签名。将包和伴随签名文件放在一起，使用已配置为信任该测试发布者的测试环境。</p>
+<h2 id="填写包身份与连接字段">填写包身份与连接字段</h2>
+<ul>
+<li><code>eng/release-manifest.json</code>. 设置全局唯一的适配器 ID、发布者、根目录键和协议范围。发布后保持适配器 ID 和根目录键稳定。</li>
+<li><code>template/package/forms/config.xml</code>. 声明每次部署所用的连接字段，标明必填和选填。</li>
+<li><code>template/package/locales/</code>. 翻译标题、说明、字段、选项和图片替代文本。不同语言文件应保留相同的键。</li>
+<li><code>template/package/assets/logo.png</code>. 添加本地标志。如果更改文件位置，同时更新清单。</li>
+<li><code>samples/MirrorPulse.Adapter.SampleWorker/</code>. 替换内存存储实现，保留 SDK 管理的进程和消息传输。</li>
+</ul>
+<p>表单、语言和授权示例见<a href="../package-configuration.html">包配置</a>。MirrorPulse Host 负责显示表单和保存授权结果。Worker 只接收运行所需的配置和不透明凭据引用。</p>
+<h2 id="验证读写及恢复">验证读写及恢复</h2>
+<p>先实现列目录、读取文件状态和有界范围读取。始终使用请求指定的根目录键，将游标限定于原目录，并确保条件写遇到版本不匹配时返回冲突。支持写入后，用相同操作 ID 验证重试和 Worker 重启。参阅<a href="../implementing-a-worker.html">实现 Worker</a>。</p>
+<h2 id="安装并运行一个部署">安装并运行一个部署</h2>
+<ol>
+<li><p>构建新包，在 MirrorPulse 的适配器管理中安装。使用已信任测试发布者的普通版也可执行下面的 CLI 命令。</p>
+<pre><code class="lang-powershell">mp adapter install --package 'C:\path\to\your-adapter.mpadapter'
+</code></pre>
+</li>
+<li><p>为该包创建部署，填写必填字段并保存。若部署已禁用，先启用。</p>
+</li>
+<li><p>确认 Worker 已连接且文件夹只显示你配置的来源。打开一个小文件，比对内容。</p>
+</li>
+<li><p>如果支持写入，用测试文件进行一次编辑，并确认原来源中收到修改。停止并重新打开 Host，核对部署配置及根目录范围。</p>
+</li>
+</ol>
+<p>发布前，按<a href="../test-and-publish.html">测试与发布适配器</a>中的步骤验证实际发布的签名包和两种 Windows 架构。API 和机器字段使用英文。</p>
+<h2 id="检查-worker-会话">检查 Worker 会话</h2>
+<p>Worker 启动后，用 <code>AdapterWorkerProcessArguments</code> 读取本次部署参数，通过 <code>AdapterNamedPipeClient</code> 建立连接，并让 <code>AdapterControlChannel</code> 限定在本次实例和会话。发送 Hello 并保存请求 ID。收到对应的 Ready 后，先调用 <code>AdapterHandshake.ValidateReady</code>，再选择协议。仅使用双方确认的能力。读取授权的根目录及字段，连接成功后发送 Connected。禁用的根目录不要连接存储。</p>
+<p>保持一个帧读取器，并串行写入完整帧。上传期间仍须处理对应的取消请求。退出时关闭流并释放临时传输资源。避免在响应和日志中带入凭据或原始后端错误。</p>
+<h2 id="验证并发布">验证并发布</h2>
+<p>在模板仓库运行下面的验证命令。用临时来源创建两个部署，确认配置和状态相互独立。验证多页目录和字节范围，确认过期版本、错误根目录和无效游标都被拒绝。支持写入时，在上传中断和响应丢失后分别检查原操作 ID、取消清理和已确认的结果。无法证明结果时，保留明确的未知状态。</p>
+<pre><code class="lang-powershell">pwsh ./eng/verify.ps1
+</code></pre>
+<p>正式包声明一个根目录，同时包含 <code>win-x64</code> 和 <code>win-arm64</code> Worker、本地素材和必要声明。使用预定的正式发布者及信任策略，对同一份签名包逐一验证两种架构。记录源码提交、包的 SHA-256 和实测结果。发布后保持根目录键、字段键、已发布的选项 ID 和旧包字节稳定。有变化时发布新版本。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/mirrorpulse/adapter-sdk/blob/main/docs/zh-CN/getting-started.md#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
