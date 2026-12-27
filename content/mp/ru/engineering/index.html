@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru-RU" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разработка · MirrorPulse</title><link rel="canonical" href="https://mirrorpulse.github.io/mp/ru/engineering/"><style>html{color-scheme:light dark;background:light-dark(#f6f8ff,#0b1020);color:light-dark(#101525,#f4f7ff)}
+body{max-width:48rem;margin:auto;padding:24px;font:1.08rem/1.7 system-ui;overflow-wrap:anywhere}
+header,nav{padding-block:12px;border-bottom:1px solid #8888}
+a{color:light-dark(#313ebb,#a6cfff);text-underline-offset:4px}
+header a,nav a{display:inline-block;margin-inline-end:12px;padding-block:6px}
+code,pre{direction:ltr;unicode-bidi:isolate;background:#8882;border-radius:6px;padding:2px}
+pre{padding:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none}
+img{max-width:100%;border-radius:16px}
+h1,h2{line-height:1.24;margin-top:1.6em}
+</style><header><a href="/ru/">MirrorPulse</a> · Следующая пробная версия <bdi>3418364a</bdi><div><a href="/mp/ru/engineering/">Следующая пробная версия</a></div><div><a href="/mp/en/engineering/">English</a> <a href="/mp/zh/engineering/">中文</a> <a href="/mp/ar/engineering/">العربية</a> <a href="/mp/es/engineering/">Español</a> <a href="/mp/fr/engineering/">Français</a> <a href="/mp/ru/engineering/">Русский</a></div></header><nav><a href="/mp/ru/">Начало работы</a> <a href="/mp/ru/editions/">Собственная сборка</a> <a href="/mp/ru/engineering/">Разработка</a></nav><main><h1>Руководство по сборке · MirrorPulse</h1>
+<p><a href="/mp/ru/editions/">Первая сборка собственной редакции</a> · <a href="/mp/Sample.props">Sample.props</a></p>
+<p>Профиль содержит инструкции сборки. Проверьте их перед импортом. Сохраняйте идентификатор, GUID, издателя и псевдоним. Для обновления увеличьте версию из четырёх компонентов. Разделяйте выходные папки по редакции и архитектуре. Для сборки обеих целей меняйте среду выполнения в исходных командах. Проверьте каждый подписанный пакет на соответствующей архитектуре.</p>
+<p><code>Directory.Build.props</code> → <code>src/MirrorPulse.App/MirrorPulse.EditionPackaging.targets</code> · <code>win-x64</code> / <code>win-arm64</code></p>
+<h2>MirrorPulseEditionDirectAdapter</h2>
+<p>Для прямой навигации установите true и вставьте эту группу перед закрывающим тегом Project. Укажите абсолютный путь к проверенному пакету, оставьте подпись рядом. Перед добавлением второго адаптера верните false. Один пакет объявляет один корень и допускает несколько независимых подключений.</p>
+<pre><code class="language-xml">&lt;ItemGroup&gt;
+  &lt;MirrorPulseEditionDefaultAdapter Include=&quot;C:\MP\artifacts\brand\local.mpadapter&quot;
+                                    AdapterId=&quot;com.mirrorpulse.adapter.local&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<h2>ARM64 · MSIX</h2>
+<p>Для локальной проверки откройте PowerShell 7 от имени администратора в корне репозитория на временной машине ARM64. Установите GitHub CLI и войдите для загрузки публичных выпусков. Изучите сценарии перед добавлением сертификата в доверенные. Используйте чистую копию без личных данных. Проверка использует профиль репозитория. Для своей марки используйте собственную подпись, хранилище сертификатов и проверенный профиль.</p>
+<pre><code class="language-powershell">Set-Location C:\MP
+$ErrorActionPreference = &#39;Stop&#39;
+gh auth status
+if ($LASTEXITCODE) { throw &#39;GitHub CLI&#39; }
+./eng/restore-adapter-sdk.ps1
+./eng/resolve-official-adapter-releases.ps1
+$id = &#39;com.mirrorpulse.adapter.local&#39;
+$dir = &#39;artifacts/edition-local&#39;
+./eng/aggregate-official-adapters.ps1 -ReleaseLockPath artifacts/official-adapter-releases.json -OutputDirectory $dir -AdapterIds $id
+$entries = @(Get-Content &quot;$dir/official-adapters.manifest.json&quot; -Raw | ConvertFrom-Json | Where-Object adapterId -CEQ $id)
+if ($entries.Count -ne 1) { throw &#39;Local&#39; }
+$package = Join-Path &quot;$dir/$id&quot; $entries[0].package
+./eng/verify-edition-coexistence.ps1 -ExpectedArchitecture Arm64 -EvidencePath artifacts/edition-coexistence.json -DirectLocalPackagePath $package -DirectLocalPackageSha256 $entries[0].packageSha256
+$result = Get-Content artifacts/edition-coexistence.json -Raw | ConvertFrom-Json
+if (!$result.verified -or !$result.cleanedUp -or !$result.standardStillRunningAfterCustomUninstall) { throw &#39;Lifecycle&#39; }
+$result.directLocal.upgrade
+$result.standardUpgrade
+</code></pre>
+<p>Проверьте манифест, псевдоним, изображения и хеш пакета. Проверьте запуск, сохранение настроек и изоляцию учётных данных. Не переносите каталог между редакциями. Если обновление не удалось, сохраните данные и идентификаторы и выпустите исправление с большей версией. Для отмены эксперимента восстановите снимок.</p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">CLI</a> · <a href="/ru/download/">Windows</a></p>
+</main></html>

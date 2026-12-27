@@ -1,0 +1,125 @@
+<!doctype html><html lang="es-ES" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edición personalizada · MirrorPulse</title><link rel="canonical" href="https://mirrorpulse.github.io/mp/es/editions/"><style>html{color-scheme:light dark;background:light-dark(#f6f8ff,#0b1020);color:light-dark(#101525,#f4f7ff)}
+body{max-width:48rem;margin:auto;padding:24px;font:1.08rem/1.7 system-ui;overflow-wrap:anywhere}
+header,nav{padding-block:12px;border-bottom:1px solid #8888}
+a{color:light-dark(#313ebb,#a6cfff);text-underline-offset:4px}
+header a,nav a{display:inline-block;margin-inline-end:12px;padding-block:6px}
+code,pre{direction:ltr;unicode-bidi:isolate;background:#8882;border-radius:6px;padding:2px}
+pre{padding:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none}
+img{max-width:100%;border-radius:16px}
+h1,h2{line-height:1.24;margin-top:1.6em}
+</style><header><a href="/es/">MirrorPulse</a> · Próxima vista previa <bdi>3418364a</bdi><div><a href="/mp/es/editions/">Próxima vista previa</a></div><div><a href="/mp/en/editions/">English</a> <a href="/mp/zh/editions/">中文</a> <a href="/mp/ar/editions/">العربية</a> <a href="/mp/es/editions/">Español</a> <a href="/mp/fr/editions/">Français</a> <a href="/mp/ru/editions/">Русский</a></div></header><nav><a href="/mp/es/">Inicio rápido</a> <a href="/mp/es/editions/">Edición personalizada</a> <a href="/mp/es/engineering/">Ingeniería</a></nav><main><h1>Crear tu primera edición personalizada</h1>
+<p>Usa una máquina ARM64 desechable con Windows 11 24H2 o posterior y una cuenta limpia. Crea una instantánea de la máquina virtual. Evita equipos con carpetas personales sincronizadas. La identidad de ejemplo es solo para pruebas. No la distribuyas.</p>
+<h2>1 · Git + PowerShell 7</h2>
+<p>Instala Git for Windows y PowerShell 7. Abre PowerShell 7 desde Inicio. Ejecuta los bloques en orden y detente ante el primer error. Si la carpeta existe, elige otra ruta corta y vacía. La última línea indica la versión exacta del SDK de .NET.</p>
+<pre><code class="language-powershell">git --version
+git clone --branch develop https://github.com/mirrorpulse/MirrorPulse.git C:\MP
+if ($LASTEXITCODE) { throw &#39;git clone&#39; }
+Set-Location C:\MP
+(Get-Content global.json -Raw | ConvertFrom-Json).sdk.version
+</code></pre>
+<h2>2 · .NET SDK + MSIX</h2>
+<p>Instala esa versión para Windows ARM64, el SDK de Windows con las herramientas MSIX y la carga de trabajo de desarrollo de aplicaciones de Windows en Visual Studio Installer. Vuelve a abrir PowerShell 7 y comprueba que coincidan las versiones. Los comandos crean tu copia de trabajo y duplican todas las imágenes.</p>
+<pre><code class="language-powershell">Set-Location C:\MP
+$ErrorActionPreference = &#39;Stop&#39;
+if ((dotnet --version) -ne (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version) { throw &#39;SDK&#39; }
+New-Item -ItemType Directory -Path artifacts\brand
+Copy-Item docs\editions\Sample.props artifacts\brand\Sample.props
+Copy-Item src\MirrorPulse.App\Assets artifacts\brand\EditionAssets -Recurse
+notepad.exe artifacts\brand\Sample.props
+</code></pre>
+<h2>3 · <a href="/mp/Sample.props">Sample.props</a></h2>
+<p>En el Explorador elige Ver → Mostrar → Extensiones de nombre de archivo. Abre el archivo indicado en el Bloc de notas. Conserva la extensión .props. Cada fila identifica un elemento XML. Cambia solo el texto entre etiquetas. La primera vez conserva el ejemplo intacto. Compara los valores estándar con los del ejemplo.</p>
+<p><code>C:\MP\artifacts\brand\Sample.props</code></p>
+<table>
+<thead>
+<tr>
+<th>XML</th>
+<th>MirrorPulse</th>
+<th>Sample Drive</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Identificador interno · <code>MirrorPulseEditionId</code></td>
+<td><code>standard</code></td>
+<td><code>sample-drive</code></td>
+</tr>
+<tr>
+<td>Nombre de ventana · <code>MirrorPulseEditionName</code></td>
+<td><code>MirrorPulse</code></td>
+<td><code>Sample Drive</code></td>
+</tr>
+<tr>
+<td>Comando sin .exe · <code>MirrorPulseEditionCommand</code></td>
+<td><code>mp</code></td>
+<td><code>sample-drive</code></td>
+</tr>
+<tr>
+<td>Proveedor del Explorador · <code>MirrorPulseEditionProviderId</code></td>
+<td><code>d194eacd-c38c-49df-a238-49871f9c8d1b</code></td>
+<td><code>7e2494ee-f27a-44cd-a564-15dc2eee476e</code></td>
+</tr>
+<tr>
+<td>Identidad MSIX · <code>MirrorPulseEditionPackageName</code></td>
+<td><code>0B72358D-6DC9-479D-8C28-F0232B42A0B3</code></td>
+<td><code>MirrorPulse.SampleDrive</code></td>
+</tr>
+<tr>
+<td>Sujeto del certificado · <code>MirrorPulseEditionPublisher</code></td>
+<td><code>CN=AppPublisher</code></td>
+<td><code>CN=AppPublisher</code></td>
+</tr>
+<tr>
+<td>Nombre del editor · <code>MirrorPulseEditionPublisherName</code></td>
+<td><code>AppPublisher</code></td>
+<td><code>MirrorPulse Team</code></td>
+</tr>
+<tr>
+<td>Carpeta de imágenes · <code>MirrorPulseEditionAssetsDirectory</code></td>
+<td><code>src/MirrorPulse.App/Assets</code></td>
+<td><code>EditionAssets</code></td>
+</tr>
+<tr>
+<td>Navegación directa · <code>MirrorPulseEditionDirectAdapter</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Versión del paquete · <code>MirrorPulseEditionPackageVersion</code></td>
+<td><code>1.0.0.0</code></td>
+<td><code>1.0.0.0 → 1.0.1.0</code></td>
+</tr>
+<tr>
+<td>Adapter incluido · <code>MirrorPulseEditionDefaultAdapter</code></td>
+<td><code>Local + WebDAV + SMB</code></td>
+<td><code>0 → Local</code></td>
+</tr>
+</tbody></table>
+<p>Para tu marca elige identificadores, comando y editor propios. Genera una vez el identificador del proveedor con <code>[guid]::NewGuid()</code> y consérvalo al actualizar. El ejemplo usa un editor de prueba. Sustituye las nueve imágenes respetando nombres, formatos y tamaños. Guarda una copia del perfil original.  Inicia el ID con una minúscula. Usa minúsculas y dígitos agrupados con guiones simples, hasta 48 caracteres. Reserva <code>standard</code> y <code>mp</code>. El nombre de paquete admite entre 3 y 50 letras ASCII, dígitos, puntos o guiones. Publisher debe coincidir con el sujeto del certificado. Las dos últimas filas son opcionales. Escribe la versión en PropertyGroup y el Adapter en ItemGroup según la guía técnica. Un segundo paquete requiere navegación normal. Desplázate hacia abajo para guardar.</p>
+<h2>4 · Compilar sin instalar</h2>
+<pre><code class="language-powershell">$profilePath = (Resolve-Path .\artifacts\brand\Sample.props).Path
+$rid = &#39;win-arm64&#39;
+$output = Join-Path $PWD &quot;artifacts\brand\$rid&quot;
+$brand = @(&quot;-p:MirrorPulseEditionProfile=$profilePath&quot;, &quot;-p:ArtifactsPath=$output&quot;)
+pwsh ./eng/restore-adapter-sdk.ps1
+if ($LASTEXITCODE) { throw &#39;SDK restore&#39; }
+dotnet restore MirrorPulse.sln --locked-mode @brand
+if ($LASTEXITCODE) { throw &#39;restore&#39; }
+dotnet build src/MirrorPulse.App/MirrorPulse.App.csproj -c Release -r $rid --no-restore @brand
+if ($LASTEXITCODE) { throw &#39;build&#39; }
+&quot;OK $output&quot;
+</code></pre>
+<p>Comprueba el éxito en la última línea. Los resultados quedan en la carpeta de la marca. Si falla la restauración, comprueba la red y el SDK. Si falta un icono, restaura todas las imágenes. Ante un error de identidad, recupera el perfil y cambia un campo cada vez. Mantén activas las verificaciones de firmas y dependencias bloqueadas.</p>
+<h2>5 · Probar ambas ediciones</h2>
+<p>Usa un ejecutor hospedado y limpio de Windows ARM64 en un repositorio de confianza con Actions activo. Abre Actions → Installed edition coexistence → Run workflow y selecciona la rama revisada. Ejecuta primero solo signed direct Local y después solo standard first use. Desactiva las demás opciones. Cada ejecución compila el ejemplo del repositorio sin cambios locales. La primera añade un paquete Local firmado y activa la navegación directa.</p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/actions/workflows/edition-coexistence.yml">Installed edition coexistence</a> · <code>verify_signed_direct_local</code> / <code>verify_standard_first_use</code></p>
+<p>El ejecutor crea un certificado temporal de firma para CN=AppPublisher, confía en él en la máquina de prueba, compila e instala ambos MSIX y comprueba alias, iconos y raíces independientes. La primera prueba actualiza las ediciones, quita y reinstala la estándar y comprueba la implementación personalizada. Al terminar elimina los paquetes y el certificado. Descarga el artefacto indicado, comprueba que ambos indicadores sean true y compara las versiones. Si falla, consulta phase y repite en una máquina limpia tras corregirlo.</p>
+<p><code>edition-coexistence-arm64/edition-coexistence.json</code> · <code>verified</code> · <code>cleanedUp</code> · <code>directLocal.upgrade</code> · <code>standardUpgrade</code></p>
+<h2>6 · MirrorPulse + Sample Drive</h2>
+<p>En Inicio rápido selecciona Local y una carpeta desechable fuera de ambas raíces. Guarda una etiqueta exclusiva y abre la carpeta en el Explorador. Incluso en modo directo se conserva la subcarpeta con esa etiqueta. Termina de sincronizar, prepara la desinstalación en Configuración y comprueba los archivos locales. Quita solo la edición elegida en Configuración de Windows → Aplicaciones → Aplicaciones instaladas. Comprueba el otro alias y su archivo. Restaura la instantánea si falla la limpieza.</p>
+<p><img loading="lazy" src="/mp/images/standard-welcome.png" alt="MirrorPulse"></p>
+<p><img loading="lazy" src="/mp/images/standard-configuration.png" alt="MirrorPulse"></p>
+<p><img loading="lazy" src="/mp/images/custom-welcome.png" alt="Sample Drive"></p>
+<p><img loading="lazy" src="/mp/images/custom-configuration.png" alt="Sample Drive"></p>
+<p><a href="/mp/es/engineering/">Guía técnica</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">CLI</a></p>
+</main></html>

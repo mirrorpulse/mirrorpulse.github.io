@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "project": "MirrorPulse",
+  "sourceRepository": "mirrorpulse/MirrorPulse",
+  "sourceCommit": "3418364a0bfaa3af9c3457cf48ff149c9c992f7e",
+  "version": "next",
+  "releases": [],
+  "languages": [
+    "en",
+    "zh",
+    "ar",
+    "es",
+    "fr",
+    "ru"
+  ],
+  "contentRoot": "mp",
+  "files": [
+    {
+      "path": "en/index.html",
+      "bytes": 6761,
+      "sha256": "ac9f8cdb63f4f6047b28bf27a4e8e0dac5a0094e35a6ad5c504cfb9b4f9dba22"
+    },
+    {
+      "path": "index.html",
+      "bytes": 6761,
+      "sha256": "ac9f8cdb63f4f6047b28bf27a4e8e0dac5a0094e35a6ad5c504cfb9b4f9dba22"
+    },
+    {
+      "path": "en/editions/index.html",
+      "bytes": 9761,
+      "sha256": "ef8101f42fc828e3fb10ea614a96bedea5940e18946a092d1afa54fe7da72d8b"
+    },
+    {
+      "path": "en/engineering/index.html",
+      "bytes": 5033,
+      "sha256": "2d6c55cadcd6a0a5f2e4206b09aeed570fce83e2737c43f1e5d39e0ce2a0f95e"
+    },
+    {
+      "path": "zh/index.html",
+      "bytes": 6248,
+      "sha256": "47488ad08be8ae6e910f435895b676895bc65bdc91667216c97fb5a4f3e4dcc8"
+    },
+    {
+      "path": "zh/editions/index.html",
+      "bytes": 9406,
+      "sha256": "f4a82eba4ab70ebacbe75b1949c5a41fa73344751dae39c61da4da886d08f5cb"
+    },
+    {
+      "path": "zh/engineering/index.html",
+      "bytes": 4736,
+      "sha256": "58e06582f85cb707921ad18f8f57602744765180979f82d1714a6531d99d900d"
+    },
+    {
+      "path": "ar/index.html",
+      "bytes": 9040,
+      "sha256": "e7553a58ce6698154dc941a54039a7f8594b9a9587d135249108548b28cf67e2"
+    },
+    {
+      "path": "ar/editions/index.html",
+      "bytes": 11289,
+      "sha256": "06c6dba0d43e193571ec2634b699316565e690962c7b9b29683d60d702bbb51d"
+    },
+    {
+      "path": "ar/engineering/index.html",
+      "bytes": 5528,
+      "sha256": "8b99553b3a324339d8ae30545358fb75cfd181479494c5cd3266f6a349bc1e07"
+    },
+    {
+      "path": "es/index.html",
+      "bytes": 7352,
+      "sha256": "193093bbe380ab5abc978341863c0be66494d73f6232af601b772fb53bf8eb61"
+    },
+    {
+      "path": "es/editions/index.html",
+      "bytes": 9990,
+      "sha256": "62368198a0ae863db1d833cece9f45a2c8bba4adb6f3d3753a505ef66a57521c"
+    },
+    {
+      "path": "es/engineering/index.html",
+      "bytes": 5048,
+      "sha256": "8708d88035d70c08d52222ee374606764f7261d862c7d3ba0467194d15b5dc62"
+    },
+    {
+      "path": "fr/index.html",
+      "bytes": 7619,
+      "sha256": "e1a191bb210dfd9fa48d483c973ca55b07e42807c5458ed3e78647e4efc3cc08"
+    },
+    {
+      "path": "fr/editions/index.html",
+      "bytes": 10255,
+      "sha256": "0e3ef7e489c6ff5e0da3113de5656f4a643d7cfee62763af732af23e396ff206"
+    },
+    {
+      "path": "fr/engineering/index.html",
+      "bytes": 5119,
+      "sha256": "05069092b49bc6a1f030344a25a0050ce9a07a88331a3efc0a4a8a6718ec752b"
+    },
+    {
+      "path": "ru/index.html",
+      "bytes": 10609,
+      "sha256": "2515abf0fe9ef9b0979c7d3c42583d3c82c5ba5ba7e4b3e1320510db8262e311"
+    },
+    {
+      "path": "ru/editions/index.html",
+      "bytes": 12999,
+      "sha256": "0fee3dddd001b53399aadeb7ddd71b8bc1a22d8e809b7e6cf24bc9b7db7f0894"
+    },
+    {
+      "path": "ru/engineering/index.html",
+      "bytes": 6265,
+      "sha256": "60c791ce156739672fd67c3e0b94203af695d71c1c1e0ef653670858e8f9c00a"
+    },
+    {
+      "path": "images/standard-configuration.png",
+      "bytes": 34062,
+      "sha256": "2695cfc436ea3e6318963a0a92df5c3446c5aa023f336544079a36f768899ee6"
+    },
+    {
+      "path": "images/standard-welcome.png",
+      "bytes": 32940,
+      "sha256": "792e522f0f861199353fa3ba63479ce15b7e4a3867eecc5ef374666a9951125f"
+    },
+    {
+      "path": "images/custom-configuration.png",
+      "bytes": 22071,
+      "sha256": "e1bd3a259d95a0d14c0d12c85f1f6e204b6a13402de4f1aebaf9cbb56b29e86f"
+    },
+    {
+      "path": "images/custom-welcome.png",
+      "bytes": 25106,
+      "sha256": "13235f10437c056bd9770246eb95ecef690c1521d86dd9c1b3787466b9486c58"
+    },
+    {
+      "path": "Sample.props",
+      "bytes": 784,
+      "sha256": "06442b0df3b32d8d3c30470408e71ec09f79fcc496a788a4190c152d86f0c2ec"
+    }
+  ]
+}

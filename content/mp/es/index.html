@@ -1,0 +1,65 @@
+<!doctype html><html lang="es-ES" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inicio rápido · MirrorPulse</title><link rel="canonical" href="https://mirrorpulse.github.io/mp/es/"><style>html{color-scheme:light dark;background:light-dark(#f6f8ff,#0b1020);color:light-dark(#101525,#f4f7ff)}
+body{max-width:48rem;margin:auto;padding:24px;font:1.08rem/1.7 system-ui;overflow-wrap:anywhere}
+header,nav{padding-block:12px;border-bottom:1px solid #8888}
+a{color:light-dark(#313ebb,#a6cfff);text-underline-offset:4px}
+header a,nav a{display:inline-block;margin-inline-end:12px;padding-block:6px}
+code,pre{direction:ltr;unicode-bidi:isolate;background:#8882;border-radius:6px;padding:2px}
+pre{padding:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none}
+img{max-width:100%;border-radius:16px}
+h1,h2{line-height:1.24;margin-top:1.6em}
+</style><header><a href="/es/">MirrorPulse</a> · Próxima vista previa <bdi>3418364a</bdi><div><a href="/mp/es/">Próxima vista previa</a></div><div><a href="/mp/en/">English</a> <a href="/mp/zh/">中文</a> <a href="/mp/ar/">العربية</a> <a href="/mp/es/">Español</a> <a href="/mp/fr/">Français</a> <a href="/mp/ru/">Русский</a></div></header><nav><a href="/mp/es/">Inicio rápido</a> <a href="/mp/es/editions/">Edición personalizada</a> <a href="/mp/es/engineering/">Ingeniería</a></nav><main><h1>Primeros pasos con MirrorPulse</h1>
+<p>Instala la edición adecuada para tu PC con Windows 11 y ábrela desde Inicio.
+Consulta las <a href="/es/download/">versiones y arquitecturas de Windows admitidas</a>.</p>
+<ol>
+<li>Abre el inicio rápido y comprueba dónde aparecerán los archivos en el
+Explorador de archivos. Si omites la configuración, puedes retomarla desde
+los ajustes.</li>
+<li>Para la primera prueba sin conexión, elige el adaptador de carpetas locales.
+Usa una carpeta de prueba fuera de la carpeta de sincronización de MirrorPulse.
+Escribe el nombre que se mostrará en el Explorador, revisa la configuración
+y guárdala. Para WebDAV o SMB, usa los datos del servidor y las credenciales
+de tu proveedor de almacenamiento.</li>
+<li>Espera al primer análisis. Cuando puedas abrir la carpeta en el Explorador,
+entra en la conexión y lee un archivo de prueba. Guarda un cambio pequeño y
+compruébalo en la carpeta de origen. Si la conexión requiere atención,
+abre su configuración desde Inicio o desde la página de adaptadores.</li>
+</ol>
+<p>Pulsa el icono de MirrorPulse en el área de notificación para volver a abrir la
+ventana. La sincronización sigue activa al cerrarla. Para detener esta edición,
+elige salir y detener la sincronización en los ajustes. Puedes elegir si la
+aplicación se inicia al entrar en Windows.</p>
+<p>Consulta los archivos afectados y las opciones disponibles en el centro de
+conflictos. Compara las versiones local y remota antes de decidir. Antes de
+desconectar una carpeta de sincronización, usa la vista previa de eliminación
+de marcadores en los ajustes. Conserva los cambios pendientes y revisa la
+vista previa antes de confirmar.</p>
+<p>Selecciona el idioma de la interfaz en los ajustes y vuelve a abrir la
+aplicación. En PowerShell, prueba <code>mp --language es-ES --help</code> o <code>mp status</code>.
+La <a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">referencia de la línea de comandos</a> incluye la sintaxis y la recuperación.</p>
+<h2>Instalar un adaptador firmado</h2>
+<p>En <strong>Configuración → Instalar adaptador</strong>, selecciona el paquete. Se rechazan los paquetes sin firma. Para un editor nuevo, selecciona su clave pública y comprueba por un canal independiente el identificador, el editor, la finalidad del adaptador y la huella de la clave. El proceso puede acceder a archivos y a la red con tu cuenta de Windows. Tras verificar los datos, concede tu confianza y confirma la instalación por separado.</p>
+<p>Puedes revocar la confianza en la lista de editores. Esto impide nuevos inicios en esta edición. Desactiva por separado las implementaciones en ejecución. Tras instalar una actualización, cada implementación conserva su versión hasta que la cambies en <strong>Adaptadores</strong>.</p>
+<h2>Si la aplicación no se inicia</h2>
+<p>Conserva la aplicación instalada y deja los archivos en su sitio. Cierra el
+programa que esté bloqueando <code>config.json</code>. Comprueba que la aplicación puede
+leer y escribir en su carpeta de datos. Si el disco está lleno, libera espacio
+fuera de esa carpeta. Pulsa <strong>Actualizar</strong> en la misma ventana. Si el problema
+persiste, facilita al equipo de soporte solo el código de error y la versión de
+la aplicación. Mantén en privado la configuración y las copias de seguridad.</p>
+<h2>Comprobar la sincronización sin cambiar archivos</h2>
+<p>Abre la aplicación y PowerShell con la misma cuenta de Windows. Sustituye <code>mp</code> por el alias de la edición personalizada. Busca la etiqueta de la lista de raíces en la carpeta de sincronización. Incluso una implementación única tiene su propia subcarpeta. Mantén los resultados en privado.</p>
+<pre><code class="language-powershell">mp --json --no-start host status
+$LASTEXITCODE
+mp --json --no-start root list
+$LASTEXITCODE
+mp --json --no-start conflict list
+$LASTEXITCODE
+</code></pre>
+<p>Consulta el código de salida tras cada comando. 0 indica que la consulta tuvo éxito. Con 3 comprueba que el Host esté activo. Con 5 renueva las credenciales en el formulario. Con 6 revisa los permisos del origen. Con 11 consulta la operación original antes de repetirla. Sin conexión, conserva los cambios y espera para abrir los archivos que solo están en línea.</p>
+<p>Compara la ruta, la implementación y las versiones. <code>Retry</code> repite la operación original. <code>DeleteLocal</code> conserva una copia de recuperación y no modifica el servidor. <code>DeleteRemote</code> afecta a otros dispositivos. Si falta una opción, consulta el motivo y conserva ambas copias. No confirmes una revisión distinta.</p>
+<h2>Actualizar, migrar o desinstalar</h2>
+<p>Guarda una copia independiente y actualiza la misma edición sin desinstalarla. Revisa cada implementación al cambiar la versión del Adapter. Si falla la migración, detente y conserva la base de datos y sus diarios juntos. Protege las credenciales y los diagnósticos. Solo los servicios configurados reciben archivos sincronizados. MirrorPulse no envía telemetría.</p>
+<p>Reconecta los orígenes, termina las operaciones y cierra los editores. En Configuración, elige preparar la desinstalación. Verifica que puedas abrir los archivos localmente antes de quitar la edición en Configuración de Windows. Para desconectar temporalmente, consulta la vista previa. Liberar archivos verificados disponibles solo en línea quita los marcadores locales y conserva el contenido remoto. No modifiques los archivos hasta volver a montar la carpeta. Si falla la verificación, conserva ambas copias y contacta con soporte.</p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
+</main></html>
