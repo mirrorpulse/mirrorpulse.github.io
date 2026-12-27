@@ -38,6 +38,12 @@ export default function App({
         ),
     )
   const nav = links(['', 'features', 'adapters', 'developers', 'support'])
+  const download = (
+    <a className="btn primary" href={product + '/releases'}>
+      {p.download}
+      <Icon name="down" />
+    </a>
+  )
   const start = (
     <a className="btn primary" href={help}>
       {p.start}
@@ -159,7 +165,7 @@ export default function App({
               </h1>
               <p>{t.intro}</p>
               <div className="buttons">
-                {start}
+                {download}
                 <a href="#demo" id="play" className="btn enhanced">
                   <Icon name="play" />
                   {d.demo}
@@ -331,8 +337,10 @@ export default function App({
             <strong dir="ltr">Windows 11 24H2+ · x64 / ARM64</strong>
             <p>{p.limit}</p>
             <div className="buttons">
-              {start}
-              {links(home ? ['download'] : ['releases', 'support'])}
+              {download}
+              {home ? (
+                <a className="btn" href={help}>{p.start} <Icon name="arrow" /></a>
+              ) : links(['releases', 'support'])}
             </div>
           </section>
         )}
