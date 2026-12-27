@@ -1,7 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { copy, languages, render, routes, pages } from '../node_modules/.mirrorpulse-render/render.js'
 const origin = 'https://mirrorpulse.github.io'
-const index = await readFile('dist/index.html','utf8')
+const shell = await readFile('dist/index.html','utf8')
+// Avoid a render-blocking round trip for the small shared stylesheet.
+const style = shell.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[\w.-]+\.css)"[^>]*>/)
+if (!style) throw Error('Missing Vite stylesheet')
+const css = await readFile('dist'+style[1],'utf8')
+const index = shell.replace(style[0],()=>'<style>'+css+'</style>')
 const sitemap = []
 for (const route of routes) {
   const path = route ? route+'/' : ''
