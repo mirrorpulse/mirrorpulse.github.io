@@ -1,3 +1,4 @@
 # Preserve the exact bytes indexed by each DocFX manifest.
 /content/adapter/** -text
 /content/cfsharp/** -text
+/content/mp/** -text
