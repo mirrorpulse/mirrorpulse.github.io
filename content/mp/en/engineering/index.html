@@ -8,7 +8,7 @@ pre{padding:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 pre code{background:none}
 img{max-width:100%;border-radius:16px}
 h1,h2{line-height:1.24;margin-top:1.6em}
-</style><header><a href="/en/">MirrorPulse</a> · Next preview <bdi>3418364a</bdi><div><a href="/mp/en/engineering/">Next preview</a></div><div><a href="/mp/en/engineering/">English</a> <a href="/mp/zh/engineering/">中文</a> <a href="/mp/ar/engineering/">العربية</a> <a href="/mp/es/engineering/">Español</a> <a href="/mp/fr/engineering/">Français</a> <a href="/mp/ru/engineering/">Русский</a></div></header><nav><a href="/mp/en/">Quick start</a> <a href="/mp/en/editions/">Custom edition</a> <a href="/mp/en/engineering/">Engineering</a></nav><main><h1>Engineering guide · MirrorPulse</h1>
+</style><header><a href="/en/">MirrorPulse</a> · Next preview <bdi>84f34c83</bdi><div><a href="/mp/en/engineering/">Next preview</a></div><div><a href="/mp/en/engineering/">English</a> <a href="/mp/zh/engineering/">中文</a> <a href="/mp/ar/engineering/">العربية</a> <a href="/mp/es/engineering/">Español</a> <a href="/mp/fr/engineering/">Français</a> <a href="/mp/ru/engineering/">Русский</a></div></header><nav><a href="/mp/en/">Quick start</a> <a href="/mp/en/editions/">Custom edition</a> <a href="/mp/en/engineering/">Engineering</a></nav><main><h1>Engineering guide · MirrorPulse</h1>
 <p><a href="/mp/en/editions/">Build your first custom edition</a> · <a href="/mp/Sample.props">Sample.props</a></p>
 <p>Treat the profile as trusted build code. Review it before import. Keep identity, provider GUID, publisher and alias stable. Set a higher four-part package version for upgrades. Use separate output folders per edition and architecture. Build both targets by changing the runtime in the first-build commands. Verify a signed package on the corresponding architecture before distribution.</p>
 <p><code>Directory.Build.props</code> → <code>src/MirrorPulse.App/MirrorPulse.EditionPackaging.targets</code> · <code>win-x64</code> / <code>win-arm64</code></p>
@@ -40,5 +40,5 @@ $result.directLocal.upgrade
 $result.standardUpgrade
 </code></pre>
 <p>Inspect the generated manifest, alias, assets and package hash. Test startup, saved settings and credential separation. Never copy a catalog across editions. If an upgrade fails keep user data, preserve the installed identity and ship a corrected higher version. Restore the isolated test snapshot to roll back the exercise.</p>
-<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">CLI</a> · <a href="/en/download/">Windows</a></p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/84f34c83bbfe71530e7f43afe4a648368e305209/docs/cli.md">CLI</a> · <a href="/en/download/">Windows</a></p>
 </main></html>

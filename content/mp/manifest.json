@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "MirrorPulse",
   "sourceRepository": "mirrorpulse/MirrorPulse",
-  "sourceCommit": "3418364a0bfaa3af9c3457cf48ff149c9c992f7e",
+  "sourceCommit": "84f34c83bbfe71530e7f43afe4a648368e305209",
   "version": "next",
   "releases": [],
   "languages": [
@@ -18,97 +18,97 @@
     {
       "path": "en/index.html",
       "bytes": 6761,
-      "sha256": "ac9f8cdb63f4f6047b28bf27a4e8e0dac5a0094e35a6ad5c504cfb9b4f9dba22"
+      "sha256": "e9d8fe6e82620642f15615d48bbc2787bca3e8266d2caa00f25a0ff1558b9a14"
     },
     {
       "path": "index.html",
       "bytes": 6761,
-      "sha256": "ac9f8cdb63f4f6047b28bf27a4e8e0dac5a0094e35a6ad5c504cfb9b4f9dba22"
+      "sha256": "e9d8fe6e82620642f15615d48bbc2787bca3e8266d2caa00f25a0ff1558b9a14"
     },
     {
       "path": "en/editions/index.html",
       "bytes": 9761,
-      "sha256": "ef8101f42fc828e3fb10ea614a96bedea5940e18946a092d1afa54fe7da72d8b"
+      "sha256": "ccc315ec026b6895ccec961696466597414e6647f8b101aa67cf3b916f750bf2"
     },
     {
       "path": "en/engineering/index.html",
       "bytes": 5033,
-      "sha256": "2d6c55cadcd6a0a5f2e4206b09aeed570fce83e2737c43f1e5d39e0ce2a0f95e"
+      "sha256": "db015efeb8abed4501f22d57b4f046cbdf77a02b5106838cc1990d4f9b479666"
     },
     {
       "path": "zh/index.html",
       "bytes": 6248,
-      "sha256": "47488ad08be8ae6e910f435895b676895bc65bdc91667216c97fb5a4f3e4dcc8"
+      "sha256": "21fd458fc2601147bf8503d975b1dd6398ec3e8c1a4af10e750c216a96a1a658"
     },
     {
       "path": "zh/editions/index.html",
       "bytes": 9406,
-      "sha256": "f4a82eba4ab70ebacbe75b1949c5a41fa73344751dae39c61da4da886d08f5cb"
+      "sha256": "c2278f9e07c0baee1b649834d3997bbde4214c47e10a56da2ee463d2fcfbfd22"
     },
     {
       "path": "zh/engineering/index.html",
       "bytes": 4736,
-      "sha256": "58e06582f85cb707921ad18f8f57602744765180979f82d1714a6531d99d900d"
+      "sha256": "19f3fec54d236b554a4659f7125a39028b6f255ab34f050c3dbff59b4cec3578"
     },
     {
       "path": "ar/index.html",
       "bytes": 9040,
-      "sha256": "e7553a58ce6698154dc941a54039a7f8594b9a9587d135249108548b28cf67e2"
+      "sha256": "36a9a3d1707815f415a8020e4a9855e8cfc84e2482a8171e19f8a3fb2b1d611a"
     },
     {
       "path": "ar/editions/index.html",
       "bytes": 11289,
-      "sha256": "06c6dba0d43e193571ec2634b699316565e690962c7b9b29683d60d702bbb51d"
+      "sha256": "41cd65edbee1d0f5c8172299b29fddb62a6b402f5ad9575cbad5db6c43e0b394"
     },
     {
       "path": "ar/engineering/index.html",
       "bytes": 5528,
-      "sha256": "8b99553b3a324339d8ae30545358fb75cfd181479494c5cd3266f6a349bc1e07"
+      "sha256": "f5174a67e668cd29e6ed795eea087e77df9fff1fac6f3e133046997050036682"
     },
     {
       "path": "es/index.html",
       "bytes": 7352,
-      "sha256": "193093bbe380ab5abc978341863c0be66494d73f6232af601b772fb53bf8eb61"
+      "sha256": "54d9069b52d156460c3ab4a02659cf21d9f786c8944cf1c7b7ed79653dfa9556"
     },
     {
       "path": "es/editions/index.html",
       "bytes": 9990,
-      "sha256": "62368198a0ae863db1d833cece9f45a2c8bba4adb6f3d3753a505ef66a57521c"
+      "sha256": "591df9f5dd5b6e411f4d5a547d811a391fd42de25488e7e2a9eff113bd016523"
     },
     {
       "path": "es/engineering/index.html",
       "bytes": 5048,
-      "sha256": "8708d88035d70c08d52222ee374606764f7261d862c7d3ba0467194d15b5dc62"
+      "sha256": "2a583c90e5a1b693c38ab39792c9105c02ccfbfbca15a950b4d3b107dbca88ed"
     },
     {
       "path": "fr/index.html",
       "bytes": 7619,
-      "sha256": "e1a191bb210dfd9fa48d483c973ca55b07e42807c5458ed3e78647e4efc3cc08"
+      "sha256": "6de49a599ef7b0168772fa9e87e6695d3a4e2996407102516bf1ea7cf21730c5"
     },
     {
       "path": "fr/editions/index.html",
       "bytes": 10255,
-      "sha256": "0e3ef7e489c6ff5e0da3113de5656f4a643d7cfee62763af732af23e396ff206"
+      "sha256": "3ed30b3aaaa66265aff5ba26ffcf18ceb4862f08fba9e597a0d3c6ffe1d3f853"
     },
     {
       "path": "fr/engineering/index.html",
       "bytes": 5119,
-      "sha256": "05069092b49bc6a1f030344a25a0050ce9a07a88331a3efc0a4a8a6718ec752b"
+      "sha256": "acdd227a76fc86058753988e029abef870177de3fb3fc5dee9e5f64d7e222c5b"
     },
     {
       "path": "ru/index.html",
       "bytes": 10609,
-      "sha256": "2515abf0fe9ef9b0979c7d3c42583d3c82c5ba5ba7e4b3e1320510db8262e311"
+      "sha256": "4a7708b24d8095fca3720a2b08e3953251d096e4f35327948454abd2ce65240f"
     },
     {
       "path": "ru/editions/index.html",
       "bytes": 12999,
-      "sha256": "0fee3dddd001b53399aadeb7ddd71b8bc1a22d8e809b7e6cf24bc9b7db7f0894"
+      "sha256": "38c3f3bd17d357e81da60ef43b8c66fbcbf2700bc7a8cd554ff49a897c7acf18"
     },
     {
       "path": "ru/engineering/index.html",
       "bytes": 6265,
-      "sha256": "60c791ce156739672fd67c3e0b94203af695d71c1c1e0ef653670858e8f9c00a"
+      "sha256": "59e61de65b533642bcd171fc59d02e2399f7666876917455de36bcded419a780"
     },
     {
       "path": "images/standard-configuration.png",

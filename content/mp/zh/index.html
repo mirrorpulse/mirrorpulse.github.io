@@ -8,7 +8,7 @@ pre{padding:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 pre code{background:none}
 img{max-width:100%;border-radius:16px}
 h1,h2{line-height:1.24;margin-top:1.6em}
-</style><header><a href="/zh/">MirrorPulse</a> · 下一预览版 <bdi>3418364a</bdi><div><a href="/mp/zh/">下一预览版</a></div><div><a href="/mp/en/">English</a> <a href="/mp/zh/">中文</a> <a href="/mp/ar/">العربية</a> <a href="/mp/es/">Español</a> <a href="/mp/fr/">Français</a> <a href="/mp/ru/">Русский</a></div></header><nav><a href="/mp/zh/">快速入门</a> <a href="/mp/zh/editions/">定制版</a> <a href="/mp/zh/engineering/">工程指南</a></nav><main><h1>开始使用 MirrorPulse</h1>
+</style><header><a href="/zh/">MirrorPulse</a> · 下一预览版 <bdi>84f34c83</bdi><div><a href="/mp/zh/">下一预览版</a></div><div><a href="/mp/en/">English</a> <a href="/mp/zh/">中文</a> <a href="/mp/ar/">العربية</a> <a href="/mp/es/">Español</a> <a href="/mp/fr/">Français</a> <a href="/mp/ru/">Русский</a></div></header><nav><a href="/mp/zh/">快速入门</a> <a href="/mp/zh/editions/">定制版</a> <a href="/mp/zh/engineering/">工程指南</a></nav><main><h1>开始使用 MirrorPulse</h1>
 <p>在 Windows 11 上安装与设备匹配的版本，然后从「开始」菜单打开。请核对
 <a href="/zh/download/">支持的 Windows 版本和架构</a>。</p>
 <ol>
@@ -26,7 +26,7 @@ h1,h2{line-height:1.24;margin-top:1.6em}
 <p>在「冲突中心」查看涉及的文件和可用操作。比较本地与远端版本后再选择。
 断开同步文件夹前，先在「设置」预览占位符移除。保留尚未同步的改动，并核对预览再确认。</p>
 <p>可在「设置」中选择界面语言，然后重新打开应用。也可以在 PowerShell 运行
-<code>mp --language zh-CN --help</code> 或 <code>mp status</code>。命令和恢复说明见 <a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">CLI 参考</a>。</p>
+<code>mp --language zh-CN --help</code> 或 <code>mp status</code>。命令和恢复说明见 <a href="https://github.com/mirrorpulse/MirrorPulse/blob/84f34c83bbfe71530e7f43afe4a648368e305209/docs/cli.md">CLI 参考</a>。</p>
 <h2>安装签名适配器</h2>
 <p>打开<strong>设置 → 安装适配器</strong>并选择包。无签名的包无法安装。首次信任发布者时，选择其公钥，通过独立渠道核对包 ID、发布者、用途和公钥指纹。适配器进程能以你的 Windows 账户访问文件和网络。核对无误后再授予信任，随后单独确认安装。</p>
 <p>可在此页的发布者列表中撤销信任，阻止当前版再次启动该密钥签名的进程。要停止已有进程，请另行禁用正在运行的部署。安装更新后，各部署仍使用原版本，直到你在<strong>适配器</strong>中逐一切换。</p>
@@ -48,5 +48,5 @@ $LASTEXITCODE
 <h2>更新、迁移和卸载</h2>
 <p>先独立备份，再原位更新同一版型。切换 Adapter 版本后逐个核对部署。目录库无法升级时请停止操作，一并保留数据库和日志文件。凭据和诊断资料应保密。同步文件只传往已配置的服务，MirrorPulse 不发送遥测。</p>
 <p>卸载前重新连接来源，等候待办完成并关闭编辑器。在设置中选择「准备卸载」，确认文件可在本地打开，再从 Windows 设置移除此版。临时断开请先预览。释放已验证的纯在线文件只移除本地占位符，远端内容保留。重新装载前不要修改保留的文件。核验失败时保留两份内容并联系支持。</p>
-<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/3418364a0bfaa3af9c3457cf48ff149c9c992f7e/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/84f34c83bbfe71530e7f43afe4a648368e305209/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
 </main></html>
