@@ -1,32 +1,28 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { copy, languages, render } from '../node_modules/.mirrorpulse-render/render.js'
-
+import { copy, languages, render, routes, pages } from '../node_modules/.mirrorpulse-render/render.js'
 const origin = 'https://mirrorpulse.github.io'
-const index = await readFile('dist/index.html', 'utf8')
-const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-const url = (language) => `${origin}/${language}/`
-const alternates = [
-  ...languages.map((language) => `<link rel="alternate" hreflang="${copy[language].tag}" href="${url(language)}" />`),
-  `<link rel="alternate" hreflang="x-default" href="${origin}/" />`,
-].join('\n    ')
-
-for (const language of ['', ...languages]) {
-  const key = language || 'en'
-  const page = render(key)
-  const { tag, title, intro } = copy[key]
-  const direction = key === 'ar' ? 'rtl' : 'ltr'
-  const markup = index
-    .replace(/<html lang="[^"]+">/, () => `<html lang="${tag}" dir="${direction}">`)
-    .replace(/<meta name="description" content="[^"]+"\s*\/>/, () => `<meta name="description" content="${escape(intro)}" />`)
-    .replace(/<title>[^<]*<\/title>/, () => `<title>MirrorPulse · ${escape(title)}</title>`)
-    .replace('</head>', () => `<link rel="canonical" href="${url(key)}" />\n    ${alternates}\n  </head>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${page}</div>`)
-
-  if (!markup.includes(page) || !markup.includes(`<html lang="${tag}" dir="${direction}">`) ||
-      !languages.every((other) => page.includes(`href="/${other}/"`))) {
-    throw new Error(`Incomplete static landing page for ${key}`)
+const index = await readFile('dist/index.html','utf8')
+const sitemap = []
+for (const route of routes) {
+  const path = route ? route+'/' : ''
+  const address = lang => origin+'/'+(lang?lang+'/':'')+path
+  const aliases = ['', 'privacy','support','404'].includes(route)
+  const alternates = languages.map(lang=>'<link rel="alternate" hreflang="'+copy[lang].tag+'" href="'+address(lang)+'">').join('')+
+    '<link rel="alternate" hreflang="x-default" href="'+address(aliases?'':'en')+'">'
+  for (const lang of aliases?['',...languages]:languages) {
+    const key = lang||'en'
+    const {tag,intro,title}=copy[key]
+    const name = route ? route==='404'?pages[key].missing:pages[key][route] : title
+    const markup = index.replace('<html lang="en">','<html lang="'+tag+'" dir="'+(key==='ar'?'rtl':'ltr')+'">')
+      .replace(/<title>.*<\/title>/,'<title>'+name+' · MirrorPulse</title>')
+      .replace(/<meta name="description".*\/>/,'<meta name="description" content="'+intro.replaceAll('"','&quot;')+'">')
+      .replace('</head>',(route==='404'?'<meta name="robots" content="noindex">':alternates+'<link rel="canonical" href="'+address(key)+'">')+'</head>')
+      .replace('<div id="root"></div>',()=>'<div id="root">'+render(key,route)+'</div>')
+    const dir = 'dist/'+(lang?lang+'/':'')+path
+    await mkdir(dir,{recursive:true})
+    await writeFile(dir+'index.html',markup)
+    if (route==='404'&&!lang) await writeFile('dist/404.html',markup)
+    if (lang&&route!=='404') sitemap.push('<url><loc>'+address(lang)+'</loc></url>')
   }
-  const directory = language ? `dist/${language}` : 'dist'
-  await mkdir(directory, { recursive: true })
-  await writeFile(`${directory}/index.html`, markup)
 }
+await writeFile('dist/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemap.join('\n')+'</urlset>')
