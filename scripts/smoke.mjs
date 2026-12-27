@@ -4,6 +4,9 @@ import {readFileSync} from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
 const base='https://mirrorpulse.github.io'
 const checks=new Set(['/explorer.png','/conflict.png','/mirrorpulse.png','/', '/privacy/', '/support/', '/sitemap.xml','/mp/','/adapter/','/cfsharp/'])
+for(const edition of ['standard','custom']) {
+  for(const page of ['welcome','configuration'])checks.add('/mp/images/'+edition+'-'+page+'.png')
+}
 for(const lang of ['en','zh','ar','fr','es','ru']){
   for(const route of ['','features/','adapters/','download/','developers/','privacy/','support/','releases/'])checks.add('/'+lang+'/'+route)
   for(const route of ['','editions/','engineering/'])checks.add('/mp/'+lang+'/'+route)
