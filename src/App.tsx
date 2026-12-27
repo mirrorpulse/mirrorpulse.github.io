@@ -13,7 +13,7 @@ export default function App({language,route}: {language:Language,route:Route}) {
     <a key={path} href={url(path)} aria-current={path===route?'page':undefined}>{p[path]}</a>)
   const start = <a className="primary" href={help}>{p.start} <span aria-hidden="true">↗</span></a>
   const showcase = <div className="visual">
-    <img src="/mp/images/standard-welcome.png" alt={p.choose} fetchPriority="high"/>
+    <img src="/explorer.png" alt={p.open+" · "+p.fetch} fetchPriority="high"/>
     <img src="/conflict.png" alt={p.conflict}/>
   </div>
   return <>
@@ -41,7 +41,10 @@ export default function App({language,route}: {language:Language,route:Route}) {
           <article><h2>{p.demand}</h2><p>{p.fetch}</p><a href={help}>{p.start} ↗</a></article>
           <article><h2>{p.conflict}</h2><p>{p.compare}</p><a href={url('support')}>{t.support} ↗</a></article>
         </section>
-        {!home && showcase}
+        {!home && <section className="pair gallery">
+          <a href="/explorer.png"><img src="/explorer.png" alt={p.open} loading="lazy"/>{p.demand} ↗</a>
+          <a href="/conflict.png"><img src="/conflict.png" alt={p.compare} loading="lazy"/>{p.conflict} ↗</a>
+        </section>}
       </>}
       {(home||route==='adapters') && <section id="adapters">
         <h2>{p.adapters}</h2><p>{t.storageDescription}</p>
