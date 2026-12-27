@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "MirrorPulse",
   "sourceRepository": "mirrorpulse/MirrorPulse",
-  "sourceCommit": "84f34c83bbfe71530e7f43afe4a648368e305209",
+  "sourceCommit": "d6e4a9039dbd311bc81bbea440d65c056bcd8666",
   "version": "next",
   "releases": [],
   "languages": [
@@ -17,98 +17,98 @@
   "files": [
     {
       "path": "en/index.html",
-      "bytes": 6761,
-      "sha256": "e9d8fe6e82620642f15615d48bbc2787bca3e8266d2caa00f25a0ff1558b9a14"
+      "bytes": 37559,
+      "sha256": "2ba35ef15a5c2ea90b4728e921ce425d05ead18f36109e3eebfbec190f6002ce"
     },
     {
       "path": "index.html",
-      "bytes": 6761,
-      "sha256": "e9d8fe6e82620642f15615d48bbc2787bca3e8266d2caa00f25a0ff1558b9a14"
+      "bytes": 37559,
+      "sha256": "2ba35ef15a5c2ea90b4728e921ce425d05ead18f36109e3eebfbec190f6002ce"
     },
     {
       "path": "en/editions/index.html",
-      "bytes": 9761,
-      "sha256": "ccc315ec026b6895ccec961696466597414e6647f8b101aa67cf3b916f750bf2"
+      "bytes": 40678,
+      "sha256": "17e56075366320fdd3d76f16b001bb13f32512ed2bac259f9f1bd8b579c4f715"
     },
     {
       "path": "en/engineering/index.html",
-      "bytes": 5033,
-      "sha256": "db015efeb8abed4501f22d57b4f046cbdf77a02b5106838cc1990d4f9b479666"
+      "bytes": 35612,
+      "sha256": "16584a9506360e40f1a461fae2cd503fb0ff80843063d0ce9c821458f0fb1a86"
     },
     {
       "path": "zh/index.html",
-      "bytes": 6248,
-      "sha256": "21fd458fc2601147bf8503d975b1dd6398ec3e8c1a4af10e750c216a96a1a658"
+      "bytes": 35999,
+      "sha256": "5ebcbeaa8b093a0758c06ad361a137be518915f145b1d3f4dd2a2d9dee26af10"
     },
     {
       "path": "zh/editions/index.html",
-      "bytes": 9406,
-      "sha256": "c2278f9e07c0baee1b649834d3997bbde4214c47e10a56da2ee463d2fcfbfd22"
+      "bytes": 39328,
+      "sha256": "295d04846ff3a9b7b8d9c3063595da8bdbfd81515148ecae6b6f8db8e081812e"
     },
     {
       "path": "zh/engineering/index.html",
-      "bytes": 4736,
-      "sha256": "19f3fec54d236b554a4659f7125a39028b6f255ab34f050c3dbff59b4cec3578"
+      "bytes": 34321,
+      "sha256": "be8572ba9261e91ea757bb82dc259907ff6f772bb5ba7b05f250c194268dc0f1"
     },
     {
       "path": "ar/index.html",
-      "bytes": 9040,
-      "sha256": "36a9a3d1707815f415a8020e4a9855e8cfc84e2482a8171e19f8a3fb2b1d611a"
+      "bytes": 44658,
+      "sha256": "50d782499252c3eaab1a5ba24e8efd9662bebb625106195a42053e939731e5f8"
     },
     {
       "path": "ar/editions/index.html",
-      "bytes": 11289,
-      "sha256": "41cd65edbee1d0f5c8172299b29fddb62a6b402f5ad9575cbad5db6c43e0b394"
+      "bytes": 46827,
+      "sha256": "d414a3a11e383a7e5420ea9cc08e457e8dfa0fa37fe80deb6f344277da022827"
     },
     {
       "path": "ar/engineering/index.html",
-      "bytes": 5528,
-      "sha256": "f5174a67e668cd29e6ed795eea087e77df9fff1fac6f3e133046997050036682"
+      "bytes": 40674,
+      "sha256": "f7a6a146b3676d6b92dffdbb866718096840c2be2d17d5c01d1a3eb295c8761a"
     },
     {
       "path": "es/index.html",
-      "bytes": 7352,
-      "sha256": "54d9069b52d156460c3ab4a02659cf21d9f786c8944cf1c7b7ed79653dfa9556"
+      "bytes": 39303,
+      "sha256": "9f5d0416e9f39b4713797d0ac6a6346d9f6fadcd0d58f094c1edb5d835c3cd22"
     },
     {
       "path": "es/editions/index.html",
-      "bytes": 9990,
-      "sha256": "591df9f5dd5b6e411f4d5a547d811a391fd42de25488e7e2a9eff113bd016523"
+      "bytes": 41949,
+      "sha256": "0ecf83c5c4d32aac9e4b4ba40bedb2a449137b73392070772b536e916a0078ce"
     },
     {
       "path": "es/engineering/index.html",
-      "bytes": 5048,
-      "sha256": "2a583c90e5a1b693c38ab39792c9105c02ccfbfbca15a950b4d3b107dbca88ed"
+      "bytes": 36663,
+      "sha256": "2b752a75f244ccea02ae1bb1ade77cc45b4aef21e56eb26e2943145fd7592a70"
     },
     {
       "path": "fr/index.html",
-      "bytes": 7619,
-      "sha256": "6de49a599ef7b0168772fa9e87e6695d3a4e2996407102516bf1ea7cf21730c5"
+      "bytes": 40235,
+      "sha256": "3676f38e9a1f2394fb049c4e64dd197714ba10dce28f00bd0df0516f22d2f0ff"
     },
     {
       "path": "fr/editions/index.html",
-      "bytes": 10255,
-      "sha256": "3ed30b3aaaa66265aff5ba26ffcf18ceb4862f08fba9e597a0d3c6ffe1d3f853"
+      "bytes": 42874,
+      "sha256": "f28f39ab942894876fc3c6e0a8c1a27538b6dbd4f2398938dd6f140343e455e2"
     },
     {
       "path": "fr/engineering/index.html",
-      "bytes": 5119,
-      "sha256": "acdd227a76fc86058753988e029abef870177de3fb3fc5dee9e5f64d7e222c5b"
+      "bytes": 37376,
+      "sha256": "3ff9eb92709cf746fe9499e14e4a0988ac7719f4b121f559090404978fec9834"
     },
     {
       "path": "ru/index.html",
-      "bytes": 10609,
-      "sha256": "4a7708b24d8095fca3720a2b08e3953251d096e4f35327948454abd2ce65240f"
+      "bytes": 50513,
+      "sha256": "0af72c2f213e6586f65522ff2e5683042ec60b8fbc61b04b5233509803bff73d"
     },
     {
       "path": "ru/editions/index.html",
-      "bytes": 12999,
-      "sha256": "38c3f3bd17d357e81da60ef43b8c66fbcbf2700bc7a8cd554ff49a897c7acf18"
+      "bytes": 52671,
+      "sha256": "377158130e552b1b3f89f77f3ca0c2c3b1013e133344be10872eb35626636352"
     },
     {
       "path": "ru/engineering/index.html",
-      "bytes": 6265,
-      "sha256": "59e61de65b533642bcd171fc59d02e2399f7666876917455de36bcded419a780"
+      "bytes": 45482,
+      "sha256": "f8ed482042379283b960dacc5f033684ed83c001869af26c19534fc999bf862b"
     },
     {
       "path": "images/standard-configuration.png",

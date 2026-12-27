@@ -1,14 +1,672 @@
-<!doctype html><html lang="ar-SA" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بدء الاستخدام · MirrorPulse</title><link rel="canonical" href="https://mirrorpulse.github.io/mp/ar/"><style>html{color-scheme:light dark;background:light-dark(#f6f8ff,#0b1020);color:light-dark(#101525,#f4f7ff)}
-body{max-width:48rem;margin:auto;padding:24px;font:1.08rem/1.7 system-ui;overflow-wrap:anywhere}
-header,nav{padding-block:12px;border-bottom:1px solid #8888}
-a{color:light-dark(#313ebb,#a6cfff);text-underline-offset:4px}
-header a,nav a{display:inline-block;margin-inline-end:12px;padding-block:6px}
-code,pre{direction:ltr;unicode-bidi:isolate;background:#8882;border-radius:6px;padding:2px}
-pre{padding:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
-pre code{background:none}
-img{max-width:100%;border-radius:16px}
-h1,h2{line-height:1.24;margin-top:1.6em}
-</style><header><a href="/ar/">MirrorPulse</a> · المعاينة القادمة <bdi>84f34c83</bdi><div><a href="/mp/ar/">المعاينة القادمة</a></div><div><a href="/mp/en/">English</a> <a href="/mp/zh/">中文</a> <a href="/mp/ar/">العربية</a> <a href="/mp/es/">Español</a> <a href="/mp/fr/">Français</a> <a href="/mp/ru/">Русский</a></div></header><nav><a href="/mp/ar/">بدء الاستخدام</a> <a href="/mp/ar/editions/">نسخة مخصصة</a> <a href="/mp/ar/engineering/">دليل المطور</a></nav><main><h1>بدء استخدام MirrorPulse</h1>
+<!doctype html>
+<html lang="ar-SA" dir="rtl" data-bs-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بدء الاستخدام · MirrorPulse</title>
+<link rel="canonical" href="https://mirrorpulse.github.io/mp/ar/">
+<style>/* Adapted from mirrorpulse/adapter-sdk 929812a, eng/docs/template/public/main.css (Apache-2.0). */
+:root {
+  --cf-ink: #102034;
+  --cf-muted: #5b6c80;
+  --cf-surface: rgba(255, 255, 255, 0.72);
+  --cf-surface-strong: rgba(255, 255, 255, 0.9);
+  --cf-border: rgba(24, 50, 75, 0.12);
+  --cf-mint: #00a98f;
+  --cf-mint-deep: #00796b;
+  --cf-coral: #e85d75;
+  --cf-violet: #7257e8;
+  --cf-shadow: 0 24px 70px rgba(32, 52, 76, 0.14);
+  --cf-radius-xl: 28px;
+  --cf-radius-lg: 20px;
+  --cf-radius-md: 14px;
+  font-family: "Avenir Next", "Segoe UI Variable", "SF Pro Display", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --cf-ink: #f5fbff;
+  --cf-muted: #a6b6c8;
+  --cf-surface: rgba(18, 30, 48, 0.7);
+  --cf-surface-strong: rgba(19, 34, 53, 0.9);
+  --cf-border: rgba(205, 229, 255, 0.14);
+  --cf-mint: #65e6ca;
+  --cf-mint-deep: #9af8e4;
+  --cf-coral: #ff8fa2;
+  --cf-violet: #aa9bff;
+  --cf-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+}
+
+html {
+  background:
+    radial-gradient(circle at 3% 2%, rgba(0, 169, 143, 0.15), transparent 28rem),
+    radial-gradient(circle at 98% 10%, rgba(232, 93, 117, 0.14), transparent 25rem),
+    #f5f8fc;
+}
+
+html[data-bs-theme="dark"] {
+  background:
+    radial-gradient(circle at 3% 2%, rgba(0, 169, 143, 0.2), transparent 30rem),
+    radial-gradient(circle at 98% 10%, rgba(114, 87, 232, 0.2), transparent 28rem),
+    #0b1422;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--cf-ink);
+  background: transparent;
+  font-family: inherit;
+  letter-spacing: -0.008em;
+}
+
+header.bg-body {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-color: var(--cf-border) !important;
+  background: color-mix(in srgb, var(--cf-surface-strong) 78%, transparent) !important;
+  box-shadow: 0 8px 30px rgba(25, 45, 70, 0.06);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.navbar-brand {
+  color: var(--cf-ink) !important;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+
+.cf-github-link {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-inline: 0.3rem 0.45rem;
+  padding: 0.48rem !important;
+  border: 1px solid var(--cf-border);
+  border-radius: 999px;
+  color: var(--cf-ink) !important;
+  background: color-mix(in srgb, var(--cf-surface-strong) 72%, transparent);
+  box-shadow: 0 8px 20px rgba(31, 52, 78, 0.08);
+  text-decoration: none !important;
+  transition: transform 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.cf-github-link svg {
+  width: 1.12rem;
+  height: 1.12rem;
+  fill: currentColor;
+}
+
+.cf-github-link:hover,
+.cf-github-link:focus-visible {
+  color: var(--cf-mint-deep) !important;
+  background: color-mix(in srgb, var(--cf-mint) 16%, var(--cf-surface-strong));
+  transform: translateY(-1px);
+}
+
+main.container-xxl {
+  max-width: 1500px;
+  padding-top: 1.5rem;
+}
+
+.content {
+  min-width: 0;
+  padding: 0 clamp(1rem, 3vw, 3.4rem) 4rem;
+}
+
+body[data-search] > .search-results {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 3.4rem);
+}
+
+body[data-search] #search-results {
+  padding-bottom: 4rem;
+  color: var(--cf-ink);
+}
+
+body[data-search] #search-results > .search-list,
+body[data-search] #search-results > .sr-items,
+body[data-search] #search-results > nav {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+body[data-search] #search-results > .search-list {
+  margin: 0 auto;
+  padding: 1rem 0 0.8rem;
+  color: var(--cf-muted);
+  font-size: 0.95rem;
+}
+
+body[data-search] #search-results > .sr-items {
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-xl);
+  background: var(--cf-surface);
+  box-shadow: var(--cf-shadow);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+}
+
+body[data-search] #search-results .sr-item {
+  margin: 0;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--cf-border);
+}
+
+body[data-search] #search-results .sr-item:first-child { padding-top: 0; }
+body[data-search] #search-results .sr-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+body[data-search] #search-results .item-title {
+  font-size: 1.2rem;
+  font-weight: 720;
+}
+
+body[data-search] #search-results .item-href {
+  overflow-wrap: anywhere;
+  color: var(--cf-mint-deep);
+  font-size: 0.8rem;
+}
+
+body[data-search] #search-results .item-brief {
+  color: var(--cf-muted);
+  font-size: 0.9rem;
+}
+
+body[data-search] #search-results > nav {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.8rem;
+}
+
+body[data-search] #search-results .pagination {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+body[data-search] #search-results .page-link {
+  min-width: 2.55rem;
+  border: 1px solid var(--cf-border);
+  border-radius: 999px;
+  color: var(--cf-ink);
+  background: var(--cf-surface-strong);
+  text-align: center;
+  box-shadow: none;
+}
+
+body[data-search] #search-results .page-link:hover,
+body[data-search] #search-results .page-link:focus-visible,
+body[data-search] #search-results .page-link.active {
+  border-color: color-mix(in srgb, var(--cf-mint) 55%, var(--cf-border));
+  color: #fff;
+  background: var(--cf-mint-deep);
+}
+
+body[data-search] #search-results .page-link.disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.breadcrumb-item-label {
+  color: var(--cf-muted);
+  font-weight: 620;
+}
+
+article {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3.4rem);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-xl);
+  background: var(--cf-surface);
+  box-shadow: var(--cf-shadow);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+}
+
+article::before {
+  position: absolute;
+  width: 14rem;
+  height: 14rem;
+  top: -8rem;
+  right: -5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cf-coral) 18%, transparent), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+article h1 {
+  max-width: 48rem;
+  margin-bottom: 1.8rem;
+  color: var(--cf-ink);
+  font-size: clamp(2.35rem, 5vw, 4rem);
+  font-weight: 780;
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+
+article h2 {
+  margin-top: 2.6rem;
+  color: var(--cf-ink);
+  font-weight: 730;
+  letter-spacing: -0.045em;
+}
+
+article h3,
+article h4 { color: var(--cf-ink); font-weight: 700; }
+
+article a,
+.toc a,
+.navbar a {
+  color: var(--cf-mint-deep);
+  font-weight: 600;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em;
+}
+
+article a:hover,
+article a:focus-visible,
+.toc a:hover,
+.toc a:focus-visible {
+  color: var(--cf-coral);
+}
+
+article code {
+  padding: 0.18em 0.4em;
+  border: 1px solid var(--cf-border);
+  border-radius: 0.55em;
+  color: var(--cf-violet);
+  background: color-mix(in srgb, var(--cf-violet) 9%, var(--cf-surface-strong));
+}
+
+article pre {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-lg);
+  background: color-mix(in srgb, #10233b 92%, var(--cf-violet));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 35px rgba(27, 45, 72, 0.12);
+}
+
+article pre code {
+  border: 0;
+  color: #dffdf6;
+  background: transparent;
+}
+
+[data-bs-theme="light"] article pre {
+  color: #1c2940;
+  background: linear-gradient(135deg, #edf4ff 0%, #f6f0ff 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 35px rgba(70, 85, 120, 0.12);
+}
+
+[data-bs-theme="light"] article pre code {
+  color: #243653;
+}
+
+article blockquote {
+  margin: 1.7rem 0;
+  padding: 0.9rem 1.3rem 0.68rem;
+  border-left: 4px solid var(--cf-coral);
+  border-radius: 0 var(--cf-radius-md) var(--cf-radius-md) 0;
+  color: var(--cf-muted);
+  background: color-mix(in srgb, var(--cf-coral) 7%, var(--cf-surface));
+}
+
+article blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.sidetoc,
+.sidefilter,
+.toc {
+  border-color: var(--cf-border) !important;
+}
+
+.sidefilter,
+.sidetoc {
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-lg);
+  background: var(--cf-surface);
+  box-shadow: 0 14px 44px rgba(31, 52, 78, 0.09);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.sidefilter { margin-bottom: 0.7rem; padding: 0.55rem; }
+.sidetoc { padding: 0.7rem; }
+
+.toc-filter input,
+#search-query,
+.form-control {
+  border: 1px solid var(--cf-border) !important;
+  border-radius: 999px !important;
+  color: var(--cf-ink) !important;
+  background: color-mix(in srgb, var(--cf-surface-strong) 72%, transparent) !important;
+  box-shadow: none !important;
+}
+
+.toc ul.nav > li > a,
+.toc ul.nav > li > span {
+  border-radius: var(--cf-radius-md);
+  font-weight: 720;
+}
+
+.toc ul.nav ul.nav a { border-radius: 10px; font-weight: 560; }
+.toc ul.nav a:hover,
+.toc ul.nav a:focus-visible { background: color-mix(in srgb, var(--cf-mint) 12%, transparent); }
+
+.affix {
+  padding: 0.3rem 0.65rem 0.5rem 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--cf-mint) 58%, var(--cf-border));
+  border-radius: 0;
+  background: color-mix(in srgb, var(--cf-surface) 28%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.affix h5 {
+  margin: 0;
+  padding: 0.2rem 0 0.35rem;
+  color: var(--cf-muted);
+  font-weight: 720;
+  letter-spacing: 0.14em;
+}
+
+.affix ul {
+  margin: 0;
+}
+
+.affix ul li {
+  margin: 0.18rem 0;
+}
+
+.affix ul li a {
+  display: block;
+  padding: 0.14rem 0.35rem;
+  border-radius: 0.55rem;
+}
+
+.affix ul li a:hover,
+.affix ul li a:focus-visible {
+  background: color-mix(in srgb, var(--cf-coral) 12%, transparent);
+}
+
+footer.border-top {
+  border-color: var(--cf-border) !important;
+  background: color-mix(in srgb, var(--cf-surface) 68%, transparent) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@media (max-width: 767.98px) {
+  article { padding: 1.35rem; border-radius: var(--cf-radius-lg); }
+  .content { padding-inline: 0.5rem; }
+  .sidetoc { border-radius: var(--cf-radius-md); }
+}
+
+@media (min-width: 768px) {
+  #navbar > .navbar-nav > .nav-item > .dropdown-menu {
+    min-width: 15rem;
+    width: max-content;
+    max-width: min(34rem, calc(100vw - 2rem));
+  }
+
+  #navbar > .navbar-nav > .nav-item > .dropdown-menu .nav-link {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Adapt the shared DocFX theme to static help and versioned routes. */
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-padding-top: 6rem;
+}
+html[data-bs-theme='light'] {
+    --cf-mint-deep: #00665c;
+    --cf-violet: #5634ba;
+    --cf-coral: #ac274b;
+}
+body {
+    margin: 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+button,
+summary {
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+button {
+    border: 0;
+    background: none;
+    font-size: 1.4rem;
+}
+.navbar,
+main.container-xxl {
+    margin: auto;
+    width: min(96%, 1480px);
+}
+.navbar {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.8rem 1rem;
+}
+.navbar-brand {
+    margin-inline-end: auto;
+}
+details {
+    position: relative;
+}
+details div {
+    position: absolute;
+    inset-inline-end: 0;
+    background: var(--cf-surface-strong);
+    border: 1px solid var(--cf-border);
+    border-radius: 14px;
+    padding: 1rem;
+    width: 11rem;
+    box-shadow: var(--cf-shadow);
+}
+details a,
+.rail a,
+.affix a {
+    display: block;
+    padding: 0.4rem;
+    color: var(--cf-mint-deep);
+}
+main.container-xxl {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 3.6fr) minmax(
+            170px,
+            1fr
+        );
+    gap: 2%;
+    align-items: start;
+    padding: 2rem 0;
+}
+.rail,
+.affix {
+    position: sticky;
+    top: 6rem;
+    max-height: 78vh;
+    overflow: auto;
+}
+.nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+input {
+    width: 100%;
+    padding: 0.6rem;
+    font: inherit;
+}
+article h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.18;
+}
+article img {
+    max-width: 100%;
+    border-radius: 16px;
+}
+pre,
+code {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+pre {
+    white-space: pre-wrap;
+}
+footer {
+    padding: 2rem;
+    text-align: center;
+}
+:lang(ar) {
+    letter-spacing: normal;
+}
+@media (max-width: 1050px) {
+    main.container-xxl {
+        grid-template-columns: 1fr 3fr;
+    }
+    article {
+        grid-column: 2;
+        grid-row: 1/3;
+        min-width: 0;
+    }
+    .rail,
+    .affix {
+        position: static;
+        max-height: none;
+    }
+}
+@media (max-width: 760px) {
+    header.bg-body {
+        position: relative;
+    }
+    .navbar {
+        gap: 0.8rem;
+        padding: 0.6rem;
+    }
+    details div {
+        position: fixed;
+        inset: 7rem auto auto 5%;
+        width: 90%;
+    }
+    main.container-xxl {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 0.6rem;
+    }
+    .rail,
+    .affix,
+    article {
+        width: 100%;
+    }
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    article {
+        padding: 1rem;
+    }
+    .affix {
+        order: 1;
+    }
+}
+</style><script>const root = document.documentElement
+function applyTheme(value) {
+    root.dataset.bsTheme =
+        value ||
+        (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
+}
+applyTheme()
+try {
+    applyTheme(localStorage.getItem('mp-theme'))
+} catch {
+    /* Storage is optional. */
+}
+
+addEventListener('DOMContentLoaded', () => {
+    const button = document.querySelector('header button')
+    button.hidden = false
+    button.onclick = () => {
+        applyTheme(root.dataset.bsTheme === 'dark' ? 'light' : 'dark')
+        try {
+            localStorage.setItem('mp-theme', root.dataset.bsTheme)
+        } catch {
+            /* Session only. */
+        }
+    }
+    const menus = document.querySelectorAll('details')
+    function closeMenus(event) {
+        for (const menu of menus) {
+            if (!menu.open || (event && menu.contains(event.target))) continue
+            menu.open = false
+            if (!event) menu.querySelector('summary').focus()
+        }
+    }
+    document.addEventListener('click', closeMenus)
+    const input = document.querySelector('input')
+    const results = input.nextElementSibling
+    const sections = JSON.parse(document.getElementById('sections').textContent)
+    input.parentElement.hidden = false
+    input.oninput = () => {
+        const query = input.value.trim().toLowerCase()
+        results.replaceChildren()
+        if (!query) return
+        for (const { text, title, href } of sections) {
+            if (!text.toLowerCase().includes(query)) continue
+            const link = document.createElement('a')
+            link.href = href
+            link.textContent = title
+            results.append(link)
+        }
+        if (!results.childElementCount)
+            results.textContent = results.dataset.empty
+    }
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeMenus()
+            input.value = ''
+            results.replaceChildren()
+        }
+    })
+})
+</script></head>
+<body><header class="bg-body"><nav class="navbar">
+<a class="navbar-brand" href="/ar/">← MirrorPulse</a>
+<details><summary>المعاينة القادمة</summary><div><a href="/mp/ar/">المعاينة القادمة</a></div></details>
+<details><summary>العربية</summary><div><a href="/mp/en/">English</a> <a href="/mp/zh/">中文</a> <a href="/mp/ar/">العربية</a> <a href="/mp/es/">Español</a> <a href="/mp/fr/">Français</a> <a href="/mp/ru/">Русский</a></div></details>
+<a href="https://github.com/mirrorpulse/MirrorPulse">GitHub</a>
+<button hidden aria-label="المظهر">◐</button>
+</nav></header>
+<main class="container-xxl">
+<div class="rail"><div class="sidefilter" hidden>
+<input type="search" class="form-control" placeholder="ابحث في المساعدة" aria-label="ابحث في المساعدة">
+<div role="status" data-empty="لا توجد نتائج"></div></div>
+<nav class="sidetoc toc"><ul class="nav"><li><a href="/mp/ar/">بدء الاستخدام</a></li><li><a href="/mp/ar/editions/">نسخة مخصصة</a></li><li><a href="/mp/ar/engineering/">دليل المطور</a></li></ul></nav></div>
+<article><h1>بدء استخدام MirrorPulse</h1>
 <p>ثبّت الإصدار المناسب لجهازك الذي يعمل بنظام Windows 11، ثم افتحه من قائمة «ابدأ».
 راجع <a href="/ar/download/">إصدارات Windows والبُنى المدعومة</a>.</p>
 <ol>
@@ -29,17 +687,17 @@ h1,h2{line-height:1.24;margin-top:1.6em}
 «الإعدادات». أبقِ التغييرات التي لم تُزامَن في مكانها وراجع المعاينة قبل التأكيد.</p>
 <p>اختر لغة العرض من «الإعدادات»، ثم أعد فتح التطبيق. يمكنك أيضًا تشغيل
 <code>mp --language ar-SA --help</code> أو <code>mp status</code> في PowerShell.
-راجع <a href="https://github.com/mirrorpulse/MirrorPulse/blob/84f34c83bbfe71530e7f43afe4a648368e305209/docs/cli.md">مرجع سطر الأوامر</a> للاطّلاع على الصيغة وخطوات الاسترداد.</p>
-<h2>تثبيت مهايئ موقّع</h2>
+راجع <a href="https://github.com/mirrorpulse/MirrorPulse/blob/d6e4a9039dbd311bc81bbea440d65c056bcd8666/docs/cli.md">مرجع سطر الأوامر</a> للاطّلاع على الصيغة وخطوات الاسترداد.</p>
+<h2 id="تثبيت-مهايئ-موق-ع">تثبيت مهايئ موقّع</h2>
 <p>افتح <strong>الإعدادات ← تثبيت مهايئ</strong> واختر الحزمة. تُرفض الحزم غير الموقّعة. عند إضافة ناشر جديد، اختر مفتاحه العام وتحقّق من معرّف المهايئ والناشر والغرض وبصمة المفتاح عبر قناة مستقلة. يمكن للعملية الوصول إلى الملفات والشبكة باستخدام حسابك في Windows. بعد التحقّق، امنح الثقة ثم أكّد التثبيت بشكل منفصل.</p>
 <p>يمكنك سحب الثقة من قائمة الناشرين لمنع عمليات التشغيل الجديدة في هذه النسخة. عطّل عمليات النشر النشطة بشكل منفصل. بعد تثبيت التحديث، يحتفظ كل نشر بإصداره حتى تغيّره في <strong>المهايئات</strong>.</p>
-<h2>إذا تعذّر بدء التشغيل</h2>
+<h2 id="إذا-تعذ-ر-بدء-التشغيل">إذا تعذّر بدء التشغيل</h2>
 <p>أبقِ التطبيق مثبّتًا واترك الملفات في مكانها. إذا كان برنامج آخر يقفل الملف
 <code>config.json</code> فأغلق ذلك البرنامج. تأكد من أن التطبيق يستطيع القراءة من مجلد
 بياناته والكتابة فيه. إذا امتلأ القرص، فحرّر مساحة خارج هذا المجلد. اختر
 <strong>تحديث</strong> في النافذة نفسها. إذا استمرت المشكلة، فأرسل إلى فريق الدعم رمز
 الخطأ وإصدار التطبيق فقط. احتفظ بإعداداتك ونسخك الاحتياطية لنفسك.</p>
-<h2>فحص المزامنة دون تغيير الملفات</h2>
+<h2 id="فحص-المزامنة-دون-تغيير-الملفات">فحص المزامنة دون تغيير الملفات</h2>
 <p>افتح التطبيق ثم PowerShell بحساب Windows نفسه. استبدل <code>mp</code> بالاسم المستعار للإصدار المخصص. ابحث عن التسمية الواردة في قائمة الجذور داخل مجلد المزامنة. لكل عملية نشر مجلد فرعي حتى لو كانت الوحيدة. احتفظ بالنتائج لنفسك.</p>
 <pre><code class="language-powershell">mp --json --no-start host status
 $LASTEXITCODE
@@ -50,8 +708,11 @@ $LASTEXITCODE
 </code></pre>
 <p>اقرأ رمز الخروج بعد كل أمر مباشرة. يعني 0 نجاح الاستعلام. عند 3 تحقق من تشغيل المضيف، وعند 5 جدّد بيانات الاعتماد في نموذج النشر، وعند 6 راجع صلاحيات المصدر، وعند 11 افحص العملية الأصلية قبل تكرارها. عند انقطاع الشبكة احتفظ بالتعديلات وانتظر عودة الاتصال لفتح الملفات المتوفرة عبر الإنترنت فقط.</p>
 <p>قارن المسار والنشر والإصدارات. يعيد <code>Retry</code> العملية الأصلية. يحتفظ <code>DeleteLocal</code> بنسخة للاسترداد ويترك الخادم دون تغيير. يؤثر <code>DeleteRemote</code> في الأجهزة الأخرى. إذا تعذر اختيار إجراء فاقرأ السبب واحتفظ بالنسختين. لا تؤكد مراجعة مختلفة.</p>
-<h2>التحديث والترحيل وإلغاء التثبيت</h2>
+<h2 id="التحديث-والترحيل-وإلغاء-التثبيت">التحديث والترحيل وإلغاء التثبيت</h2>
 <p>أنشئ نسخة احتياطية منفصلة ثم حدّث الإصدار نفسه دون إزالته. افحص كل عملية نشر بعد تغيير إصدار المحوّل. إذا فشل الترحيل فتوقف واحتفظ بقاعدة البيانات وسجلاتها معًا. حافظ على سرية بيانات الاعتماد والتشخيص. تتلقى الخدمات المهيأة وحدها الملفات المتزامنة. لا يرسل MirrorPulse بيانات قياس الاستخدام.</p>
 <p>أعد توصيل المصادر وأكمل العمليات وأغلق المحررات. اختر التحضير لإلغاء التثبيت في الإعدادات. تحقق من فتح الملفات محليًا قبل إزالة الإصدار من إعدادات Windows. للفصل المؤقت راجع المعاينة أولًا. يؤدي تحرير الملفات المتحقّق منها والمتاحة عبر الإنترنت فقط إلى إزالة العناصر النائبة المحلية مع إبقاء المحتوى البعيد. لا تعدّل الملفات قبل إعادة التحميل. إذا تعذر التحقق فاحتفظ بالنسختين واتصل بالدعم.</p>
-<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/84f34c83bbfe71530e7f43afe4a648368e305209/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
-</main></html>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/d6e4a9039dbd311bc81bbea440d65c056bcd8666/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
+</article>
+<aside class="affix"><strong>في هذه الصفحة</strong><a href="#تثبيت-مهايئ-موق-ع">تثبيت مهايئ موقّع</a><a href="#إذا-تعذ-ر-بدء-التشغيل">إذا تعذّر بدء التشغيل</a><a href="#فحص-المزامنة-دون-تغيير-الملفات">فحص المزامنة دون تغيير الملفات</a><a href="#التحديث-والترحيل-وإلغاء-التثبيت">التحديث والترحيل وإلغاء التثبيت</a></aside></main>
+<footer class="border-top">MirrorPulse Team · <bdi>d6e4a903</bdi></footer>
+<script type="application/json" id="sections">[{"href":"/mp/ar/","title":"بدء الاستخدام","text":"بدء استخدام MirrorPulse ثبّت الإصدار المناسب لجهازك الذي يعمل بنظام Windows 11، ثم افتحه من قائمة «ابدأ». راجع إصدارات Windows والبُنى المدعومة . افتح «البدء السريع» وراجع المكان الذي ستظهر فيه الملفات في مستكشف الملفات. إذا تخطيت الإعداد، يمكنك العودة إليه من «الإعدادات». للتجربة الأولى دون اتصال، اختر موصّل المجلدات المحلية. استخدم مجلدًا اختباريًا خارج مجلد مزامنة MirrorPulse. اكتب اسم العرض في المستكشف، ثم راجع الإعدادات واحفظها. لاستخدام WebDAV أو SMB، أدخل عنوان الخادم وبيانات الاعتماد التي يوفرها مزوّد التخزين. انتظر انتهاء الفحص الأول. عندما يصبح زر الفتح في المستكشف متاحًا، افتح الاتصال واقرأ ملفًا اختباريًا. احفظ تعديلًا صغيرًا وتحقق من ظهوره في المجلد المصدر. إذا احتاج الاتصال إلى مراجعة، افتح إعداداته من الصفحة الرئيسية أو صفحة الموصّلات. انقر على أيقونة MirrorPulse في منطقة الإعلام لإعادة فتح النافذة. تستمر المزامنة بعد إغلاقها. لإيقاف هذا الإصدار، اختر الخروج وإيقاف المزامنة من «الإعدادات». يمكنك اختيار تشغيل التطبيق عند تسجيل الدخول إلى Windows. راجع الملفات المتأثرة والخيارات المتاحة في صفحة التعارضات. قارن الإصدار المحلي بالإصدار البعيد قبل اختيار الحل. قبل فصل مجلد المزامنة، عاين إزالة العناصر النائبة في «الإعدادات». أبقِ التغييرات التي لم تُزامَن في مكانها وراجع المعاينة قبل التأكيد. اختر لغة العرض من «الإعدادات»، ثم أعد فتح التطبيق. يمكنك أيضًا تشغيل mp --language ar-SA --help أو mp status في PowerShell. راجع مرجع سطر الأوامر للاطّلاع على الصيغة وخطوات الاسترداد."},{"href":"/mp/ar/#تثبيت-مهايئ-موق-ع","title":"تثبيت مهايئ موقّع","text":"تثبيت مهايئ موقّع افتح الإعدادات ← تثبيت مهايئ واختر الحزمة. تُرفض الحزم غير الموقّعة. عند إضافة ناشر جديد، اختر مفتاحه العام وتحقّق من معرّف المهايئ والناشر والغرض وبصمة المفتاح عبر قناة مستقلة. يمكن للعملية الوصول إلى الملفات والشبكة باستخدام حسابك في Windows. بعد التحقّق، امنح الثقة ثم أكّد التثبيت بشكل منفصل. يمكنك سحب الثقة من قائمة الناشرين لمنع عمليات التشغيل الجديدة في هذه النسخة. عطّل عمليات النشر النشطة بشكل منفصل. بعد تثبيت التحديث، يحتفظ كل نشر بإصداره حتى تغيّره في المهايئات ."},{"href":"/mp/ar/#إذا-تعذ-ر-بدء-التشغيل","title":"إذا تعذّر بدء التشغيل","text":"إذا تعذّر بدء التشغيل أبقِ التطبيق مثبّتًا واترك الملفات في مكانها. إذا كان برنامج آخر يقفل الملف config.json فأغلق ذلك البرنامج. تأكد من أن التطبيق يستطيع القراءة من مجلد بياناته والكتابة فيه. إذا امتلأ القرص، فحرّر مساحة خارج هذا المجلد. اختر تحديث في النافذة نفسها. إذا استمرت المشكلة، فأرسل إلى فريق الدعم رمز الخطأ وإصدار التطبيق فقط. احتفظ بإعداداتك ونسخك الاحتياطية لنفسك."},{"href":"/mp/ar/#فحص-المزامنة-دون-تغيير-الملفات","title":"فحص المزامنة دون تغيير الملفات","text":"فحص المزامنة دون تغيير الملفات افتح التطبيق ثم PowerShell بحساب Windows نفسه. استبدل mp بالاسم المستعار للإصدار المخصص. ابحث عن التسمية الواردة في قائمة الجذور داخل مجلد المزامنة. لكل عملية نشر مجلد فرعي حتى لو كانت الوحيدة. احتفظ بالنتائج لنفسك. mp --json --no-start host status $LASTEXITCODE mp --json --no-start root list $LASTEXITCODE mp --json --no-start conflict list $LASTEXITCODE اقرأ رمز الخروج بعد كل أمر مباشرة. يعني 0 نجاح الاستعلام. عند 3 تحقق من تشغيل المضيف، وعند 5 جدّد بيانات الاعتماد في نموذج النشر، وعند 6 راجع صلاحيات المصدر، وعند 11 افحص العملية الأصلية قبل تكرارها. عند انقطاع الشبكة احتفظ بالتعديلات وانتظر عودة الاتصال لفتح الملفات المتوفرة عبر الإنترنت فقط. قارن المسار والنشر والإصدارات. يعيد Retry العملية الأصلية. يحتفظ DeleteLocal بنسخة للاسترداد ويترك الخادم دون تغيير. يؤثر DeleteRemote في الأجهزة الأخرى. إذا تعذر اختيار إجراء فاقرأ السبب واحتفظ بالنسختين. لا تؤكد مراجعة مختلفة."},{"href":"/mp/ar/#التحديث-والترحيل-وإلغاء-التثبيت","title":"التحديث والترحيل وإلغاء التثبيت","text":"التحديث والترحيل وإلغاء التثبيت أنشئ نسخة احتياطية منفصلة ثم حدّث الإصدار نفسه دون إزالته. افحص كل عملية نشر بعد تغيير إصدار المحوّل. إذا فشل الترحيل فتوقف واحتفظ بقاعدة البيانات وسجلاتها معًا. حافظ على سرية بيانات الاعتماد والتشخيص. تتلقى الخدمات المهيأة وحدها الملفات المتزامنة. لا يرسل MirrorPulse بيانات قياس الاستخدام. أعد توصيل المصادر وأكمل العمليات وأغلق المحررات. اختر التحضير لإلغاء التثبيت في الإعدادات. تحقق من فتح الملفات محليًا قبل إزالة الإصدار من إعدادات Windows. للفصل المؤقت راجع المعاينة أولًا. يؤدي تحرير الملفات المتحقّق منها والمتاحة عبر الإنترنت فقط إلى إزالة العناصر النائبة المحلية مع إبقاء المحتوى البعيد. لا تعدّل الملفات قبل إعادة التحميل. إذا تعذر التحقق فاحتفظ بالنسختين واتصل بالدعم. CLI · MirrorPulse Issues"},{"href":"/mp/ar/editions/","title":"نسخة مخصصة","text":"إنشاء أول إصدار مخصص استخدم جهاز اختبار مؤقتًا بمعمارية ARM64 ونظام Windows 11 24H2 أو أحدث وحسابًا نظيفًا. التقط لقطة للجهاز الافتراضي. تجنب الأجهزة التي تزامن مجلدات شخصية. هوية المثال للاختبار فقط فلا توزعها."},{"href":"/mp/ar/editions/#1-git-powershell-7","title":"1 · Git + PowerShell 7","text":"1 · Git + PowerShell 7 ثبّت Git for Windows وPowerShell 7. افتح PowerShell 7 من قائمة ابدأ. نفّذ الكتل بالترتيب وتوقف عند أول خطأ. إن كان المجلد موجودًا فاختر مسارًا قصيرًا آخر فارغًا. يعرض السطر الأخير إصدار ‎.NET SDK المطلوب بدقة. git --version git clone --branch develop https://github.com/mirrorpulse/MirrorPulse.git C:\\MP if ($LASTEXITCODE) { throw &#39;git clone&#39; } Set-Location C:\\MP (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version"},{"href":"/mp/ar/editions/#2-net-sdk-msix","title":"2 · .NET SDK + MSIX","text":"2 · .NET SDK + MSIX ثبّت ذلك الإصدار لنظام Windows ARM64 وثبّت Windows SDK بأدوات حزم MSIX وحزمة تطوير تطبيقات Windows من Visual Studio Installer. أعد فتح PowerShell 7 وتحقق من تطابق الإصدارات. تنشئ الأوامر نسخة للعمل وتنسخ كل الصور. Set-Location C:\\MP $ErrorActionPreference = &#39;Stop&#39; if ((dotnet --version) -ne (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version) { throw &#39;SDK&#39; } New-Item -ItemType Directory -Path artifacts\\brand Copy-Item docs\\editions\\Sample.props artifacts\\brand\\Sample.props Copy-Item src\\MirrorPulse.App\\Assets artifacts\\brand\\EditionAssets -Recurse notepad.exe artifacts\\brand\\Sample.props"},{"href":"/mp/ar/editions/#3-sample-props","title":"3 · Sample.props","text":"3 · Sample.props في مستكشف الملفات اختر عرض ← إظهار ← ملحقات أسماء الملفات. افتح الملف الموضح بالمفكرة واحتفظ بالامتداد ‎.props. يقابل كل صف عنصر XML. غيّر النص بين الوسمين فقط. اترك المثال كما هو في أول محاولة. قارن إعدادات الإصدار العادي بقيم المثال. C:\\MP\\artifacts\\brand\\Sample.props XML MirrorPulse Sample Drive المعرف الداخلي · MirrorPulseEditionId standard sample-drive اسم النافذة · MirrorPulseEditionName MirrorPulse Sample Drive الأمر بلا ‎.exe · MirrorPulseEditionCommand mp sample-drive موفر المستكشف · MirrorPulseEditionProviderId d194eacd-c38c-49df-a238-49871f9c8d1b 7e2494ee-f27a-44cd-a564-15dc2eee476e هوية MSIX · MirrorPulseEditionPackageName 0B72358D-6DC9-479D-8C28-F0232B42A0B3 MirrorPulse.SampleDrive موضوع الشهادة · MirrorPulseEditionPublisher CN=AppPublisher CN=AppPublisher اسم الناشر · MirrorPulseEditionPublisherName AppPublisher MirrorPulse Team مجلد الصور · MirrorPulseEditionAssetsDirectory src/MirrorPulse.App/Assets EditionAssets التنقل المباشر · MirrorPulseEditionDirectAdapter false false إصدار الحزمة · MirrorPulseEditionPackageVersion 1.0.0.0 1.0.0.0 → 1.0.1.0 المحوّل المضمن · MirrorPulseEditionDefaultAdapter Local + WebDAV + SMB 0 → Local لعلامتك اختر معرفات وأمرًا وناشرًا خاصًا بك. أنشئ معرف الموفر مرة واحدة باستخدام [guid]::NewGuid() واحتفظ به عند التحديث. يستخدم المثال ناشرًا تجريبيًا. استبدل الصور التسع مع الحفاظ على الأسماء والتنسيقات والأبعاد. احفظ نسخة من الملف الأصلي. ابدأ المعرف بحرف لاتيني صغير واستخدم حروفًا صغيرة وأرقامًا تفصل بين مجموعاتها شرطة واحدة بحد أقصى 48 محرفًا. تجنب القيمتين المحجوزتين standard و mp . يتكون اسم الحزمة من 3 إلى 50 حرفًا من ASCII أو أرقام أو نقاط أو شرطات. طابق Publisher مع موضوع الشهادة. الصفان الأخيران اختياريان. ضع الإصدار في PropertyGroup والمحوّل في ItemGroup وفق الدليل الهندسي. تتطلب الحزمة الثانية التنقل العادي. مرّر لأسفل لحفظ النموذج."},{"href":"/mp/ar/editions/#4-البناء-دون-تثبيت","title":"4 · البناء دون تثبيت","text":"4 · البناء دون تثبيت $profilePath = (Resolve-Path .\\artifacts\\brand\\Sample.props).Path $rid = &#39;win-arm64&#39; $output = Join-Path $PWD &quot;artifacts\\brand\\$rid&quot; $brand = @(&quot;-p:MirrorPulseEditionProfile=$profilePath&quot;, &quot;-p:ArtifactsPath=$output&quot;) pwsh ./eng/restore-adapter-sdk.ps1 if ($LASTEXITCODE) { throw &#39;SDK restore&#39; } dotnet restore MirrorPulse.sln --locked-mode @brand if ($LASTEXITCODE) { throw &#39;restore&#39; } dotnet build src/MirrorPulse.App/MirrorPulse.App.csproj -c Release -r $rid --no-restore @brand if ($LASTEXITCODE) { throw &#39;build&#39; } &quot;OK $output&quot; تحقق من نجاح العملية في السطر الأخير. تبقى النتائج في مجلد العلامة. عند فشل الاستعادة افحص الشبكة وإصدار SDK. إذا فقدت أيقونة فأعد مجلد الصور كله. عند خطأ الهوية أعد الملف وغيّر حقلًا واحدًا في كل مرة. أبقِ فحوص التوقيع وقفل التبعيات مفعلة."},{"href":"/mp/ar/editions/#5-تجربة-الإصدارين","title":"5 · تجربة الإصدارين","text":"5 · تجربة الإصدارين استخدم مشغّل Windows ARM64 مستضافًا ونظيفًا في مستودع موثوق مفعّل فيه Actions. افتح Actions ثم Installed edition coexistence ثم Run workflow. اختر الفرع المراجَع. شغّل أول مرة مع signed direct Local وحده ثم مرة ثانية مع standard first use وحده. اترك بقية الخيارات معطلة. يستخدم كل تشغيل المثال المحفوظ في المستودع دون تعديلاتك المحلية. يضيف الأول حزمة Local موقعة واحدة ويفعّل التنقل المباشر. Installed edition coexistence · verify_signed_direct_local / verify_standard_first_use ينشئ المشغّل شهادة مؤقتة لتوقيع التعليمات البرمجية باسم CN=AppPublisher ويثق بها على جهاز الاختبار ويبني حزمتَي MSIX ويثبتهما ويتحقق من استقلال الأسماء المستعارة والأيقونات والجذور. يحدّث الاختبار الأول الإصدارين ويزيل العادي ثم يعيد تثبيته مع فحص النشر المخصص. تزيل عملية التنظيف الحزم والشهادة. نزّل الملف المذكور وتأكد من أن كلا المؤشرين true وقارن الإصدارات. عند الفشل راجع phase وأصلح السبب ثم أعد التجربة على جهاز نظيف. edition-coexistence-arm64/edition-coexistence.json · verified · cleanedUp · directLocal.upgrade · standardUpgrade"},{"href":"/mp/ar/editions/#6-mirrorpulse-sample-drive","title":"6 · MirrorPulse + Sample Drive","text":"6 · MirrorPulse + Sample Drive في البدء السريع اختر Local ومجلدًا مؤقتًا خارج الجذرين. احفظ تسمية فريدة وافتح المجلد في المستكشف. يظل المجلد الفرعي باسمه حتى في الوضع المباشر. أكمل المزامنة وحضّر لإلغاء التثبيت من الإعدادات وافحص الملفات المحلية. أزل الإصدار المطلوب وحده من إعدادات Windows ← التطبيقات ← التطبيقات المثبتة. تحقق من الاسم الآخر وملف الاختبار. استعد اللقطة إن فشل التنظيف. الدليل الهندسي · CLI"},{"href":"/mp/ar/engineering/","title":"دليل المطور","text":"الدليل الهندسي · MirrorPulse إنشاء أول إصدار مخصص · Sample.props يحتوي ملف التعريف على تعليمات بناء. راجعه قبل الاستيراد. حافظ على الهوية ومعرف GUID والناشر والاسم المستعار. ارفع رقم الإصدار المكون من أربعة أجزاء عند التحديث. افصل مجلدات الإخراج لكل إصدار ومعمارية. غيّر بيئة التشغيل في الأوامر الأولى لبناء الهدفين. تحقق من كل حزمة موقعة على معماريتها. Directory.Build.props → src/MirrorPulse.App/MirrorPulse.EditionPackaging.targets · win-x64 / win-arm64"},{"href":"/mp/ar/engineering/#mirrorpulseeditiondirectadapter","title":"MirrorPulseEditionDirectAdapter","text":"MirrorPulseEditionDirectAdapter للتنقل المباشر اضبط الخيار على true وأضف المجموعة قبل وسم إغلاق Project. استخدم مسارًا مطلقًا لحزمة موثقة واترك توقيعها بجانبها. أعد الخيار إلى false قبل إضافة محوّل ثانٍ. تعلن كل حزمة جذرًا واحدًا وتسمح بعدة عمليات نشر مستقلة. &lt;ItemGroup&gt; &lt;MirrorPulseEditionDefaultAdapter Include=&quot;C:\\MP\\artifacts\\brand\\local.mpadapter&quot; AdapterId=&quot;com.mirrorpulse.adapter.local&quot; /&gt; &lt;/ItemGroup&gt;"},{"href":"/mp/ar/engineering/#arm64-msix","title":"ARM64 · MSIX","text":"ARM64 · MSIX للتجربة المحلية افتح PowerShell 7 كمسؤول من جذر المستودع على جهاز ARM64 مؤقت فقط. ثبّت GitHub CLI وسجّل الدخول لتنزيل الإصدارات العامة. راجع البرامج النصية قبل الوثوق بالشهادة. استخدم نسخة نظيفة بلا بيانات شخصية. تستعمل التجربة ملف المستودع. للتوزيع بعلامتك استخدم هويتك ومخزن شهاداتك وملفًا مراجعًا. Set-Location C:\\MP $ErrorActionPreference = &#39;Stop&#39; gh auth status if ($LASTEXITCODE) { throw &#39;GitHub CLI&#39; } ./eng/restore-adapter-sdk.ps1 ./eng/resolve-official-adapter-releases.ps1 $id = &#39;com.mirrorpulse.adapter.local&#39; $dir = &#39;artifacts/edition-local&#39; ./eng/aggregate-official-adapters.ps1 -ReleaseLockPath artifacts/official-adapter-releases.json -OutputDirectory $dir -AdapterIds $id $entries = @(Get-Content &quot;$dir/official-adapters.manifest.json&quot; -Raw | ConvertFrom-Json | Where-Object adapterId -CEQ $id) if ($entries.Count -ne 1) { throw &#39;Local&#39; } $package = Join-Path &quot;$dir/$id&quot; $entries[0].package ./eng/verify-edition-coexistence.ps1 -ExpectedArchitecture Arm64 -EvidencePath artifacts/edition-coexistence.json -DirectLocalPackagePath $package -DirectLocalPackageSha256 $entries[0].packageSha256 $result = Get-Content artifacts/edition-coexistence.json -Raw | ConvertFrom-Json if (!$result.verified -or !$result.cleanedUp -or !$result.standardStillRunningAfterCustomUninstall) { throw &#39;Lifecycle&#39; } $result.directLocal.upgrade $result.standardUpgrade افحص البيان والاسم المستعار والصور وبصمة الحزمة. اختبر بدء التشغيل وحفظ الإعدادات وعزل بيانات الاعتماد. لا تنسخ الفهرس بين الإصدارين. عند فشل التحديث احتفظ بالبيانات والهوية المثبتة وانشر إصلاحًا برقم أعلى. استعد لقطة الجهاز لعكس التجربة. CLI · Windows"}]</script></body></html>
