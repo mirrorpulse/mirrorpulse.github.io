@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#08121e" />
     <meta name="description" content="Connect your storage to File Explorer on Windows with MirrorPulse." />
     <link rel="icon" href="/mirrorpulse.png" /><title>MirrorPulse</title>
+  <script>
+      const root = document.documentElement
+      let preference
+      try { preference = localStorage.getItem('mp-theme') } catch {}
+      if (preference) root.setAttribute('data-choice','')
+      if (preference === 'light' || (!preference && matchMedia('(prefers-color-scheme:light)').matches)) root.classList.add('light')
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -9,7 +9,10 @@ function check(path){
   assert(html.includes('<h1'),path)
   for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
     assert(!url.includes('..')&&!url.startsWith('//'))
-    assert(existsSync('dist'+url+(url.endsWith('/')?'index.html':'')),path+' → '+url)
+    const [pathname, fragment] = url.split('#')
+    const file = 'dist'+pathname+(pathname.endsWith('/')?'index.html':'')
+    assert(existsSync(file),path+' → '+url)
+    if(fragment) assert(readFileSync(file,'utf8').includes('id="'+decodeURIComponent(fragment)+'"'),url)
   }
   return html
 }

@@ -18,7 +18,9 @@ for (const route of routes) {
     const key = lang||'en'
     const {tag,intro,title}=copy[key]
     const name = route ? route==='404'?pages[key].missing:pages[key][route] : title
-    const markup = index.replace('<html lang="en">','<html lang="'+tag+'" dir="'+(key==='ar'?'rtl':'ltr')+'">')
+    const description = (route ? name+' · ' : '') + intro.replaceAll('"','&quot;')
+    const markup = index
+      .replace('</head>','<meta property="og:title" content="'+name+' · MirrorPulse"><meta property="og:type" content="website"><meta property="og:url" content="'+address(key)+'"><meta property="og:description" content="'+description+'"><meta property="og:image" content="'+origin+'/explorer.png"></head>').replace('<html lang="en">','<html lang="'+tag+'" dir="'+(key==='ar'?'rtl':'ltr')+'">')
       .replace(/<title>.*<\/title>/,'<title>'+name+' · MirrorPulse</title>')
       .replace(/<meta name="description".*\/>/,'<meta name="description" content="'+intro.replaceAll('"','&quot;')+'">')
       .replace('</head>',(route==='404'?'<meta name="robots" content="noindex">':alternates+'<link rel="canonical" href="'+address(key)+'">')+'</head>')
