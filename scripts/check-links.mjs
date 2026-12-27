@@ -34,3 +34,19 @@ for(const lang of langs){
 }
 for(const path of ['/','/privacy/','/support/','/404/'])check(path)
 assert.equal(load('/404/'),readFileSync('dist/404.html','utf8'))
+
+// DocFX resolves its theme, TOC and search data relative to each article.
+// A valid manifest alone cannot detect a misplaced relative reference.
+if (existsSync('dist/mp/toc.json')) {
+  const index = JSON.parse(readFileSync('dist/mp/index.json','utf8'))
+  for(const lang of langs) for(const part of ['', 'editions/', 'engineering/']){
+    const path = '/mp/'+lang+'/'+part
+    const html = load(path)
+    assert(Object.hasOwn(index,lang+'/'+part+'index.html'),path)
+    assert(html.includes('href="https://mirrorpulse.github.io/'+lang+'/"'),path)
+    for(const [,ref] of html.matchAll(/(?:href|src)="(\.[^"]*)"/g)){
+      const target = new URL(ref,'https://mirrorpulse.github.io'+path)
+      assert(target.pathname.startsWith('/mp/') && existsSync('dist'+target.pathname),path+' → '+ref)
+    }
+  }
+}
