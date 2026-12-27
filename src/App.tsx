@@ -92,7 +92,7 @@ export default function App({
   )
   return (
     <>
-      <header>
+      <header className={home ? undefined : 'floating'}>
         <nav aria-label={t.navigation}>
           <a href={url('')} className="brand">
             MirrorPulse
