@@ -1,672 +1,81 @@
-<!doctype html>
-<html lang="zh-CN" dir="ltr" data-bs-theme="light">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>快速入门 · MirrorPulse</title>
-<link rel="canonical" href="https://mirrorpulse.github.io/mp/zh/">
-<style>/* Adapted from mirrorpulse/adapter-sdk 929812a, eng/docs/template/public/main.css (Apache-2.0). */
-:root {
-  --cf-ink: #102034;
-  --cf-muted: #5b6c80;
-  --cf-surface: rgba(255, 255, 255, 0.72);
-  --cf-surface-strong: rgba(255, 255, 255, 0.9);
-  --cf-border: rgba(24, 50, 75, 0.12);
-  --cf-mint: #00a98f;
-  --cf-mint-deep: #00796b;
-  --cf-coral: #e85d75;
-  --cf-violet: #7257e8;
-  --cf-shadow: 0 24px 70px rgba(32, 52, 76, 0.14);
-  --cf-radius-xl: 28px;
-  --cf-radius-lg: 20px;
-  --cf-radius-md: 14px;
-  font-family: "Avenir Next", "Segoe UI Variable", "SF Pro Display", Inter, ui-sans-serif, system-ui, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>开始使用 MirrorPulse | MirrorPulse </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="开始使用 MirrorPulse | MirrorPulse ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/MirrorPulse/blob/develop/artifacts/docs/workspace/zh/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
 
-[data-bs-theme="dark"] {
-  --cf-ink: #f5fbff;
-  --cf-muted: #a6b6c8;
-  --cf-surface: rgba(18, 30, 48, 0.7);
-  --cf-surface-strong: rgba(19, 34, 53, 0.9);
-  --cf-border: rgba(205, 229, 255, 0.14);
-  --cf-mint: #65e6ca;
-  --cf-mint-deep: #9af8e4;
-  --cf-coral: #ff8fa2;
-  --cf-violet: #aa9bff;
-  --cf-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
-}
+      <script type="module" src="./../public/docfx.min.js"></script>
 
-html {
-  background:
-    radial-gradient(circle at 3% 2%, rgba(0, 169, 143, 0.15), transparent 28rem),
-    radial-gradient(circle at 98% 10%, rgba(232, 93, 117, 0.14), transparent 25rem),
-    #f5f8fc;
-}
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
 
-html[data-bs-theme="dark"] {
-  background:
-    radial-gradient(circle at 3% 2%, rgba(0, 169, 143, 0.2), transparent 30rem),
-    radial-gradient(circle at 98% 10%, rgba(114, 87, 232, 0.2), transparent 28rem),
-    #0b1422;
-}
+        <script type="module" src="../public/main.js"></script>
+  </head>
 
-body {
-  min-height: 100vh;
-  color: var(--cf-ink);
-  background: transparent;
-  font-family: inherit;
-  letter-spacing: -0.008em;
-}
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-xl" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="mp-home-link" href="https://mirrorpulse.github.io/zh/" aria-label="Back to MirrorPulse home" title="Back to MirrorPulse home"><span aria-hidden="true">MirrorPulse</span></a>
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Docs">
+            Docs
+          </a>
+          <button class="btn btn-lg d-xl-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
 
-header.bg-body {
-  position: sticky;
-  z-index: 10;
-  top: 0;
-  border-color: var(--cf-border) !important;
-  background: color-mix(in srgb, var(--cf-surface-strong) 78%, transparent) !important;
-  box-shadow: 0 8px 30px rgba(25, 45, 70, 0.06);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-}
+    <main class="container-xxl">
 
-.navbar-brand {
-  color: var(--cf-ink) !important;
-  font-weight: 760;
-  letter-spacing: -0.04em;
-}
+      <div class="content">
+        <div class="actionbar">
 
-.cf-github-link {
-  display: inline-flex !important;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  margin-inline: 0.3rem 0.45rem;
-  padding: 0.48rem !important;
-  border: 1px solid var(--cf-border);
-  border-radius: 999px;
-  color: var(--cf-ink) !important;
-  background: color-mix(in srgb, var(--cf-surface-strong) 72%, transparent);
-  box-shadow: 0 8px 20px rgba(31, 52, 78, 0.08);
-  text-decoration: none !important;
-  transition: transform 160ms ease, color 160ms ease, background 160ms ease;
-}
+          <nav id="breadcrumb"></nav>
+        </div>
 
-.cf-github-link svg {
-  width: 1.12rem;
-  height: 1.12rem;
-  fill: currentColor;
-}
+        <article data-uid="">
+<h1 id="开始使用-mirrorpulse">开始使用 MirrorPulse</h1>
 
-.cf-github-link:hover,
-.cf-github-link:focus-visible {
-  color: var(--cf-mint-deep) !important;
-  background: color-mix(in srgb, var(--cf-mint) 16%, var(--cf-surface-strong));
-  transform: translateY(-1px);
-}
-
-main.container-xxl {
-  max-width: 1500px;
-  padding-top: 1.5rem;
-}
-
-.content {
-  min-width: 0;
-  padding: 0 clamp(1rem, 3vw, 3.4rem) 4rem;
-}
-
-body[data-search] > .search-results {
-  width: 100%;
-  max-width: 1500px;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 3.4rem);
-}
-
-body[data-search] #search-results {
-  padding-bottom: 4rem;
-  color: var(--cf-ink);
-}
-
-body[data-search] #search-results > .search-list,
-body[data-search] #search-results > .sr-items,
-body[data-search] #search-results > nav {
-  width: 100%;
-  max-width: 1080px;
-  margin-inline: auto;
-}
-
-body[data-search] #search-results > .search-list {
-  margin: 0 auto;
-  padding: 1rem 0 0.8rem;
-  color: var(--cf-muted);
-  font-size: 0.95rem;
-}
-
-body[data-search] #search-results > .sr-items {
-  padding: clamp(1.2rem, 3vw, 2rem);
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-xl);
-  background: var(--cf-surface);
-  box-shadow: var(--cf-shadow);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-}
-
-body[data-search] #search-results .sr-item {
-  margin: 0;
-  padding: 1.2rem 0;
-  border-bottom: 1px solid var(--cf-border);
-}
-
-body[data-search] #search-results .sr-item:first-child { padding-top: 0; }
-body[data-search] #search-results .sr-item:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-body[data-search] #search-results .item-title {
-  font-size: 1.2rem;
-  font-weight: 720;
-}
-
-body[data-search] #search-results .item-href {
-  overflow-wrap: anywhere;
-  color: var(--cf-mint-deep);
-  font-size: 0.8rem;
-}
-
-body[data-search] #search-results .item-brief {
-  color: var(--cf-muted);
-  font-size: 0.9rem;
-}
-
-body[data-search] #search-results > nav {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.8rem;
-}
-
-body[data-search] #search-results .pagination {
-  display: flex;
-  gap: 0.45rem;
-  margin: 0;
-}
-
-body[data-search] #search-results .page-link {
-  min-width: 2.55rem;
-  border: 1px solid var(--cf-border);
-  border-radius: 999px;
-  color: var(--cf-ink);
-  background: var(--cf-surface-strong);
-  text-align: center;
-  box-shadow: none;
-}
-
-body[data-search] #search-results .page-link:hover,
-body[data-search] #search-results .page-link:focus-visible,
-body[data-search] #search-results .page-link.active {
-  border-color: color-mix(in srgb, var(--cf-mint) 55%, var(--cf-border));
-  color: #fff;
-  background: var(--cf-mint-deep);
-}
-
-body[data-search] #search-results .page-link.disabled {
-  opacity: 0.42;
-  pointer-events: none;
-}
-
-.breadcrumb-item-label {
-  color: var(--cf-muted);
-  font-weight: 620;
-}
-
-article {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.5rem, 4vw, 3.4rem);
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-xl);
-  background: var(--cf-surface);
-  box-shadow: var(--cf-shadow);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-}
-
-article::before {
-  position: absolute;
-  width: 14rem;
-  height: 14rem;
-  top: -8rem;
-  right: -5rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--cf-coral) 18%, transparent), transparent 68%);
-  content: "";
-  pointer-events: none;
-}
-
-article h1 {
-  max-width: 48rem;
-  margin-bottom: 1.8rem;
-  color: var(--cf-ink);
-  font-size: clamp(2.35rem, 5vw, 4rem);
-  font-weight: 780;
-  letter-spacing: -0.065em;
-  line-height: 1.02;
-}
-
-article h2 {
-  margin-top: 2.6rem;
-  color: var(--cf-ink);
-  font-weight: 730;
-  letter-spacing: -0.045em;
-}
-
-article h3,
-article h4 { color: var(--cf-ink); font-weight: 700; }
-
-article a,
-.toc a,
-.navbar a {
-  color: var(--cf-mint-deep);
-  font-weight: 600;
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.18em;
-}
-
-article a:hover,
-article a:focus-visible,
-.toc a:hover,
-.toc a:focus-visible {
-  color: var(--cf-coral);
-}
-
-article code {
-  padding: 0.18em 0.4em;
-  border: 1px solid var(--cf-border);
-  border-radius: 0.55em;
-  color: var(--cf-violet);
-  background: color-mix(in srgb, var(--cf-violet) 9%, var(--cf-surface-strong));
-}
-
-article pre {
-  padding: 1.15rem 1.25rem;
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-lg);
-  background: color-mix(in srgb, #10233b 92%, var(--cf-violet));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 35px rgba(27, 45, 72, 0.12);
-}
-
-article pre code {
-  border: 0;
-  color: #dffdf6;
-  background: transparent;
-}
-
-[data-bs-theme="light"] article pre {
-  color: #1c2940;
-  background: linear-gradient(135deg, #edf4ff 0%, #f6f0ff 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 35px rgba(70, 85, 120, 0.12);
-}
-
-[data-bs-theme="light"] article pre code {
-  color: #243653;
-}
-
-article blockquote {
-  margin: 1.7rem 0;
-  padding: 0.9rem 1.3rem 0.68rem;
-  border-left: 4px solid var(--cf-coral);
-  border-radius: 0 var(--cf-radius-md) var(--cf-radius-md) 0;
-  color: var(--cf-muted);
-  background: color-mix(in srgb, var(--cf-coral) 7%, var(--cf-surface));
-}
-
-article blockquote > :last-child {
-  margin-bottom: 0;
-}
-
-.sidetoc,
-.sidefilter,
-.toc {
-  border-color: var(--cf-border) !important;
-}
-
-.sidefilter,
-.sidetoc {
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-lg);
-  background: var(--cf-surface);
-  box-shadow: 0 14px 44px rgba(31, 52, 78, 0.09);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-}
-
-.sidefilter { margin-bottom: 0.7rem; padding: 0.55rem; }
-.sidetoc { padding: 0.7rem; }
-
-.toc-filter input,
-#search-query,
-.form-control {
-  border: 1px solid var(--cf-border) !important;
-  border-radius: 999px !important;
-  color: var(--cf-ink) !important;
-  background: color-mix(in srgb, var(--cf-surface-strong) 72%, transparent) !important;
-  box-shadow: none !important;
-}
-
-.toc ul.nav > li > a,
-.toc ul.nav > li > span {
-  border-radius: var(--cf-radius-md);
-  font-weight: 720;
-}
-
-.toc ul.nav ul.nav a { border-radius: 10px; font-weight: 560; }
-.toc ul.nav a:hover,
-.toc ul.nav a:focus-visible { background: color-mix(in srgb, var(--cf-mint) 12%, transparent); }
-
-.affix {
-  padding: 0.3rem 0.65rem 0.5rem 0.85rem;
-  border-left: 2px solid color-mix(in srgb, var(--cf-mint) 58%, var(--cf-border));
-  border-radius: 0;
-  background: color-mix(in srgb, var(--cf-surface) 28%, transparent);
-  box-shadow: none;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.affix h5 {
-  margin: 0;
-  padding: 0.2rem 0 0.35rem;
-  color: var(--cf-muted);
-  font-weight: 720;
-  letter-spacing: 0.14em;
-}
-
-.affix ul {
-  margin: 0;
-}
-
-.affix ul li {
-  margin: 0.18rem 0;
-}
-
-.affix ul li a {
-  display: block;
-  padding: 0.14rem 0.35rem;
-  border-radius: 0.55rem;
-}
-
-.affix ul li a:hover,
-.affix ul li a:focus-visible {
-  background: color-mix(in srgb, var(--cf-coral) 12%, transparent);
-}
-
-footer.border-top {
-  border-color: var(--cf-border) !important;
-  background: color-mix(in srgb, var(--cf-surface) 68%, transparent) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-@media (max-width: 767.98px) {
-  article { padding: 1.35rem; border-radius: var(--cf-radius-lg); }
-  .content { padding-inline: 0.5rem; }
-  .sidetoc { border-radius: var(--cf-radius-md); }
-}
-
-@media (min-width: 768px) {
-  #navbar > .navbar-nav > .nav-item > .dropdown-menu {
-    min-width: 15rem;
-    width: max-content;
-    max-width: min(34rem, calc(100vw - 2rem));
-  }
-
-  #navbar > .navbar-nav > .nav-item > .dropdown-menu .nav-link {
-    white-space: nowrap;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-/* Adapt the shared DocFX theme to static help and versioned routes. */
-* {
-    box-sizing: border-box;
-}
-html {
-    scroll-padding-top: 6rem;
-}
-html[data-bs-theme='light'] {
-    --cf-mint-deep: #00665c;
-    --cf-violet: #5634ba;
-    --cf-coral: #ac274b;
-}
-body {
-    margin: 0;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-button,
-summary {
-    cursor: pointer;
-    color: inherit;
-    font: inherit;
-}
-button {
-    border: 0;
-    background: none;
-    font-size: 1.4rem;
-}
-.navbar,
-main.container-xxl {
-    margin: auto;
-    width: min(96%, 1480px);
-}
-.navbar {
-    display: flex;
-    gap: 1.2rem;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 0.8rem 1rem;
-}
-.navbar-brand {
-    margin-inline-end: auto;
-}
-details {
-    position: relative;
-}
-details div {
-    position: absolute;
-    inset-inline-end: 0;
-    background: var(--cf-surface-strong);
-    border: 1px solid var(--cf-border);
-    border-radius: 14px;
-    padding: 1rem;
-    width: 11rem;
-    box-shadow: var(--cf-shadow);
-}
-details a,
-.rail a,
-.affix a {
-    display: block;
-    padding: 0.4rem;
-    color: var(--cf-mint-deep);
-}
-main.container-xxl {
-    display: grid;
-    grid-template-columns: minmax(180px, 1fr) minmax(0, 3.6fr) minmax(
-            170px,
-            1fr
-        );
-    gap: 2%;
-    align-items: start;
-    padding: 2rem 0;
-}
-.rail,
-.affix {
-    position: sticky;
-    top: 6rem;
-    max-height: 78vh;
-    overflow: auto;
-}
-.nav {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-input {
-    width: 100%;
-    padding: 0.6rem;
-    font: inherit;
-}
-article h1 {
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    line-height: 1.18;
-}
-article img {
-    max-width: 100%;
-    border-radius: 16px;
-}
-pre,
-code {
-    direction: ltr;
-    unicode-bidi: isolate;
-}
-pre {
-    white-space: pre-wrap;
-}
-footer {
-    padding: 2rem;
-    text-align: center;
-}
-:lang(ar) {
-    letter-spacing: normal;
-}
-@media (max-width: 1050px) {
-    main.container-xxl {
-        grid-template-columns: 1fr 3fr;
-    }
-    article {
-        grid-column: 2;
-        grid-row: 1/3;
-        min-width: 0;
-    }
-    .rail,
-    .affix {
-        position: static;
-        max-height: none;
-    }
-}
-@media (max-width: 760px) {
-    header.bg-body {
-        position: relative;
-    }
-    .navbar {
-        gap: 0.8rem;
-        padding: 0.6rem;
-    }
-    details div {
-        position: fixed;
-        inset: 7rem auto auto 5%;
-        width: 90%;
-    }
-    main.container-xxl {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        padding-top: 0.6rem;
-    }
-    .rail,
-    .affix,
-    article {
-        width: 100%;
-    }
-    .nav {
-        display: flex;
-        flex-wrap: wrap;
-    }
-    article {
-        padding: 1rem;
-    }
-    .affix {
-        order: 1;
-    }
-}
-</style><script>const root = document.documentElement
-function applyTheme(value) {
-    root.dataset.bsTheme =
-        value ||
-        (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
-}
-applyTheme()
-try {
-    applyTheme(localStorage.getItem('mp-theme'))
-} catch {
-    /* Storage is optional. */
-}
-
-addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('header button')
-    button.hidden = false
-    button.onclick = () => {
-        applyTheme(root.dataset.bsTheme === 'dark' ? 'light' : 'dark')
-        try {
-            localStorage.setItem('mp-theme', root.dataset.bsTheme)
-        } catch {
-            /* Session only. */
-        }
-    }
-    const menus = document.querySelectorAll('details')
-    function closeMenus(event) {
-        for (const menu of menus) {
-            if (!menu.open || (event && menu.contains(event.target))) continue
-            menu.open = false
-            if (!event) menu.querySelector('summary').focus()
-        }
-    }
-    document.addEventListener('click', closeMenus)
-    const input = document.querySelector('input')
-    const results = input.nextElementSibling
-    const sections = JSON.parse(document.getElementById('sections').textContent)
-    input.parentElement.hidden = false
-    input.oninput = () => {
-        const query = input.value.trim().toLowerCase()
-        results.replaceChildren()
-        if (!query) return
-        for (const { text, title, href } of sections) {
-            if (!text.toLowerCase().includes(query)) continue
-            const link = document.createElement('a')
-            link.href = href
-            link.textContent = title
-            results.append(link)
-        }
-        if (!results.childElementCount)
-            results.textContent = results.dataset.empty
-    }
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            closeMenus()
-            input.value = ''
-            results.replaceChildren()
-        }
-    })
-})
-</script></head>
-<body><header class="bg-body"><nav class="navbar">
-<a class="navbar-brand" href="/zh/">← MirrorPulse</a>
-<details><summary>下一预览版</summary><div><a href="/mp/zh/">下一预览版</a></div></details>
-<details><summary>中文</summary><div><a href="/mp/en/">English</a> <a href="/mp/zh/">中文</a> <a href="/mp/ar/">العربية</a> <a href="/mp/es/">Español</a> <a href="/mp/fr/">Français</a> <a href="/mp/ru/">Русский</a></div></details>
-<a href="https://github.com/mirrorpulse/MirrorPulse">GitHub</a>
-<button hidden aria-label="主题">◐</button>
-</nav></header>
-<main class="container-xxl">
-<div class="rail"><div class="sidefilter" hidden>
-<input type="search" class="form-control" placeholder="搜索帮助" aria-label="搜索帮助">
-<div role="status" data-empty="无匹配结果"></div></div>
-<nav class="sidetoc toc"><ul class="nav"><li><a href="/mp/zh/">快速入门</a></li><li><a href="/mp/zh/editions/">定制版</a></li><li><a href="/mp/zh/engineering/">工程指南</a></li></ul></nav></div>
-<article><h1>开始使用 MirrorPulse</h1>
+<p><a href="/mp/zh/">下一预览版</a> · <a href="/mp/en/">English</a> · <a href="/mp/zh/">中文</a> · <a href="/mp/ar/">العربية</a> · <a href="/mp/es/">Español</a> · <a href="/mp/fr/">Français</a> · <a href="/mp/ru/">Русский</a></p>
 <p>在 Windows 11 上安装与设备匹配的版本，然后从「开始」菜单打开。请核对
 <a href="/zh/download/">支持的 Windows 版本和架构</a>。</p>
 <ol>
@@ -684,7 +93,7 @@ addEventListener('DOMContentLoaded', () => {
 <p>在「冲突中心」查看涉及的文件和可用操作。比较本地与远端版本后再选择。
 断开同步文件夹前，先在「设置」预览占位符移除。保留尚未同步的改动，并核对预览再确认。</p>
 <p>可在「设置」中选择界面语言，然后重新打开应用。也可以在 PowerShell 运行
-<code>mp --language zh-CN --help</code> 或 <code>mp status</code>。命令和恢复说明见 <a href="https://github.com/mirrorpulse/MirrorPulse/blob/d6e4a9039dbd311bc81bbea440d65c056bcd8666/docs/cli.md">CLI 参考</a>。</p>
+<code>mp --language zh-CN --help</code> 或 <code>mp status</code>。命令和恢复说明见 <a href="https://github.com/mirrorpulse/MirrorPulse/blob/ac74e639d3f930edc5a62a300fb6ebb338041238/docs/cli.md">CLI 参考</a>。</p>
 <h2 id="安装签名适配器">安装签名适配器</h2>
 <p>打开<strong>设置 → 安装适配器</strong>并选择包。无签名的包无法安装。首次信任发布者时，选择其公钥，通过独立渠道核对包 ID、发布者、用途和公钥指纹。适配器进程能以你的 Windows 账户访问文件和网络。核对无误后再授予信任，随后单独确认安装。</p>
 <p>可在此页的发布者列表中撤销信任，阻止当前版再次启动该密钥签名的进程。要停止已有进程，请另行禁用正在运行的部署。安装更新后，各部署仍使用原版本，直到你在<strong>适配器</strong>中逐一切换。</p>
@@ -694,7 +103,7 @@ addEventListener('DOMContentLoaded', () => {
 选择「刷新」。如果问题仍然存在，请只向支持人员提供错误码和应用版本，保管好配置和备份。</p>
 <h2 id="只读检查同步状态">只读检查同步状态</h2>
 <p>打开应用，在同一 Windows 账户下启动 PowerShell。定制版请把 <code>mp</code> 换成对应别名。按根目录列表的显示名在同步文件夹下寻找部署。即使只有一个部署，它也在下一级目录中。不要公开命令输出。</p>
-<pre><code class="language-powershell">mp --json --no-start host status
+<pre><code class="lang-powershell">mp --json --no-start host status
 $LASTEXITCODE
 mp --json --no-start root list
 $LASTEXITCODE
@@ -703,11 +112,35 @@ $LASTEXITCODE
 </code></pre>
 <p>每条命令执行后立即查看退出码。0 表示查询成功。3 请确认 Host 已运行，5 请在部署表单更新凭据，6 请核对来源访问权限，11 请先查看原操作状态再决定是否重试。断网时保留本地编辑，恢复连接后再打开仅在线文件。</p>
 <p>核对路径、部署和版本。<code>Retry</code> 重新提交原操作，<code>DeleteLocal</code> 保留恢复副本且不改远端，<code>DeleteRemote</code> 会影响其他设备。选项不可用时查看原因，保留两份内容。版本变化后不要沿用之前的确认。</p>
-<h2 id="更新-迁移和卸载">更新、迁移和卸载</h2>
+<span id="更新-迁移和卸载"></span><h2 id="更新迁移和卸载">更新、迁移和卸载</h2>
 <p>先独立备份，再原位更新同一版型。切换 Adapter 版本后逐个核对部署。目录库无法升级时请停止操作，一并保留数据库和日志文件。凭据和诊断资料应保密。同步文件只传往已配置的服务，MirrorPulse 不发送遥测。</p>
 <p>卸载前重新连接来源，等候待办完成并关闭编辑器。在设置中选择「准备卸载」，确认文件可在本地打开，再从 Windows 设置移除此版。临时断开请先预览。释放已验证的纯在线文件只移除本地占位符，远端内容保留。重新装载前不要修改保留的文件。核验失败时保留两份内容并联系支持。</p>
-<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/d6e4a9039dbd311bc81bbea440d65c056bcd8666/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/ac74e639d3f930edc5a62a300fb6ebb338041238/docs/cli.md">CLI</a> · <a href="https://github.com/mirrorpulse/MirrorPulse/issues">MirrorPulse Issues</a></p>
+
 </article>
-<aside class="affix"><strong>本页内容</strong><a href="#安装签名适配器">安装签名适配器</a><a href="#启动失败时">启动失败时</a><a href="#只读检查同步状态">只读检查同步状态</a><a href="#更新-迁移和卸载">更新、迁移和卸载</a></aside></main>
-<footer class="border-top">MirrorPulse Team · <bdi>d6e4a903</bdi></footer>
-<script type="application/json" id="sections">[{"href":"/mp/zh/","title":"快速入门","text":"开始使用 MirrorPulse 在 Windows 11 上安装与设备匹配的版本，然后从「开始」菜单打开。请核对 支持的 Windows 版本和架构 。 打开「快速入门」，查看文件将出现在文件资源管理器的什么位置。如果先跳过， 之后可从「设置」重新打开快速入门。 首次离线试用可选择「本地文件夹」Adapter。准备一个位于 MirrorPulse 同步目录之外的 测试文件夹作为来源。填写文件资源管理器中的显示名称，核对配置后保存。使用 WebDAV 或 SMB 时，请填写存储服务提供方给出的服务器信息和凭据。 等待首次扫描。「在文件资源管理器中打开」可用后，进入该部署并读取一个测试文件。 保存一处小改动，再去来源目录查看结果。如果部署需要维护，可从「首页」或 「Adapter 管理」进入配置。 点击通知区域中的 MirrorPulse 图标可重新打开窗口。关闭窗口后同步继续。 如需停止此版本，请在「设置」中选择「退出并停止同步」。登录 Windows 时启动由你选择。 在「冲突中心」查看涉及的文件和可用操作。比较本地与远端版本后再选择。 断开同步文件夹前，先在「设置」预览占位符移除。保留尚未同步的改动，并核对预览再确认。 可在「设置」中选择界面语言，然后重新打开应用。也可以在 PowerShell 运行 mp --language zh-CN --help 或 mp status 。命令和恢复说明见 CLI 参考 。"},{"href":"/mp/zh/#安装签名适配器","title":"安装签名适配器","text":"安装签名适配器 打开 设置 → 安装适配器 并选择包。无签名的包无法安装。首次信任发布者时，选择其公钥，通过独立渠道核对包 ID、发布者、用途和公钥指纹。适配器进程能以你的 Windows 账户访问文件和网络。核对无误后再授予信任，随后单独确认安装。 可在此页的发布者列表中撤销信任，阻止当前版再次启动该密钥签名的进程。要停止已有进程，请另行禁用正在运行的部署。安装更新后，各部署仍使用原版本，直到你在 适配器 中逐一切换。"},{"href":"/mp/zh/#启动失败时","title":"启动失败时","text":"启动失败时 请保留应用和原有文件。如果其他程序正在独占 config.json ，请先关闭该程序。 确认应用能读写数据文件夹。磁盘已满时，请在该文件夹之外释放空间，然后在原窗口 选择「刷新」。如果问题仍然存在，请只向支持人员提供错误码和应用版本，保管好配置和备份。"},{"href":"/mp/zh/#只读检查同步状态","title":"只读检查同步状态","text":"只读检查同步状态 打开应用，在同一 Windows 账户下启动 PowerShell。定制版请把 mp 换成对应别名。按根目录列表的显示名在同步文件夹下寻找部署。即使只有一个部署，它也在下一级目录中。不要公开命令输出。 mp --json --no-start host status $LASTEXITCODE mp --json --no-start root list $LASTEXITCODE mp --json --no-start conflict list $LASTEXITCODE 每条命令执行后立即查看退出码。0 表示查询成功。3 请确认 Host 已运行，5 请在部署表单更新凭据，6 请核对来源访问权限，11 请先查看原操作状态再决定是否重试。断网时保留本地编辑，恢复连接后再打开仅在线文件。 核对路径、部署和版本。 Retry 重新提交原操作， DeleteLocal 保留恢复副本且不改远端， DeleteRemote 会影响其他设备。选项不可用时查看原因，保留两份内容。版本变化后不要沿用之前的确认。"},{"href":"/mp/zh/#更新-迁移和卸载","title":"更新、迁移和卸载","text":"更新、迁移和卸载 先独立备份，再原位更新同一版型。切换 Adapter 版本后逐个核对部署。目录库无法升级时请停止操作，一并保留数据库和日志文件。凭据和诊断资料应保密。同步文件只传往已配置的服务，MirrorPulse 不发送遥测。 卸载前重新连接来源，等候待办完成并关闭编辑器。在设置中选择「准备卸载」，确认文件可在本地打开，再从 Windows 设置移除此版。临时断开请先预览。释放已验证的纯在线文件只移除本地占位符，远端内容保留。重新装载前不要修改保留的文件。核验失败时保留两份内容并联系支持。 CLI · MirrorPulse Issues"},{"href":"/mp/zh/editions/","title":"定制版","text":"第一次构建定制版 准备一台可还原的 Windows 11 24H2 或更高版本 ARM64 测试机和干净账户。先拍虚拟机快照。不要在已有个人同步目录的电脑上做安装练习。示例身份仅供测试，请勿分发。"},{"href":"/mp/zh/editions/#1-git-powershell-7","title":"1 · Git + PowerShell 7","text":"1 · Git + PowerShell 7 安装 Git for Windows 和 PowerShell 7。在开始菜单打开 PowerShell 7，按顺序逐段执行。报错立即停下。如果目录已存在，请改用另一个空的短路径。最后一行会显示需要安装的 .NET SDK 精确版本。 git --version git clone --branch develop https://github.com/mirrorpulse/MirrorPulse.git C:\\MP if ($LASTEXITCODE) { throw &#39;git clone&#39; } Set-Location C:\\MP (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version"},{"href":"/mp/zh/editions/#2-net-sdk-msix","title":"2 · .NET SDK + MSIX","text":"2 · .NET SDK + MSIX 安装该版本的 Windows ARM64 SDK、带 MSIX 打包工具的 Windows SDK，并在 Visual Studio Installer 安装 Windows 应用开发工作负载。重新打开 PowerShell 7，核对 SDK 版本一致后再继续。下面的命令建立工作副本并复制整套图片。 Set-Location C:\\MP $ErrorActionPreference = &#39;Stop&#39; if ((dotnet --version) -ne (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version) { throw &#39;SDK&#39; } New-Item -ItemType Directory -Path artifacts\\brand Copy-Item docs\\editions\\Sample.props artifacts\\brand\\Sample.props Copy-Item src\\MirrorPulse.App\\Assets artifacts\\brand\\EditionAssets -Recurse notepad.exe artifacts\\brand\\Sample.props"},{"href":"/mp/zh/editions/#3-sample-props","title":"3 · Sample.props","text":"3 · Sample.props 在文件资源管理器选“查看 → 显示 → 文件扩展名”。用记事本打开下面的文件，保留 .props 扩展名。表格每行对应一个 XML 元素，只替换开始和结束标签之间的值。第一次保留示例原样。表格对照普通版设置和示例设置。 C:\\MP\\artifacts\\brand\\Sample.props XML MirrorPulse Sample Drive 内部标识 · MirrorPulseEditionId standard sample-drive 窗口名称 · MirrorPulseEditionName MirrorPulse Sample Drive 不带 .exe 的命令 · MirrorPulseEditionCommand mp sample-drive 资源管理器提供程序 · MirrorPulseEditionProviderId d194eacd-c38c-49df-a238-49871f9c8d1b 7e2494ee-f27a-44cd-a564-15dc2eee476e MSIX 身份 · MirrorPulseEditionPackageName 0B72358D-6DC9-479D-8C28-F0232B42A0B3 MirrorPulse.SampleDrive 证书主体 · MirrorPulseEditionPublisher CN=AppPublisher CN=AppPublisher 发布者显示名 · MirrorPulseEditionPublisherName AppPublisher MirrorPulse Team 素材文件夹 · MirrorPulseEditionAssetsDirectory src/MirrorPulse.App/Assets EditionAssets 直接导航 · MirrorPulseEditionDirectAdapter false false 包版本 · MirrorPulseEditionPackageVersion 1.0.0.0 1.0.0.0 → 1.0.1.0 内置 Adapter · MirrorPulseEditionDefaultAdapter Local + WebDAV + SMB 0 → Local 自有品牌请更换标识、命令和发布者。用 [guid]::NewGuid() 生成一次提供程序标识，升级时沿用。示例使用测试发布者。替换九个素材文件时保持名称、格式和尺寸。先备份原配置文件。 内部标识以小写字母开头，只用小写字母和数字，分组间用单个短横线，总长不超过 48。避开保留值 standard 和 mp 。包名使用 3 至 50 个 ASCII 字母、数字、点或短横线。Publisher 必须与证书主体完全一致。表末两项为可选覆盖值。包版本写入 PropertyGroup，内置 Adapter 按工程版指南写入 ItemGroup。第二个包需要普通导航。配置页向下滚动即可保存。"},{"href":"/mp/zh/editions/#4-只构建-暂不安装","title":"4 · 只构建，暂不安装","text":"4 · 只构建，暂不安装 $profilePath = (Resolve-Path .\\artifacts\\brand\\Sample.props).Path $rid = &#39;win-arm64&#39; $output = Join-Path $PWD &quot;artifacts\\brand\\$rid&quot; $brand = @(&quot;-p:MirrorPulseEditionProfile=$profilePath&quot;, &quot;-p:ArtifactsPath=$output&quot;) pwsh ./eng/restore-adapter-sdk.ps1 if ($LASTEXITCODE) { throw &#39;SDK restore&#39; } dotnet restore MirrorPulse.sln --locked-mode @brand if ($LASTEXITCODE) { throw &#39;restore&#39; } dotnet build src/MirrorPulse.App/MirrorPulse.App.csproj -c Release -r $rid --no-restore @brand if ($LASTEXITCODE) { throw &#39;build&#39; } &quot;OK $output&quot; 最后一行应显示成功。产物留在品牌目录中。还原失败请检查网络和 SDK 版本，图标缺失请恢复整套素材，身份报错则恢复示例后每次只改一项。不要关闭签名或锁定校验。"},{"href":"/mp/zh/editions/#5-试用两个版型","title":"5 · 试用两个版型","text":"5 · 试用两个版型 使用可信仓库中启用 Actions 的干净 Windows ARM64 托管运行器。依次打开 Actions → Installed edition coexistence → Run workflow，选择审查过的分支。第一次只勾选 signed direct Local，第二次只勾选 standard first use。其余开关保持关闭。每次都从仓库里的示例重新构建，不会读取本机修改。直达模式会加入一个已签名 Local 包并打开直接导航。 Installed edition coexistence · verify_signed_direct_local / verify_standard_first_use 运行器为 CN=AppPublisher 创建临时代码签名证书，仅在测试机上信任它，构建并安装两个 MSIX，核对独立命令、图标和同步根。直达测试会升级两个版型，移除再重装普通版，并持续核对定制版部署。清理阶段移除测试包和临时证书。下载下方列出的产物，核对两个标志均为 true 并比较升级版本。出错时查看 phase，修正后使用新运行器重试。 edition-coexistence-arm64/edition-coexistence.json · verified · cleanedUp · directLocal.upgrade · standardUpgrade"},{"href":"/mp/zh/editions/#6-mirrorpulse-sample-drive","title":"6 · MirrorPulse + Sample Drive","text":"6 · MirrorPulse + Sample Drive 在已安装的应用中打开快速入门，选择 Local，填写两个同步文件夹之外的临时来源。保存独立的显示名并在资源管理器中打开。直达模式仍保留显示名子目录。移除某版前等同步完成，在设置中准备卸载，核对本地文件。到 Windows 设置 → 应用 → 已安装的应用，只卸载这个版型。再次验证另一个命令和测试文件。清理失败则还原虚拟机快照。 工程版指南 · CLI"},{"href":"/mp/zh/engineering/","title":"工程指南","text":"工程版指南 · MirrorPulse 第一次构建定制版 · Sample.props 配置文件会参与构建，导入前需审查。身份、提供程序 GUID、发布者与别名要保持稳定。升级使用更高的四段包版本。每个版型和架构使用独立输出目录。修改首次构建命令中的运行时以构建两个目标。分发前在对应架构上验证签名包。 Directory.Build.props → src/MirrorPulse.App/MirrorPulse.EditionPackaging.targets · win-x64 / win-arm64"},{"href":"/mp/zh/engineering/#mirrorpulseeditiondirectadapter","title":"MirrorPulseEditionDirectAdapter","text":"MirrorPulseEditionDirectAdapter 直达模式将开关改成 true，在 Project 结束标签前插入以下项目组。填写核验过的包的绝对路径，签名文件放在旁边。加入第二个 Adapter 前先改回 false。每包只声明一个根，可以分别创建多次部署。 &lt;ItemGroup&gt; &lt;MirrorPulseEditionDefaultAdapter Include=&quot;C:\\MP\\artifacts\\brand\\local.mpadapter&quot; AdapterId=&quot;com.mirrorpulse.adapter.local&quot; /&gt; &lt;/ItemGroup&gt;"},{"href":"/mp/zh/engineering/#arm64-msix","title":"ARM64 · MSIX","text":"ARM64 · MSIX 本机安装演练仅限一次性 ARM64 测试机，在仓根以管理员身份运行 PowerShell 7。安装 GitHub CLI 并登录，以下载公开发布资产。授予证书信任前先检查脚本。使用不含用户数据的干净检出。此演练使用仓库中的配置。独立品牌交付请使用自有签名身份、证书存储和审查后的配置。 Set-Location C:\\MP $ErrorActionPreference = &#39;Stop&#39; gh auth status if ($LASTEXITCODE) { throw &#39;GitHub CLI&#39; } ./eng/restore-adapter-sdk.ps1 ./eng/resolve-official-adapter-releases.ps1 $id = &#39;com.mirrorpulse.adapter.local&#39; $dir = &#39;artifacts/edition-local&#39; ./eng/aggregate-official-adapters.ps1 -ReleaseLockPath artifacts/official-adapter-releases.json -OutputDirectory $dir -AdapterIds $id $entries = @(Get-Content &quot;$dir/official-adapters.manifest.json&quot; -Raw | ConvertFrom-Json | Where-Object adapterId -CEQ $id) if ($entries.Count -ne 1) { throw &#39;Local&#39; } $package = Join-Path &quot;$dir/$id&quot; $entries[0].package ./eng/verify-edition-coexistence.ps1 -ExpectedArchitecture Arm64 -EvidencePath artifacts/edition-coexistence.json -DirectLocalPackagePath $package -DirectLocalPackageSha256 $entries[0].packageSha256 $result = Get-Content artifacts/edition-coexistence.json -Raw | ConvertFrom-Json if (!$result.verified -or !$result.cleanedUp -or !$result.standardStillRunningAfterCustomUninstall) { throw &#39;Lifecycle&#39; } $result.directLocal.upgrade $result.standardUpgrade 核对生成的清单、别名、素材和包摘要，测试启动、设置保留和凭据隔离。不要跨版复制目录库。升级失败时保留用户数据和已安装身份，以更高版本发布修正。回退演练时恢复隔离机快照。 CLI · Windows"}]</script></body></html>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/mirrorpulse/MirrorPulse/blob/develop/artifacts/docs/workspace/zh/index.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

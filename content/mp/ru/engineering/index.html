@@ -1,705 +1,138 @@
-<!doctype html>
-<html lang="ru-RU" dir="ltr" data-bs-theme="light">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Разработка · MirrorPulse</title>
-<link rel="canonical" href="https://mirrorpulse.github.io/mp/ru/engineering/">
-<style>/* Adapted from mirrorpulse/adapter-sdk 929812a, eng/docs/template/public/main.css (Apache-2.0). */
-:root {
-  --cf-ink: #102034;
-  --cf-muted: #5b6c80;
-  --cf-surface: rgba(255, 255, 255, 0.72);
-  --cf-surface-strong: rgba(255, 255, 255, 0.9);
-  --cf-border: rgba(24, 50, 75, 0.12);
-  --cf-mint: #00a98f;
-  --cf-mint-deep: #00796b;
-  --cf-coral: #e85d75;
-  --cf-violet: #7257e8;
-  --cf-shadow: 0 24px 70px rgba(32, 52, 76, 0.14);
-  --cf-radius-xl: 28px;
-  --cf-radius-lg: 20px;
-  --cf-radius-md: 14px;
-  font-family: "Avenir Next", "Segoe UI Variable", "SF Pro Display", Inter, ui-sans-serif, system-ui, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+      <title>Руководство по сборке &#183; MirrorPulse | MirrorPulse </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Руководство по сборке &#183; MirrorPulse | MirrorPulse ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/mirrorpulse/MirrorPulse/blob/develop/artifacts/docs/workspace/ru/engineering/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
 
-[data-bs-theme="dark"] {
-  --cf-ink: #f5fbff;
-  --cf-muted: #a6b6c8;
-  --cf-surface: rgba(18, 30, 48, 0.7);
-  --cf-surface-strong: rgba(19, 34, 53, 0.9);
-  --cf-border: rgba(205, 229, 255, 0.14);
-  --cf-mint: #65e6ca;
-  --cf-mint-deep: #9af8e4;
-  --cf-coral: #ff8fa2;
-  --cf-violet: #aa9bff;
-  --cf-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
-}
+      <script type="module" src="./../../public/docfx.min.js"></script>
 
-html {
-  background:
-    radial-gradient(circle at 3% 2%, rgba(0, 169, 143, 0.15), transparent 28rem),
-    radial-gradient(circle at 98% 10%, rgba(232, 93, 117, 0.14), transparent 25rem),
-    #f5f8fc;
-}
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
 
-html[data-bs-theme="dark"] {
-  background:
-    radial-gradient(circle at 3% 2%, rgba(0, 169, 143, 0.2), transparent 30rem),
-    radial-gradient(circle at 98% 10%, rgba(114, 87, 232, 0.2), transparent 28rem),
-    #0b1422;
-}
+        <script type="module" src="../../public/main.js"></script>
+  </head>
 
-body {
-  min-height: 100vh;
-  color: var(--cf-ink);
-  background: transparent;
-  font-family: inherit;
-  letter-spacing: -0.008em;
-}
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-xl" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="mp-home-link" href="https://mirrorpulse.github.io/ru/" aria-label="Back to MirrorPulse home" title="Back to MirrorPulse home"><span aria-hidden="true">MirrorPulse</span></a>
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="Docs">
+            Docs
+          </a>
+          <button class="btn btn-lg d-xl-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
 
-header.bg-body {
-  position: sticky;
-  z-index: 10;
-  top: 0;
-  border-color: var(--cf-border) !important;
-  background: color-mix(in srgb, var(--cf-surface-strong) 78%, transparent) !important;
-  box-shadow: 0 8px 30px rgba(25, 45, 70, 0.06);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-}
+    <main class="container-xxl">
 
-.navbar-brand {
-  color: var(--cf-ink) !important;
-  font-weight: 760;
-  letter-spacing: -0.04em;
-}
+      <div class="content">
+        <div class="actionbar">
 
-.cf-github-link {
-  display: inline-flex !important;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  margin-inline: 0.3rem 0.45rem;
-  padding: 0.48rem !important;
-  border: 1px solid var(--cf-border);
-  border-radius: 999px;
-  color: var(--cf-ink) !important;
-  background: color-mix(in srgb, var(--cf-surface-strong) 72%, transparent);
-  box-shadow: 0 8px 20px rgba(31, 52, 78, 0.08);
-  text-decoration: none !important;
-  transition: transform 160ms ease, color 160ms ease, background 160ms ease;
-}
+          <nav id="breadcrumb"></nav>
+        </div>
 
-.cf-github-link svg {
-  width: 1.12rem;
-  height: 1.12rem;
-  fill: currentColor;
-}
+        <article data-uid="">
+<h1 id="руководство-по-сборке--mirrorpulse">Руководство по сборке · MirrorPulse</h1>
 
-.cf-github-link:hover,
-.cf-github-link:focus-visible {
-  color: var(--cf-mint-deep) !important;
-  background: color-mix(in srgb, var(--cf-mint) 16%, var(--cf-surface-strong));
-  transform: translateY(-1px);
-}
-
-main.container-xxl {
-  max-width: 1500px;
-  padding-top: 1.5rem;
-}
-
-.content {
-  min-width: 0;
-  padding: 0 clamp(1rem, 3vw, 3.4rem) 4rem;
-}
-
-body[data-search] > .search-results {
-  width: 100%;
-  max-width: 1500px;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 3.4rem);
-}
-
-body[data-search] #search-results {
-  padding-bottom: 4rem;
-  color: var(--cf-ink);
-}
-
-body[data-search] #search-results > .search-list,
-body[data-search] #search-results > .sr-items,
-body[data-search] #search-results > nav {
-  width: 100%;
-  max-width: 1080px;
-  margin-inline: auto;
-}
-
-body[data-search] #search-results > .search-list {
-  margin: 0 auto;
-  padding: 1rem 0 0.8rem;
-  color: var(--cf-muted);
-  font-size: 0.95rem;
-}
-
-body[data-search] #search-results > .sr-items {
-  padding: clamp(1.2rem, 3vw, 2rem);
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-xl);
-  background: var(--cf-surface);
-  box-shadow: var(--cf-shadow);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-}
-
-body[data-search] #search-results .sr-item {
-  margin: 0;
-  padding: 1.2rem 0;
-  border-bottom: 1px solid var(--cf-border);
-}
-
-body[data-search] #search-results .sr-item:first-child { padding-top: 0; }
-body[data-search] #search-results .sr-item:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-body[data-search] #search-results .item-title {
-  font-size: 1.2rem;
-  font-weight: 720;
-}
-
-body[data-search] #search-results .item-href {
-  overflow-wrap: anywhere;
-  color: var(--cf-mint-deep);
-  font-size: 0.8rem;
-}
-
-body[data-search] #search-results .item-brief {
-  color: var(--cf-muted);
-  font-size: 0.9rem;
-}
-
-body[data-search] #search-results > nav {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.8rem;
-}
-
-body[data-search] #search-results .pagination {
-  display: flex;
-  gap: 0.45rem;
-  margin: 0;
-}
-
-body[data-search] #search-results .page-link {
-  min-width: 2.55rem;
-  border: 1px solid var(--cf-border);
-  border-radius: 999px;
-  color: var(--cf-ink);
-  background: var(--cf-surface-strong);
-  text-align: center;
-  box-shadow: none;
-}
-
-body[data-search] #search-results .page-link:hover,
-body[data-search] #search-results .page-link:focus-visible,
-body[data-search] #search-results .page-link.active {
-  border-color: color-mix(in srgb, var(--cf-mint) 55%, var(--cf-border));
-  color: #fff;
-  background: var(--cf-mint-deep);
-}
-
-body[data-search] #search-results .page-link.disabled {
-  opacity: 0.42;
-  pointer-events: none;
-}
-
-.breadcrumb-item-label {
-  color: var(--cf-muted);
-  font-weight: 620;
-}
-
-article {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.5rem, 4vw, 3.4rem);
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-xl);
-  background: var(--cf-surface);
-  box-shadow: var(--cf-shadow);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-}
-
-article::before {
-  position: absolute;
-  width: 14rem;
-  height: 14rem;
-  top: -8rem;
-  right: -5rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--cf-coral) 18%, transparent), transparent 68%);
-  content: "";
-  pointer-events: none;
-}
-
-article h1 {
-  max-width: 48rem;
-  margin-bottom: 1.8rem;
-  color: var(--cf-ink);
-  font-size: clamp(2.35rem, 5vw, 4rem);
-  font-weight: 780;
-  letter-spacing: -0.065em;
-  line-height: 1.02;
-}
-
-article h2 {
-  margin-top: 2.6rem;
-  color: var(--cf-ink);
-  font-weight: 730;
-  letter-spacing: -0.045em;
-}
-
-article h3,
-article h4 { color: var(--cf-ink); font-weight: 700; }
-
-article a,
-.toc a,
-.navbar a {
-  color: var(--cf-mint-deep);
-  font-weight: 600;
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.18em;
-}
-
-article a:hover,
-article a:focus-visible,
-.toc a:hover,
-.toc a:focus-visible {
-  color: var(--cf-coral);
-}
-
-article code {
-  padding: 0.18em 0.4em;
-  border: 1px solid var(--cf-border);
-  border-radius: 0.55em;
-  color: var(--cf-violet);
-  background: color-mix(in srgb, var(--cf-violet) 9%, var(--cf-surface-strong));
-}
-
-article pre {
-  padding: 1.15rem 1.25rem;
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-lg);
-  background: color-mix(in srgb, #10233b 92%, var(--cf-violet));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 35px rgba(27, 45, 72, 0.12);
-}
-
-article pre code {
-  border: 0;
-  color: #dffdf6;
-  background: transparent;
-}
-
-[data-bs-theme="light"] article pre {
-  color: #1c2940;
-  background: linear-gradient(135deg, #edf4ff 0%, #f6f0ff 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 35px rgba(70, 85, 120, 0.12);
-}
-
-[data-bs-theme="light"] article pre code {
-  color: #243653;
-}
-
-article blockquote {
-  margin: 1.7rem 0;
-  padding: 0.9rem 1.3rem 0.68rem;
-  border-left: 4px solid var(--cf-coral);
-  border-radius: 0 var(--cf-radius-md) var(--cf-radius-md) 0;
-  color: var(--cf-muted);
-  background: color-mix(in srgb, var(--cf-coral) 7%, var(--cf-surface));
-}
-
-article blockquote > :last-child {
-  margin-bottom: 0;
-}
-
-.sidetoc,
-.sidefilter,
-.toc {
-  border-color: var(--cf-border) !important;
-}
-
-.sidefilter,
-.sidetoc {
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-lg);
-  background: var(--cf-surface);
-  box-shadow: 0 14px 44px rgba(31, 52, 78, 0.09);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-}
-
-.sidefilter { margin-bottom: 0.7rem; padding: 0.55rem; }
-.sidetoc { padding: 0.7rem; }
-
-.toc-filter input,
-#search-query,
-.form-control {
-  border: 1px solid var(--cf-border) !important;
-  border-radius: 999px !important;
-  color: var(--cf-ink) !important;
-  background: color-mix(in srgb, var(--cf-surface-strong) 72%, transparent) !important;
-  box-shadow: none !important;
-}
-
-.toc ul.nav > li > a,
-.toc ul.nav > li > span {
-  border-radius: var(--cf-radius-md);
-  font-weight: 720;
-}
-
-.toc ul.nav ul.nav a { border-radius: 10px; font-weight: 560; }
-.toc ul.nav a:hover,
-.toc ul.nav a:focus-visible { background: color-mix(in srgb, var(--cf-mint) 12%, transparent); }
-
-.affix {
-  padding: 0.3rem 0.65rem 0.5rem 0.85rem;
-  border-left: 2px solid color-mix(in srgb, var(--cf-mint) 58%, var(--cf-border));
-  border-radius: 0;
-  background: color-mix(in srgb, var(--cf-surface) 28%, transparent);
-  box-shadow: none;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.affix h5 {
-  margin: 0;
-  padding: 0.2rem 0 0.35rem;
-  color: var(--cf-muted);
-  font-weight: 720;
-  letter-spacing: 0.14em;
-}
-
-.affix ul {
-  margin: 0;
-}
-
-.affix ul li {
-  margin: 0.18rem 0;
-}
-
-.affix ul li a {
-  display: block;
-  padding: 0.14rem 0.35rem;
-  border-radius: 0.55rem;
-}
-
-.affix ul li a:hover,
-.affix ul li a:focus-visible {
-  background: color-mix(in srgb, var(--cf-coral) 12%, transparent);
-}
-
-footer.border-top {
-  border-color: var(--cf-border) !important;
-  background: color-mix(in srgb, var(--cf-surface) 68%, transparent) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-@media (max-width: 767.98px) {
-  article { padding: 1.35rem; border-radius: var(--cf-radius-lg); }
-  .content { padding-inline: 0.5rem; }
-  .sidetoc { border-radius: var(--cf-radius-md); }
-}
-
-@media (min-width: 768px) {
-  #navbar > .navbar-nav > .nav-item > .dropdown-menu {
-    min-width: 15rem;
-    width: max-content;
-    max-width: min(34rem, calc(100vw - 2rem));
-  }
-
-  #navbar > .navbar-nav > .nav-item > .dropdown-menu .nav-link {
-    white-space: nowrap;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-/* Adapt the shared DocFX theme to static help and versioned routes. */
-* {
-    box-sizing: border-box;
-}
-html {
-    scroll-padding-top: 6rem;
-}
-html[data-bs-theme='light'] {
-    --cf-mint-deep: #00665c;
-    --cf-violet: #5634ba;
-    --cf-coral: #ac274b;
-}
-body {
-    margin: 0;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-button,
-summary {
-    cursor: pointer;
-    color: inherit;
-    font: inherit;
-}
-button {
-    border: 0;
-    background: none;
-    font-size: 1.4rem;
-}
-.navbar,
-main.container-xxl {
-    margin: auto;
-    width: min(96%, 1480px);
-}
-.navbar {
-    display: flex;
-    gap: 1.2rem;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 0.8rem 1rem;
-}
-.navbar-brand {
-    margin-inline-end: auto;
-}
-details {
-    position: relative;
-}
-details div {
-    position: absolute;
-    inset-inline-end: 0;
-    background: var(--cf-surface-strong);
-    border: 1px solid var(--cf-border);
-    border-radius: 14px;
-    padding: 1rem;
-    width: 11rem;
-    box-shadow: var(--cf-shadow);
-}
-details a,
-.rail a,
-.affix a {
-    display: block;
-    padding: 0.4rem;
-    color: var(--cf-mint-deep);
-}
-main.container-xxl {
-    display: grid;
-    grid-template-columns: minmax(180px, 1fr) minmax(0, 3.6fr) minmax(
-            170px,
-            1fr
-        );
-    gap: 2%;
-    align-items: start;
-    padding: 2rem 0;
-}
-.rail,
-.affix {
-    position: sticky;
-    top: 6rem;
-    max-height: 78vh;
-    overflow: auto;
-}
-.nav {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-input {
-    width: 100%;
-    padding: 0.6rem;
-    font: inherit;
-}
-article h1 {
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    line-height: 1.18;
-}
-article img {
-    max-width: 100%;
-    border-radius: 16px;
-}
-pre,
-code {
-    direction: ltr;
-    unicode-bidi: isolate;
-}
-pre {
-    white-space: pre-wrap;
-}
-footer {
-    padding: 2rem;
-    text-align: center;
-}
-:lang(ar) {
-    letter-spacing: normal;
-}
-@media (max-width: 1050px) {
-    main.container-xxl {
-        grid-template-columns: 1fr 3fr;
-    }
-    article {
-        grid-column: 2;
-        grid-row: 1/3;
-        min-width: 0;
-    }
-    .rail,
-    .affix {
-        position: static;
-        max-height: none;
-    }
-}
-@media (max-width: 760px) {
-    header.bg-body {
-        position: relative;
-    }
-    .navbar {
-        gap: 0.8rem;
-        padding: 0.6rem;
-    }
-    details div {
-        position: fixed;
-        inset: 7rem auto auto 5%;
-        width: 90%;
-    }
-    main.container-xxl {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        padding-top: 0.6rem;
-    }
-    .rail,
-    .affix,
-    article {
-        width: 100%;
-    }
-    .nav {
-        display: flex;
-        flex-wrap: wrap;
-    }
-    article {
-        padding: 1rem;
-    }
-    .affix {
-        order: 1;
-    }
-}
-</style><script>const root = document.documentElement
-function applyTheme(value) {
-    root.dataset.bsTheme =
-        value ||
-        (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
-}
-applyTheme()
-try {
-    applyTheme(localStorage.getItem('mp-theme'))
-} catch {
-    /* Storage is optional. */
-}
-
-addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('header button')
-    button.hidden = false
-    button.onclick = () => {
-        applyTheme(root.dataset.bsTheme === 'dark' ? 'light' : 'dark')
-        try {
-            localStorage.setItem('mp-theme', root.dataset.bsTheme)
-        } catch {
-            /* Session only. */
-        }
-    }
-    const menus = document.querySelectorAll('details')
-    function closeMenus(event) {
-        for (const menu of menus) {
-            if (!menu.open || (event && menu.contains(event.target))) continue
-            menu.open = false
-            if (!event) menu.querySelector('summary').focus()
-        }
-    }
-    document.addEventListener('click', closeMenus)
-    const input = document.querySelector('input')
-    const results = input.nextElementSibling
-    const sections = JSON.parse(document.getElementById('sections').textContent)
-    input.parentElement.hidden = false
-    input.oninput = () => {
-        const query = input.value.trim().toLowerCase()
-        results.replaceChildren()
-        if (!query) return
-        for (const { text, title, href } of sections) {
-            if (!text.toLowerCase().includes(query)) continue
-            const link = document.createElement('a')
-            link.href = href
-            link.textContent = title
-            results.append(link)
-        }
-        if (!results.childElementCount)
-            results.textContent = results.dataset.empty
-    }
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            closeMenus()
-            input.value = ''
-            results.replaceChildren()
-        }
-    })
-})
-</script></head>
-<body><header class="bg-body"><nav class="navbar">
-<a class="navbar-brand" href="/ru/">← MirrorPulse</a>
-<details><summary>Следующая пробная версия</summary><div><a href="/mp/ru/engineering/">Следующая пробная версия</a></div></details>
-<details><summary>Русский</summary><div><a href="/mp/en/engineering/">English</a> <a href="/mp/zh/engineering/">中文</a> <a href="/mp/ar/engineering/">العربية</a> <a href="/mp/es/engineering/">Español</a> <a href="/mp/fr/engineering/">Français</a> <a href="/mp/ru/engineering/">Русский</a></div></details>
-<a href="https://github.com/mirrorpulse/MirrorPulse">GitHub</a>
-<button hidden aria-label="Тема">◐</button>
-</nav></header>
-<main class="container-xxl">
-<div class="rail"><div class="sidefilter" hidden>
-<input type="search" class="form-control" placeholder="Поиск по справке" aria-label="Поиск по справке">
-<div role="status" data-empty="Нет совпадений"></div></div>
-<nav class="sidetoc toc"><ul class="nav"><li><a href="/mp/ru/">Начало работы</a></li><li><a href="/mp/ru/editions/">Собственная сборка</a></li><li><a href="/mp/ru/engineering/">Разработка</a></li></ul></nav></div>
-<article><h1>Руководство по сборке · MirrorPulse</h1>
+<p><a href="/mp/ru/engineering/">Следующая пробная версия</a> · <a href="/mp/en/engineering/">English</a> · <a href="/mp/zh/engineering/">中文</a> · <a href="/mp/ar/engineering/">العربية</a> · <a href="/mp/es/engineering/">Español</a> · <a href="/mp/fr/engineering/">Français</a> · <a href="/mp/ru/engineering/">Русский</a></p>
 <p><a href="/mp/ru/editions/">Первая сборка собственной редакции</a> · <a href="/mp/Sample.props">Sample.props</a></p>
 <p>Профиль содержит инструкции сборки. Проверьте их перед импортом. Сохраняйте идентификатор, GUID, издателя и псевдоним. Для обновления увеличьте версию из четырёх компонентов. Разделяйте выходные папки по редакции и архитектуре. Для сборки обеих целей меняйте среду выполнения в исходных командах. Проверьте каждый подписанный пакет на соответствующей архитектуре.</p>
 <p><code>Directory.Build.props</code> → <code>src/MirrorPulse.App/MirrorPulse.EditionPackaging.targets</code> · <code>win-x64</code> / <code>win-arm64</code></p>
 <h2 id="mirrorpulseeditiondirectadapter">MirrorPulseEditionDirectAdapter</h2>
 <p>Для прямой навигации установите true и вставьте эту группу перед закрывающим тегом Project. Укажите абсолютный путь к проверенному пакету, оставьте подпись рядом. Перед добавлением второго адаптера верните false. Один пакет объявляет один корень и допускает несколько независимых подключений.</p>
-<pre><code class="language-xml">&lt;ItemGroup&gt;
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
   &lt;MirrorPulseEditionDefaultAdapter Include=&quot;C:\MP\artifacts\brand\local.mpadapter&quot;
                                     AdapterId=&quot;com.mirrorpulse.adapter.local&quot; /&gt;
 &lt;/ItemGroup&gt;
 </code></pre>
-<h2 id="arm64-msix">ARM64 · MSIX</h2>
+<span id="arm64-msix"></span><h2 id="arm64--msix">ARM64 · MSIX</h2>
 <p>Для локальной проверки откройте PowerShell 7 от имени администратора в корне репозитория на временной машине ARM64. Установите GitHub CLI и войдите для загрузки публичных выпусков. Изучите сценарии перед добавлением сертификата в доверенные. Используйте чистую копию без личных данных. Проверка использует профиль репозитория. Для своей марки используйте собственную подпись, хранилище сертификатов и проверенный профиль.</p>
-<pre><code class="language-powershell">Set-Location C:\MP
-$ErrorActionPreference = &#39;Stop&#39;
+<pre><code class="lang-powershell">Set-Location C:\MP
+$ErrorActionPreference = 'Stop'
 gh auth status
-if ($LASTEXITCODE) { throw &#39;GitHub CLI&#39; }
+if ($LASTEXITCODE) { throw 'GitHub CLI' }
 ./eng/restore-adapter-sdk.ps1
 ./eng/resolve-official-adapter-releases.ps1
-$id = &#39;com.mirrorpulse.adapter.local&#39;
-$dir = &#39;artifacts/edition-local&#39;
+$id = 'com.mirrorpulse.adapter.local'
+$dir = 'artifacts/edition-local'
 ./eng/aggregate-official-adapters.ps1 -ReleaseLockPath artifacts/official-adapter-releases.json -OutputDirectory $dir -AdapterIds $id
 $entries = @(Get-Content &quot;$dir/official-adapters.manifest.json&quot; -Raw | ConvertFrom-Json | Where-Object adapterId -CEQ $id)
-if ($entries.Count -ne 1) { throw &#39;Local&#39; }
+if ($entries.Count -ne 1) { throw 'Local' }
 $package = Join-Path &quot;$dir/$id&quot; $entries[0].package
 ./eng/verify-edition-coexistence.ps1 -ExpectedArchitecture Arm64 -EvidencePath artifacts/edition-coexistence.json -DirectLocalPackagePath $package -DirectLocalPackageSha256 $entries[0].packageSha256
 $result = Get-Content artifacts/edition-coexistence.json -Raw | ConvertFrom-Json
-if (!$result.verified -or !$result.cleanedUp -or !$result.standardStillRunningAfterCustomUninstall) { throw &#39;Lifecycle&#39; }
+if (!$result.verified -or !$result.cleanedUp -or !$result.standardStillRunningAfterCustomUninstall) { throw 'Lifecycle' }
 $result.directLocal.upgrade
 $result.standardUpgrade
 </code></pre>
 <p>Проверьте манифест, псевдоним, изображения и хеш пакета. Проверьте запуск, сохранение настроек и изоляцию учётных данных. Не переносите каталог между редакциями. Если обновление не удалось, сохраните данные и идентификаторы и выпустите исправление с большей версией. Для отмены эксперимента восстановите снимок.</p>
-<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/d6e4a9039dbd311bc81bbea440d65c056bcd8666/docs/cli.md">CLI</a> · <a href="/ru/download/">Windows</a></p>
+<p><a href="https://github.com/mirrorpulse/MirrorPulse/blob/ac74e639d3f930edc5a62a300fb6ebb338041238/docs/cli.md">CLI</a> · <a href="/ru/download/">Windows</a></p>
+
 </article>
-<aside class="affix"><strong>На этой странице</strong><a href="#mirrorpulseeditiondirectadapter">MirrorPulseEditionDirectAdapter</a><a href="#arm64-msix">ARM64 · MSIX</a></aside></main>
-<footer class="border-top">MirrorPulse Team · <bdi>d6e4a903</bdi></footer>
-<script type="application/json" id="sections">[{"href":"/mp/ru/","title":"Начало работы","text":"Начало работы с MirrorPulse Установите выпуск для своего компьютера с Windows 11 и откройте его из меню «Пуск». Сверьтесь со списком поддерживаемых версий и архитектур . Откройте раздел быстрого запуска и проверьте, где появятся файлы в Проводнике. Если вы пропустили настройку, вернитесь к ней через параметры. Для первой проверки без сети выберите адаптер локальных папок. Укажите тестовую папку за пределами папки синхронизации MirrorPulse. Задайте отображаемое имя, проверьте настройки и сохраните их. Для WebDAV или SMB используйте адрес сервера и учётные данные от поставщика хранилища. Дождитесь первого сканирования. Когда станет доступна кнопка открытия в Проводнике, откройте подключение и прочтите тестовый файл. Сохраните небольшое изменение и проверьте его в исходной папке. Если подключению требуется внимание, откройте его настройки с главной страницы или страницы адаптеров. Нажмите значок MirrorPulse в области уведомлений, чтобы снова открыть окно. После закрытия окна синхронизация продолжается. Чтобы остановить этот выпуск, в параметрах выберите выход с остановкой синхронизации. Запуск при входе в Windows включается по желанию. В центре конфликтов видны затронутые файлы и доступные действия. Перед выбором сравните локальную и удалённую версии. Перед отключением папки синхронизации просмотрите в параметрах, какие заполнители будут удалены. Оставьте несинхронизированные изменения на месте и проверьте результат предварительной проверки, прежде чем подтверждать операцию. Выберите язык интерфейса в параметрах и снова откройте приложение. В PowerShell можно выполнить mp --language ru-RU --help или mp status . Справочник командной строки описывает синтаксис и восстановление."},{"href":"/mp/ru/#установка-подписанного-адаптера","title":"Установка подписанного адаптера","text":"Установка подписанного адаптера Откройте Параметры → Установить адаптер и выберите пакет. Пакеты без подписи отклоняются. Для нового издателя выберите открытый ключ. По независимому каналу проверьте идентификатор, издателя, назначение адаптера и отпечаток ключа. Процесс получает доступ к файлам и сети от имени вашей учётной записи Windows. После проверки подтвердите доверие, а затем отдельно подтвердите установку. В списке издателей можно отозвать доверие. Это заблокирует новые запуски в данном издании. Активные развёртывания отключите отдельно. После установки обновления каждое развёртывание сохраняет свою версию до переключения в разделе Адаптеры ."},{"href":"/mp/ru/#если-приложение-не-запускается","title":"Если приложение не запускается","text":"Если приложение не запускается Не удаляйте приложение и оставьте файлы на месте. Если другая программа блокирует config.json , закройте её. Проверьте, есть ли у приложения доступ к папке данных для чтения и записи. Если диск заполнен, освободите место за пределами этой папки. Нажмите Обновить в том же окне. Если ошибка повторится, сообщите службе поддержки только код ошибки и версию приложения. Не отправляйте файлы настроек и резервные копии."},{"href":"/mp/ru/#проверка-синхронизации-без-изменения-файлов","title":"Проверка синхронизации без изменения файлов","text":"Проверка синхронизации без изменения файлов Откройте приложение и PowerShell под одной учётной записью Windows. Для своей редакции замените mp её псевдонимом. Найдите метку из списка корней в папке синхронизации. Даже одно подключение занимает отдельную вложенную папку. Не публикуйте вывод. mp --json --no-start host status $LASTEXITCODE mp --json --no-start root list $LASTEXITCODE mp --json --no-start conflict list $LASTEXITCODE Проверяйте код возврата сразу после каждой команды. 0 означает успешный запрос. При 3 проверьте запуск Host, при 5 обновите учётные данные в форме подключения, при 6 проверьте права на источник, при 11 проверьте исходную операцию перед повтором. Без сети сохраните правки и дождитесь подключения для открытия сетевых файлов. Сверьте путь, подключение и версии. Retry повторяет исходную операцию. DeleteLocal оставляет копию для восстановления и не меняет сервер. DeleteRemote затрагивает другие устройства. Если действие недоступно, прочитайте причину и сохраните обе копии. Не подтверждайте другую версию."},{"href":"/mp/ru/#обновление-миграция-и-удаление","title":"Обновление, миграция и удаление","text":"Обновление, миграция и удаление Сделайте отдельную резервную копию и обновите ту же редакцию без удаления. После смены версии адаптера проверьте каждое подключение. Если миграция не удалась, остановитесь и сохраните базу вместе с журналами. Не раскрывайте учётные данные и диагностику. Файлы передаются только настроенным службам. MirrorPulse не отправляет телеметрию. Подключите источники, завершите операции и закройте редакторы. Запустите подготовку к удалению в настройках. Убедитесь, что файлы открываются локально, затем удалите редакцию в параметрах Windows. Перед временным отключением изучите предварительный отчёт. Освобождение проверенных сетевых файлов удаляет локальные заполнители и сохраняет данные на сервере. Не меняйте файлы до повторного подключения. Если проверка не удалась, сохраните обе копии и обратитесь в поддержку. CLI · MirrorPulse Issues"},{"href":"/mp/ru/editions/","title":"Собственная сборка","text":"Первая сборка собственной редакции Подготовьте временную машину ARM64 с Windows 11 24H2 или новее и чистой учётной записью. Создайте снимок виртуальной машины. Не используйте компьютер с личными папками синхронизации. Идентификаторы примера предназначены только для испытаний. Не распространяйте эту сборку."},{"href":"/mp/ru/editions/#1-git-powershell-7","title":"1 · Git + PowerShell 7","text":"1 · Git + PowerShell 7 Установите Git for Windows и PowerShell 7. Откройте PowerShell 7 через меню «Пуск». Выполняйте блоки по порядку до первой ошибки. Если каталог существует, выберите другой короткий путь к пустой папке. Последняя строка покажет точную версию .NET SDK. git --version git clone --branch develop https://github.com/mirrorpulse/MirrorPulse.git C:\\MP if ($LASTEXITCODE) { throw &#39;git clone&#39; } Set-Location C:\\MP (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version"},{"href":"/mp/ru/editions/#2-net-sdk-msix","title":"2 · .NET SDK + MSIX","text":"2 · .NET SDK + MSIX Установите эту версию для Windows ARM64, Windows SDK с инструментами упаковки MSIX и рабочую нагрузку для разработки приложений Windows в Visual Studio Installer. Снова откройте PowerShell 7 и сверьте версии. Следующие команды создают рабочую копию и копируют весь набор изображений. Set-Location C:\\MP $ErrorActionPreference = &#39;Stop&#39; if ((dotnet --version) -ne (Get-Content global.json -Raw | ConvertFrom-Json).sdk.version) { throw &#39;SDK&#39; } New-Item -ItemType Directory -Path artifacts\\brand Copy-Item docs\\editions\\Sample.props artifacts\\brand\\Sample.props Copy-Item src\\MirrorPulse.App\\Assets artifacts\\brand\\EditionAssets -Recurse notepad.exe artifacts\\brand\\Sample.props"},{"href":"/mp/ru/editions/#3-sample-props","title":"3 · Sample.props","text":"3 · Sample.props В Проводнике включите Вид → Показать → Расширения имён файлов. Откройте указанный файл в Блокноте и сохраните расширение .props. Каждая строка описывает элемент XML. Меняйте только текст между тегами. Для первого запуска оставьте пример без изменений. Сравните значения стандартной редакции и примера. C:\\MP\\artifacts\\brand\\Sample.props XML MirrorPulse Sample Drive Внутренний код · MirrorPulseEditionId standard sample-drive Заголовок окна · MirrorPulseEditionName MirrorPulse Sample Drive Команда без .exe · MirrorPulseEditionCommand mp sample-drive Поставщик Проводника · MirrorPulseEditionProviderId d194eacd-c38c-49df-a238-49871f9c8d1b 7e2494ee-f27a-44cd-a564-15dc2eee476e Идентификатор MSIX · MirrorPulseEditionPackageName 0B72358D-6DC9-479D-8C28-F0232B42A0B3 MirrorPulse.SampleDrive Субъект сертификата · MirrorPulseEditionPublisher CN=AppPublisher CN=AppPublisher Имя издателя · MirrorPulseEditionPublisherName AppPublisher MirrorPulse Team Папка изображений · MirrorPulseEditionAssetsDirectory src/MirrorPulse.App/Assets EditionAssets Прямая навигация · MirrorPulseEditionDirectAdapter false false Версия пакета · MirrorPulseEditionPackageVersion 1.0.0.0 1.0.0.0 → 1.0.1.0 Встроенный адаптер · MirrorPulseEditionDefaultAdapter Local + WebDAV + SMB 0 → Local Для своей марки задайте собственные идентификаторы, команду и издателя. Один раз создайте код поставщика командой [guid]::NewGuid() и сохраняйте его при обновлении. В примере указан тестовый издатель. Заменяйте девять изображений с сохранением имён, форматов и размеров. Сохраните копию исходного профиля. Начните код со строчной буквы. Используйте строчные латинские буквы и цифры, разделяя группы одним дефисом, до 48 символов. Значения standard и mp зарезервированы. Имя пакета содержит 3–50 букв ASCII, цифр, точек или дефисов. Publisher должен совпадать с субъектом сертификата. Последние две строки необязательны. Запишите версию в PropertyGroup, а адаптер в ItemGroup по техническому руководству. Для второго пакета нужна обычная навигация. Прокрутите форму вниз для сохранения."},{"href":"/mp/ru/editions/#4-сборка-без-установки","title":"4 · Сборка без установки","text":"4 · Сборка без установки $profilePath = (Resolve-Path .\\artifacts\\brand\\Sample.props).Path $rid = &#39;win-arm64&#39; $output = Join-Path $PWD &quot;artifacts\\brand\\$rid&quot; $brand = @(&quot;-p:MirrorPulseEditionProfile=$profilePath&quot;, &quot;-p:ArtifactsPath=$output&quot;) pwsh ./eng/restore-adapter-sdk.ps1 if ($LASTEXITCODE) { throw &#39;SDK restore&#39; } dotnet restore MirrorPulse.sln --locked-mode @brand if ($LASTEXITCODE) { throw &#39;restore&#39; } dotnet build src/MirrorPulse.App/MirrorPulse.App.csproj -c Release -r $rid --no-restore @brand if ($LASTEXITCODE) { throw &#39;build&#39; } &quot;OK $output&quot; Проверьте успешное завершение в последней строке. Результаты останутся в папке марки. Если восстановление не удалось, проверьте сеть и SDK. При отсутствии значка восстановите все изображения. При ошибке идентификации восстановите профиль и меняйте по одному полю. Сохраните проверку подписей и закреплённых зависимостей."},{"href":"/mp/ru/editions/#5-проверка-двух-редакций","title":"5 · Проверка двух редакций","text":"5 · Проверка двух редакций Используйте чистый облачный исполнитель Windows ARM64 в доверенном репозитории с включёнными Actions. Откройте Actions → Installed edition coexistence → Run workflow. Выберите проверенную ветку. Сначала включите только signed direct Local, затем запустите отдельно только standard first use. Остальные параметры оставьте выключенными. Каждая сборка использует пример из репозитория без локальных изменений. Первый запуск добавляет один подписанный пакет Local и включает прямую навигацию. Installed edition coexistence · verify_signed_direct_local / verify_standard_first_use Исполнитель создаёт временный сертификат подписи кода для CN=AppPublisher, добавляет его в доверенные на тестовой машине, собирает и устанавливает два MSIX и проверяет отдельные псевдонимы, значки и корни. Первый тест обновляет обе редакции, удаляет и переустанавливает стандартную, проверяя сохранность собственного подключения. Очистка удаляет пакеты и сертификат. Скачайте указанный артефакт, проверьте оба значения true и сравните версии. При ошибке посмотрите phase и после исправления повторите на чистой машине. edition-coexistence-arm64/edition-coexistence.json · verified · cleanedUp · directLocal.upgrade · standardUpgrade"},{"href":"/mp/ru/editions/#6-mirrorpulse-sample-drive","title":"6 · MirrorPulse + Sample Drive","text":"6 · MirrorPulse + Sample Drive В быстром запуске выберите Local и временную папку вне обеих корневых папок. Сохраните уникальную метку и откройте папку в Проводнике. Даже в прямом режиме сохраняется подпапка с этой меткой. Дождитесь синхронизации, подготовьте удаление в настройках и проверьте локальные файлы. Удалите только нужную редакцию через Параметры Windows → Приложения → Установленные приложения. Проверьте другой псевдоним и тестовый файл. Если очистка не удалась, восстановите снимок. Руководство по сборке · CLI"},{"href":"/mp/ru/engineering/","title":"Разработка","text":"Руководство по сборке · MirrorPulse Первая сборка собственной редакции · Sample.props Профиль содержит инструкции сборки. Проверьте их перед импортом. Сохраняйте идентификатор, GUID, издателя и псевдоним. Для обновления увеличьте версию из четырёх компонентов. Разделяйте выходные папки по редакции и архитектуре. Для сборки обеих целей меняйте среду выполнения в исходных командах. Проверьте каждый подписанный пакет на соответствующей архитектуре. Directory.Build.props → src/MirrorPulse.App/MirrorPulse.EditionPackaging.targets · win-x64 / win-arm64"},{"href":"/mp/ru/engineering/#mirrorpulseeditiondirectadapter","title":"MirrorPulseEditionDirectAdapter","text":"MirrorPulseEditionDirectAdapter Для прямой навигации установите true и вставьте эту группу перед закрывающим тегом Project. Укажите абсолютный путь к проверенному пакету, оставьте подпись рядом. Перед добавлением второго адаптера верните false. Один пакет объявляет один корень и допускает несколько независимых подключений. &lt;ItemGroup&gt; &lt;MirrorPulseEditionDefaultAdapter Include=&quot;C:\\MP\\artifacts\\brand\\local.mpadapter&quot; AdapterId=&quot;com.mirrorpulse.adapter.local&quot; /&gt; &lt;/ItemGroup&gt;"},{"href":"/mp/ru/engineering/#arm64-msix","title":"ARM64 · MSIX","text":"ARM64 · MSIX Для локальной проверки откройте PowerShell 7 от имени администратора в корне репозитория на временной машине ARM64. Установите GitHub CLI и войдите для загрузки публичных выпусков. Изучите сценарии перед добавлением сертификата в доверенные. Используйте чистую копию без личных данных. Проверка использует профиль репозитория. Для своей марки используйте собственную подпись, хранилище сертификатов и проверенный профиль. Set-Location C:\\MP $ErrorActionPreference = &#39;Stop&#39; gh auth status if ($LASTEXITCODE) { throw &#39;GitHub CLI&#39; } ./eng/restore-adapter-sdk.ps1 ./eng/resolve-official-adapter-releases.ps1 $id = &#39;com.mirrorpulse.adapter.local&#39; $dir = &#39;artifacts/edition-local&#39; ./eng/aggregate-official-adapters.ps1 -ReleaseLockPath artifacts/official-adapter-releases.json -OutputDirectory $dir -AdapterIds $id $entries = @(Get-Content &quot;$dir/official-adapters.manifest.json&quot; -Raw | ConvertFrom-Json | Where-Object adapterId -CEQ $id) if ($entries.Count -ne 1) { throw &#39;Local&#39; } $package = Join-Path &quot;$dir/$id&quot; $entries[0].package ./eng/verify-edition-coexistence.ps1 -ExpectedArchitecture Arm64 -EvidencePath artifacts/edition-coexistence.json -DirectLocalPackagePath $package -DirectLocalPackageSha256 $entries[0].packageSha256 $result = Get-Content artifacts/edition-coexistence.json -Raw | ConvertFrom-Json if (!$result.verified -or !$result.cleanedUp -or !$result.standardStillRunningAfterCustomUninstall) { throw &#39;Lifecycle&#39; } $result.directLocal.upgrade $result.standardUpgrade Проверьте манифест, псевдоним, изображения и хеш пакета. Проверьте запуск, сохранение настроек и изоляцию учётных данных. Не переносите каталог между редакциями. Если обновление не удалось, сохраните данные и идентификаторы и выпустите исправление с большей версией. Для отмены эксперимента восстановите снимок. CLI · Windows"}]</script></body></html>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/mirrorpulse/MirrorPulse/blob/develop/artifacts/docs/workspace/ru/engineering/index.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright © MirrorPulse Team. Licensed under Apache-2.0.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
