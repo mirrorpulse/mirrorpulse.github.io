@@ -1,5 +1,9 @@
 export const pages = {
   "en": {
+    "updateQuestion": "How do I update the app?",
+    "updateAnswer": "In About, check for updates and open the matching GitHub release. Preview builds also receive stable releases. Stable builds skip previews. Download the MSI for your processor and run it under the same Windows account.",
+    "updatePrivacy": "Automatic checks request public release metadata at most once every 24 hours. GitHub sees your IP address and the requested repository. No file paths, credentials or sync data are included. Turn checks off in About. Manual checks remain available.",
+    "verifyInstaller": "If your MSI is unsigned, compare its SHA-256 with the published value. Leave Windows protection on. If the file or its origin is unclear, stop and ask for help.",
     "features": "Features",
     "adapters": "Adapters",
     "download": "Download",
@@ -33,6 +37,10 @@ export const pages = {
     "records": "The local catalog and journals record paths, versions and pending work for recovery. Keep backups and diagnostics private. Revoking trust stops new Worker launches. To remove remote data or revoke access, use your provider’s controls. Public issues are visible to everyone."
   },
   "zh": {
+    "updateQuestion": "如何更新应用？",
+    "updateAnswer": "在“关于”中检查更新，打开对应的 GitHub 发行页。预览版也会收到正式版，正式版会跳过预览版。下载匹配处理器的 MSI，用原 Windows 账户运行。",
+    "updatePrivacy": "自动检查每 24 小时最多一次，只查询公开发行信息。GitHub 可见 IP 地址和请求的仓库，检查不包含文件路径、凭据或同步数据。在“关于”中关闭后仍可手动检查。",
+    "verifyInstaller": "若 MSI 未签名，请将文件的 SHA-256 与发行页公布的值核对。保持 Windows 防护开启。文件或来源存疑时请停止安装并求助。",
     "features": "功能",
     "adapters": "适配器",
     "download": "下载",
@@ -66,6 +74,10 @@ export const pages = {
     "records": "本机目录库与操作日志记录路径、版本和待办，供故障恢复使用。请妥善保管备份和诊断信息。撤销信任会阻止新的 Worker 启动。要删除远端内容或撤销服务授权，请在存储服务商处操作。公开反馈对所有人可见。"
   },
   "ar": {
+    "updateQuestion": "كيف أحدّث التطبيق؟",
+    "updateAnswer": "تحقق من التحديثات في «حول» وافتح صفحة الإصدار على GitHub. تتلقى النسخة التجريبية الإصدارات المستقرة أيضًا، بينما تتجاوز النسخة المستقرة الإصدارات التجريبية. نزّل ملف MSI المناسب لمعالجك وشغّله باستخدام حساب Windows نفسه.",
+    "updatePrivacy": "يجري التحقق التلقائي من بيانات الإصدارات العامة مرة واحدة على الأكثر كل 24 ساعة. يرى GitHub عنوان IP والمستودع المطلوب. لا يتضمن الطلب مسارات الملفات أو بيانات الاعتماد أو بيانات المزامنة. عطّل التحقق في «حول» مع إمكانية التحقق يدويًا.",
+    "verifyInstaller": "إذا لم يكن ملف MSI موقّعًا، فقارن قيمة SHA-256 بالقيمة المنشورة. أبقِ حماية Windows مفعّلة. إذا شككت في الملف أو مصدره فتوقف واطلب المساعدة.",
     "features": "الميزات",
     "adapters": "المحوّلات",
     "download": "التنزيل",
@@ -99,6 +111,10 @@ export const pages = {
     "records": "يحتفظ الفهرس والسجل محليًا بالمسارات والإصدارات والعمل المعلّق للاسترداد. حافظ على خصوصية النسخ الاحتياطية والتشخيصات. يمنع سحب الثقة تشغيل عمليات جديدة للمحوّل. لحذف بيانات بعيدة أو إلغاء الوصول استخدم أدوات مزود الخدمة. البلاغات العامة مرئية للجميع."
   },
   "fr": {
+    "updateQuestion": "Comment mettre à jour l’application ?",
+    "updateAnswer": "Dans À propos, recherchez les mises à jour puis ouvrez la version correspondante sur GitHub. Les préversions reçoivent aussi les versions stables. Le canal stable ignore les préversions. Téléchargez le MSI adapté au processeur et lancez-le avec le même compte Windows.",
+    "updatePrivacy": "La vérification automatique consulte les versions publiques au plus une fois par période de 24 heures. GitHub voit votre adresse IP et le dépôt demandé. Aucun chemin, identifiant ou contenu synchronisé n’est envoyé. Désactivez cette option dans À propos pour passer en mode manuel.",
+    "verifyInstaller": "Si le MSI est non signé, comparez son SHA-256 à la valeur publiée. Gardez la protection Windows active. En cas de doute sur le fichier ou sa provenance, arrêtez-vous et demandez de l’aide.",
     "features": "Fonctions",
     "adapters": "Adaptateurs",
     "download": "Télécharger",
@@ -132,6 +148,10 @@ export const pages = {
     "records": "Le catalogue et les journaux locaux enregistrent chemins, versions et opérations en attente pour la récupération. Gardez sauvegardes et diagnostics privés. Révoquer la confiance empêche le lancement de nouveaux processus de cet adaptateur. Pour effacer les données distantes ou révoquer un accès, utilisez les outils du fournisseur. Les tickets publics sont visibles par tous."
   },
   "es": {
+    "updateQuestion": "¿Cómo actualizo la aplicación?",
+    "updateAnswer": "Busca actualizaciones en Acerca de y abre la versión correspondiente en GitHub. Las versiones preliminares también reciben las estables. El canal estable omite las preliminares. Descarga el MSI para tu procesador y ejecútalo con la misma cuenta de Windows.",
+    "updatePrivacy": "La comprobación automática consulta versiones públicas como máximo una vez cada 24 horas. GitHub ve tu dirección IP y el repositorio solicitado. No se envían rutas, credenciales ni datos sincronizados. Desactívala en Acerca de para pasar al modo manual.",
+    "verifyInstaller": "Si el MSI no está firmado, compara su SHA-256 con el valor publicado. Mantén activa la protección de Windows. Si dudas del archivo o de su origen, detente y pide ayuda.",
     "features": "Funciones",
     "adapters": "Adaptadores",
     "download": "Descargar",
@@ -165,6 +185,10 @@ export const pages = {
     "records": "El catálogo y los diarios locales guardan rutas, versiones y operaciones pendientes para la recuperación. Mantén privados los diagnósticos y las copias de seguridad. Retirar la confianza impide nuevos inicios del adaptador. Para borrar datos remotos o revocar el acceso, usa los controles del proveedor. Los informes públicos son visibles para todos."
   },
   "ru": {
+    "updateQuestion": "Как обновить приложение?",
+    "updateAnswer": "В разделе «О программе» проверьте обновления и откройте страницу выпуска на GitHub. Предварительная версия получает и стабильные выпуски. Стабильная пропускает предварительные. Скачайте MSI для своего процессора и запустите под той же учётной записью Windows.",
+    "updatePrivacy": "Автоматическая проверка обращается к открытым выпускам не чаще раза в 24 часа. GitHub видит ваш IP-адрес и запрошенный репозиторий. Пути, учётные и синхронизируемые данные не передаются. Отключите проверку в разделе «О программе», чтобы проверять вручную.",
+    "verifyInstaller": "Если MSI не подписан, сверьте SHA-256 с опубликованным значением. Оставьте защиту Windows включённой. При сомнениях в файле или его происхождении остановитесь и обратитесь за помощью.",
     "features": "Функции",
     "adapters": "Адаптеры",
     "download": "Загрузка",
