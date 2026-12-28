@@ -65,6 +65,7 @@ export default function App({
           [d.q3, d.a3],
           [d.q4, d.a4],
           [d.q5, d.a5],
+          [p.updateQuestion, p.updateAnswer],
         ].map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>
@@ -336,6 +337,7 @@ export default function App({
             <h2>{home ? d.story : p.system}</h2>
             <strong dir="ltr">Windows 11 24H2+ · x64 / ARM64</strong>
             <p>{p.limit}</p>
+            {!home && <p>{p.verifyInstaller}</p>}
             <div className="buttons">
               {download}
               {home ? (
@@ -349,6 +351,7 @@ export default function App({
           <section className="story">
             <h2>{p.report}</h2>
             <p>{p.details}</p>
+            <p>{p.verifyInstaller}</p>
             <div className="chips">
               <a href={product + '/issues'}>GitHub Issues ↗</a>
               <a href={product + '/security/advisories/new'}>{p.security} ↗</a>
@@ -361,6 +364,8 @@ export default function App({
             <h2>{p.data}</h2>
             <p>{p.storage}</p>
             <p>{p.records}</p>
+            <h2>GitHub Releases</h2>
+            <p>{p.updatePrivacy}</p>
             <h2>{p.adapters}</h2>
             <p>{d.updates}</p>
             <h2>{d.q5}</h2>
@@ -380,6 +385,7 @@ export default function App({
             <h2>MirrorPulse Preview</h2>
             <p>{p.history}</p>
             <p>{p.limit}</p>
+            {!home && <p>{p.verifyInstaller}</p>}
             <div className="chips">
               {links(['download'])}
               <a href={product + '/releases'}>GitHub Releases ↗</a>
